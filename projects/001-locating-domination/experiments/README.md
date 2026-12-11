@@ -330,9 +330,11 @@ terminals lying together on any one 4-cycle:
 | 1 | 4,647 | 56,620 | 61,267 |
 | 2 | 152 | 1,373 | 1,525 |
 
-In the last row, the two terminals must be adjacent on that 4-cycle: if they
-were opposite, their degree-2 neighbourhoods would be identical, making them
-open twins.
+The middle row means that at least one terminal lies on some 4-cycle, but no
+single 4-cycle contains both; the two terminals may lie on separate 4-cycles.
+The last row means that some 4-cycle contains both terminals. In that case,
+they must be adjacent on the cycle: if they were opposite, their degree-2
+neighbourhoods would be identical, making them open twins.
 
 For the triangle-containing class, the maximum number of degree-2 terminals
 on any one triangle is 0 for 516,918 graphs and 1 for 124,641 graphs. Thus no

@@ -80,3 +80,16 @@ The five documented bridgeless examples and their cut edges are stored in `two-e
 A bit in an external mask indicates whether the opposite-side endpoint of the corresponding cut edge is selected. For each component and external mask, the output records the number of valid local configurations, the minimum number of selected internal vertices, and the number and terminal-selection patterns of minimizers. Whole-graph pairing then checks cross-component signature collisions explicitly.
 
 The profiler is exhaustive for the five manifest entries. Its output is finite computational evidence for these decompositions, not a general 2-edge-cut theorem.
+
+
+### Diagnose cross-component signature collisions
+
+The two-terminal profiler also classifies every locally feasible pair that fails the full-graph LD test. It reports whether the duplicated signatures belong to:
+- an A-side terminal and B-side terminal;
+- an A-side terminal and B-side internal vertex;
+- an A-side internal vertex and B-side terminal;
+- an A-side internal vertex and B-side internal vertex.
+
+For each category, it retains one concrete witness: the two outside vertices, their common signature, the selected terminal masks, and the external masks. Since the component configurations have already passed local validation, any remaining failure should be a cross-component duplicate signature; an undominated vertex or within-side duplicate causes the script to stop with an error.
+
+After pulling the latest script, rerun the same command and inspect the added `cross_component_conflict_categories` and `first_conflict_examples_by_category` fields. These diagnostics are intended to identify the minimal boundary information needed for a general composition theorem.

@@ -36,7 +36,7 @@ The paper calls G twin-free if it has neither open twins nor closed twins:
 - Open twins: distinct u,v with N(u)=N(v).
 - Closed twins: distinct u,v with N[u]=N[v].
 
-For cubic graphs, the closed-twin condition is automatic: if N[u]=N[v] and u != v then u and v are adjacent and have identical remaining two neighbours, making them open twins. This equivalence should be checked and stated explicitly in our formal definitions.
+The two conditions are distinct and must both be checked, including for cubic graphs. The source's Figure 10 explicitly illustrates a cubic graph containing both open and closed twins. Our implementation tests the two conditions independently.
 
 ## Additional structural information in the source
 

@@ -216,8 +216,9 @@ def main() -> int:
         "tight_example_count": len(tight_examples),
         "strict_bound_search": (
             "For every connected twin-free triangle-free adjacent-terminal graph, "
-            "searched all subsets of size n/2-1. For orders at least 10, failure "
-            "at this size and the published subcubic n/2 bound imply gamma_LD=n/2. "
+            "searched all subsets of size n/2-1. By monotonicity, any smaller LD-set "
+            "would extend to this size. For orders at least 10, failure at this "
+            "size and the published subcubic n/2 bound imply gamma_LD=n/2. "
             "Order 8 is the explicit base census."
         ),
     }, sort_keys=True))

@@ -316,3 +316,37 @@ The profiler also reports `terminal_cycle_histograms_by_class` and
 4-cycle is 0, 1 or 2, and show which cycle classes contain bridges. Run the
 same order-16/18 command after pulling the latest script to produce these
 conditional counts.
+
+
+### Refined conditional counts from the order-16/18 profiler run
+
+The user's refined run gives the following breakdown inside the triangle-free
+4-cycle class. Entries count graphs by the maximum number of degree-2
+terminals lying together on a 4-cycle:
+
+| Number of terminals on a 4-cycle | Order 16 | Order 18 | Combined |
+|---|---:|---:|---:|
+| 0 | 9,184 | 126,664 | 135,848 |
+| 1 | 4,647 | 56,620 | 61,267 |
+| 2 | 152 | 1,373 | 1,525 |
+
+In the last row, the two terminals must be adjacent on that 4-cycle: if they
+were opposite, their degree-2 neighbourhoods would be identical, making them
+open twins.
+
+For the triangle-containing class, the maximum number of degree-2 terminals
+on a triangle is 0 for 516,918 graphs and 1 for 124,641 graphs. Thus no
+triangle contains both terminals in these twin-free censuses.
+
+Bridge-count distributions (number of bridges per graph) are:
+
+| Class | Order 16 | Order 18 | Combined |
+|---|---|---|---|
+| Bridgeless girth at least five | 1,240 with 0 | 17,463 with 0 | 18,703 with 0 |
+| Triangle-free with 4-cycle | 13,968 with 0; 15 with 1 | 184,438 with 0; 210 with 1; 9 with 2 | 198,406 with 0; 225 with 1; 9 with 2 |
+| Contains triangle | 44,022 with 0; 756 with 1; 54 with 2; 3 with 3 | 588,447 with 0; 7,675 with 1; 576 with 2; 26 with 3 | 632,469 with 0; 8,431 with 1; 630 with 2; 29 with 3 |
+
+Across all 858,902 twin-free graphs, 849,578 have no bridges, 8,656 have one,
+639 have two and 29 have three. All counts are finite exhaustive results for
+orders 16 and 18. The machine-readable conditional data are in
+`results/short-cycle-census-summary.json`.

@@ -339,3 +339,15 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Extended `short_cycle_profile.py` to report terminal-on-triangle and terminal-on-4-cycle histograms separately within each structural class, as well as bridge-count distributions by structural class and order.
 - This refinement is intended to isolate the triangle-free-with-4-cycle subcases according to whether neither, one, or both degree-2 terminals lie on a 4-cycle. It also locates bridge-containing examples within the triangle-containing and triangle-free 4-cycle classes.
 - The previous aggregate counts remain unchanged; rerun orders 16 and 18 to obtain the new conditional histograms. No new mathematical claim is made until those conditional counts have been checked.
+
+
+## 2026-12-12 — Conditional terminal-on-cycle and bridge distributions
+
+- User reran the refined streaming profiler on the complete order-16 and order-18 streams after adding class-conditional histograms and bridge distributions.
+- Within the triangle-free-with-4-cycle class, terminal participation in a common 4-cycle is distributed as follows: 135,848 graphs have no terminal on any 4-cycle; 61,267 have exactly one terminal on some 4-cycle; 1,525 have both terminals on a common 4-cycle. The order-16/order-18 splits are (9,184, 126,664), (4,647, 56,620), and (152, 1,373), respectively.
+- In the last subcase, the two terminals must be adjacent on the 4-cycle: if opposite, each degree-2 terminal would have the same two neighbours, contradicting twin-freeness.
+- Among the triangle-containing class, the terminal-on-triangle histogram is 516,918 with no terminal on any triangle and 124,641 with exactly one terminal on some triangle. No triangle contains both degree-2 terminals.
+- Bridge distributions by class: triangle-free-with-4-cycle has 198,406 bridgeless graphs, 225 with one bridge and 9 with two; triangle-containing has 632,469 bridgeless, 8,431 with one bridge, 630 with two and 29 with three. The bridgeless girth-at-least-five class consists of 18,703 graphs, all with zero bridges.
+- Combined bridge-count distribution: 849,578 with no bridges, 8,656 with one, 639 with two and 29 with three (total 858,902).
+- Updated the machine-readable short-cycle summary, experiment README and research log with these conditional distributions. These results are exhaustive for the order-16 and order-18 nauty streams only, not all orders.
+- The most focused 4-cycle target is now the 1,525 triangle-free graphs in which both terminals lie on a common 4-cycle; twin-freeness forces those terminals to be adjacent. The larger subcases with neither or exactly one terminal on a 4-cycle should remain separate in subsequent proofs.

@@ -413,9 +413,11 @@ graphs into:
 - a 4-cycle containing both terminals;
 - 4-cycles avoiding both terminals.
 
-It also performs an exact search for an LD-set of size n/2-1 in every
-triangle-free adjacent-terminal graph. If none exists at order n>=10, the
-published subcubic n/2 bound forces gamma_LD=n/2.
+It performs an exact search for an LD-set of size n/2-1 in every
+triangle-free adjacent-terminal graph. Locating-domination is monotone under
+adding selected vertices, so any smaller LD-set would extend to this size.
+Thus, if no such set exists at order n>=10, the published subcubic n/2 bound
+forces gamma_LD=n/2.
 
 Run on the existing streams:
 

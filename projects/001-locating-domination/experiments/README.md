@@ -350,3 +350,30 @@ Across all 858,902 twin-free graphs, 849,578 have no bridges, 8,656 have one,
 639 have two and 29 have three. All counts are finite exhaustive results for
 orders 16 and 18. The machine-readable conditional data are in
 `results/short-cycle-census-summary.json`.
+
+
+## Inductive reduction when both terminals lie on one 4-cycle
+
+The reduction in **proofs/adjacent-terminal-four-cycle-reduction.md** removes
+the two adjacent degree-2 terminals from a 4-cycle. The remaining graph is
+connected, triangle-free, twin-free, and has the same degree sequence
+(2,2,3,...,3), with its two new degree-2 terminals adjacent.
+
+For every locating-dominating set D' of the reduced graph, at least one of
+D' union {s} or D' union {t} locates the original graph. Hence
+gamma_LD(H) <= gamma_LD(H') + 1. This makes the both-terminals-on-a-common-
+4-cycle case an induction reduction, provided the strict bound is available
+at order n-2.
+
+Audit the order-8 adjacent-terminal base case exactly:
+
+    .venv/bin/python projects/001-locating-domination/experiments/adjacent_terminal_order8_audit.py \
+      --file /tmp/two-terminal-8.g6 \
+      > /tmp/adjacent-terminal-order8.jsonl
+
+    tail -n 1 /tmp/adjacent-terminal-order8.jsonl \
+      | .venv/bin/python -m json.tool
+
+The base audit uses exhaustive subset search and separately reports the
+number of connected twin-free order-8 graphs with adjacent degree-2
+terminals, their exact gamma_LD distribution, and any tight examples.

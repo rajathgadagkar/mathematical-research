@@ -203,3 +203,8 @@ The complete order-16 `geng -cq -d2 -D3 16` census produced 848,895 connected re
 Across orders 4,6,8,10,12,14,16 there are 910,966 generator records, 91,505 graphs with the exact degree sequence, 25,612 graphs with twins, and 65,893 twin-free graphs. Exactly three twin-free graphs are tight at half-order (orders 6,6,8); the remaining 65,890 are strict. The combined counts are in `results/terminal-removal-census-summary.json`.
 
 **Scope caveat from the literature:** Chakraborty, Hakanen and Lehtilä, Proposition 16, construct infinitely many tight twin-free subcubic graphs, but those graphs contain leaves. Our census concerns minimum degree 2 with exactly two degree-2 vertices and all others degree 3. The conjectured strict bound must retain this minimum-degree restriction.
+
+
+### Large-census input handling
+
+The latest `terminal_removal_audit.py` streams graph6 input files one record at a time instead of reading each full file into memory or retaining all graph encodings in a duplicate set. This is intended for the larger order-18 generator stream. Supply each input path only once; nauty's `geng` output is already a canonical non-isomorphic graph census.

@@ -232,3 +232,15 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Thus the P+Q composition lemma covers all 3×3=9 ordered pairs of the three tight component types found in this census. This is finite evidence only and does not establish P, Q or R for arbitrary order.
 - The aggregate counts and per-order breakdown are stored in `experiments/results/terminal-removal-census-summary.json`. The raw per-component audit JSONL remains in the user's local results folder and was not part of the shared census summary.
 - Next exhaustive test: order 14, followed by order 16 if the run is computationally practical. Inspect any newly discovered tight components for P, Q and R before making broader conjectures.
+
+
+## 2026-12-11 — Exhaustive order-14 two-terminal component census
+
+- User ran nauty `geng -cq -d2 -D3 14`, then filtered the connected generated graphs to degree sequence (2,2,3,...,3).
+- The generator emitted 56,973 connected records; 7,589 had the exact two-terminal degree sequence.
+- Among those 7,589 graphs, 2,376 had open or closed twins and 5,213 were twin-free.
+- All 5,213 twin-free graphs were non-tight: none had `gamma_LD=7`, which is the half-order value at order 14. Thus no tight twin-free two-terminal component occurs at order 14.
+- Consequently, there are no order-14 cases on which to test P, Q or R; no counterexample to those properties was found.
+- The counts are stored in `experiments/results/terminal-removal-14-summary.json`. The user's per-graph audit output contained only the summary record because no tight graph records were emitted.
+- Combined with the exhaustive census through order 12, the only tight twin-free components found through order 14 have orders 6, 6 and 8. This is a finite observation, not a theorem about larger orders.
+- Next test: consider order 16. The raw order-16 graph6 stream will be large enough that the audit may be run as a streaming process or split into manageable stages; preserve generator counts and exact audit output.

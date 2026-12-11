@@ -143,3 +143,18 @@ Develop a two-terminal interface-state profile for each side of a 2-edge cut. Th
 ### Next proof target
 
 Enrich the two-terminal state to include the actual signatures of the vertices outside the selected set, not only terminal selection masks and minimum costs. Derive a composition rule that tracks internal separation and the possible cross-side collisions; then seek a sufficient condition or inequality guaranteeing a one-unit saving for a general 2-edge cut.
+
+
+## 2026-12-11 — Exact two-edge-cut interface criterion
+
+- Proved an exact criterion for when two side-admissible locating-dominating configurations compose across a 2-edge cut.
+- Internal vertices on opposite sides cannot have equal signatures because their nonempty signatures are subsets of disjoint selected vertex sets.
+- All cross-side collisions reduce to three cases: terminal/internal in either orientation, or terminal/terminal across distinct cut-edge indices. The terminal/internal case is governed by a local-empty terminal whose external mate is selected and an internal singleton witness on the other side. The terminal/terminal case is characterized by exact equality of the two local terminal-signature portions with the selected opposite boundary terminals.
+- Derived a compressed finite interface state: (i) terminal-selection mask; (ii) for each unselected terminal, whether its local signature is empty, exactly the other selected terminal, or contains an internal selected vertex; (iii) for each selected terminal, a singleton-witness bit; together with cost/multiplicity and local side-admissibility.
+- Added the proof to `proofs/two-edge-cut-interface-criterion.md`.
+- The latest user output used the earlier first-conflict diagnostic. It classifies 1,385 invalid configuration pairs: 711 first-side-internal/second-side-terminal and 674 first-side-terminal/second-side-internal. These are counts of invalid configuration pairs classified by their first reported collision, not counts of every duplicate vertex pair.
+- Updated `two_terminal_interface.py` to enumerate all duplicate-signature vertex pairs within each invalid configuration pair and to report both invalid configuration-pair count and collision-pair counts. A new run is required before citing full collision-pair totals.
+
+### Immediate next step
+
+Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_component_signature_conflicts`, and `cross_component_conflict_categories`. Use those full counts to see whether terminal–terminal collisions or multiple simultaneous obstructions occur in any configuration pair. Then implement the compressed interface state explicitly and compare its composition decisions against the direct full-graph check on all five examples.

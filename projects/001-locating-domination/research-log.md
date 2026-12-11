@@ -372,3 +372,11 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - This is a superset check for the induction base: the audit did not impose triangle-freeness, so the result applies in particular to all triangle-free twin-free order-8 graphs with adjacent degree-2 terminals. The nine nonadjacent-terminal graphs were not subjected to exact gamma computation by this script.
 - Updated the formal four-cycle reduction proof with the verified base case and its inductive corollary. The common-4-cycle case is now proved for every even order n>=10 in the connected triangle-free twin-free two-terminal class.
 - Added `experiments/results/adjacent-terminal-order8-summary.json`, and documented the verified base in the experiment README.
+
+
+## 2026-12-12 — Scope correction for the common-terminal 4-cycle reduction
+
+- Corrected an overstatement in the previous entry: deleting the two terminals from a 4-cycle produces adjacent degree-2 terminals in the reduced graph, but does not guarantee that those new terminals lie on another 4-cycle.
+- Therefore the verified order-8 base settles the common-terminal 4-cycle case at order 10. For n>=12, the reduction gives gamma_LD(H)<=gamma_LD(H')+1, where H' is an arbitrary connected triangle-free twin-free two-terminal graph of order n-2.
+- The reduction is consequently one branch of a strong-induction proof for the full triangle-free two-terminal class. It cannot be iterated as an induction restricted only to graphs whose two terminals share a 4-cycle unless the reduced graph independently has that property.
+- Revised the proof and experiment README to state this scope precisely. The order-10 conclusion and the one-step reduction at larger orders remain valid.

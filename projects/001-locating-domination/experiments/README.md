@@ -1,73 +1,30 @@
-# Finite cubic-graph experiment protocol
+# Project 001 experiments
 
-## Goal
+The exact graph6 verifier is `ld_audit.py` in this directory.
 
-For each even order n, enumerate every connected simple cubic graph up to isomorphism, retain twin-free graphs, and determine the exact locating-domination number of each retained graph.
+## Reproduce the order-12 cubic census
 
-## Trusted enumeration counts
+Install nauty (on macOS with Homebrew, try `brew install nauty`) and verify that `geng` is on PATH.
 
-The House of Graphs catalogue reports the following counts of connected non-isomorphic cubic graphs:
-
-| n | Number |
-|---:|---:|
-| 4 | 1 |
-| 6 | 2 |
-| 8 | 5 |
-| 10 | 19 |
-| 12 | 85 |
-| 14 | 509 |
-| 16 | 4,060 |
-
-Source: https://houseofgraphs.org/Cubic
-
-The count 85 at order 12 is for **all connected cubic graphs**, before the twin-free filter.
-
-## Generator
-
-Recommended: nauty's `geng`.
-
-For a cubic graph of order n, use:
+From the repository root:
 
 ```bash
-geng -cq -d3 -D3 n
+geng -cq -d3 -D3 12 | \
+  python3 projects/001-locating-domination/experiments/ld_audit.py \
+  --stdin --expected-count 85 --require-connected-cubic
 ```
 
-- `-c`: connected graphs only
-- `-q`: suppress auxiliary output
-- `-d3`: minimum degree 3
-- `-D3`: maximum degree 3
+The reported 85 count is the independently published House of Graphs count for connected non-isomorphic cubic graphs of order 12. Matching this count is a necessary census check, not by itself a formal proof that the output is correct. Preserve the raw graph6 stream and the nauty version alongside the JSON output.
 
-Because a graph on n vertices with every degree exactly 3 is 3-regular, this generates the connected cubic graphs. Capture the nauty version and the raw graph6 stream.
+## What the checker computes
 
-Validate output counts against House of Graphs before relying on the enumeration. The project's exact LD checker must independently parse every graph6 record, verify simplicity, connectedness, order and degree sequence, then test twin-freeness.
+For each graph6 record it independently checks:
+- graph6 encoding and simple adjacency;
+- connectedness;
+- degree 3 at every vertex;
+- open- and closed-twin-freeness;
+- exact locating-domination number by testing subsets in increasing size.
 
-## Exact locating-domination calculation
+A set D is locating-dominating precisely when every vertex v outside D has a nonempty open-neighbourhood signature N(v) intersect D, and these signatures are pairwise distinct. The domination condition for vertices inside D is automatic because the closed neighbourhood of each selected vertex contains itself.
 
-For each candidate D subseteq V, D is locating-dominating when:
-1. Every v outside D has at least one neighbour in D.
-2. Distinct u,v outside D have distinct open-neighbourhood intersections with D.
-
-The minimum |D| is gamma_LD(G).
-
-To calculate exactly, search subsets in increasing cardinality. For reproducibility, retain at least one minimum witness for every graph and a record of why every smaller cardinality was ruled out (exhaustive subset count or a separately checkable solver certificate).
-
-## Required output columns
-
-- n
-- graph6 encoding
-- connected (must be true)
-- cubic (must be true)
-- open-twin-free
-- closed-twin-free
-- gamma_LD
-- n/2 - gamma_LD
-- one minimum LD-set
-- number of subsets tested up to the minimum
-- checker version / source hash
-
-## Important cautions
-
-- The generator count is not a locating-domination result.
-- Do not claim a search is exhaustive unless the count matches a trusted catalogue and every output is validated.
-- Do not claim an infinite family from finitely many examples.
-- The 2026 paper's order-10 manual result is a useful cross-check, not a substitute for recording our own reproducible run.
+The script uses only the Python standard library. It does not generate graphs: completeness depends on the external generator and the count/provenance checks.

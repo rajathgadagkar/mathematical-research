@@ -5,8 +5,10 @@ Input graph6 files should be generated, for example, with:
     geng -cq -d2 -D3 8 > /tmp/two-terminal-8.g6
 
 The program filters to connected graphs with exactly two degree-2 vertices
-and all other vertices degree 3, then retains twin-free graphs whose exact
-locating-domination number is |V|/2.
+and all other vertices degree 3, then retains twin-free graphs that are
+tight at |V|/2. It uses the published n/2 upper bound and tests only for an
+LD-set of size n/2-1; by monotonicity, this suffices to decide strictness.
+For tight graphs it then enumerates all minimum sets of size n/2.
 
 For each tight graph it tests:
   R_i: a minimum LD-set can contain terminal i but neither terminal j,
@@ -66,19 +68,41 @@ def is_ld_mask(adj: tuple[int, ...], selected: int, n: int) -> bool:
     return True
 
 
-def minimum_ld_masks(adj: tuple[int, ...], n: int) -> tuple[int, list[int]]:
-    """Return gamma_LD and all minimum LD sets as integer bitmasks."""
-    for size in range(n + 1):
-        solutions: list[int] = []
-        for chosen in itertools.combinations(range(n), size):
-            mask = 0
-            for v in chosen:
-                mask |= 1 << v
-            if is_ld_mask(adj, mask, n):
-                solutions.append(mask)
-        if solutions:
-            return size, solutions
-    raise AssertionError("the full vertex set must be an LD-set")
+def ld_masks_of_size(adj: tuple[int, ...], n: int, size: int,
+                     stop_after_first: bool = False) -> list[int]:
+    """Return LD sets of one prescribed size as integer bitmasks."""
+    solutions: list[int] = []
+    for chosen in itertools.combinations(range(n), size):
+        mask = 0
+        for v in chosen:
+            mask |= 1 << v
+        if is_ld_mask(adj, mask, n):
+            solutions.append(mask)
+            if stop_after_first:
+                return solutions
+    return solutions
+
+
+def tight_minimum_ld_masks(adj: tuple[int, ...], n: int) -> list[int]:
+    """Enumerate all minimum sets after proving no set of size n/2-1 exists.
+
+    We use the published upper bound gamma_LD(H) <= n/2 for twin-free
+    subcubic graphs without isolated vertices. Locating-domination is
+    monotone under adding selected vertices: every old signature remains
+    distinguishable after restriction to the old selected set. Therefore,
+    if any LD-set of size below n/2 exists, one also exists at size n/2-1.
+    If none exists, the published upper bound forces gamma_LD(H)=n/2.
+    """
+    threshold = n // 2 - 1
+    if ld_masks_of_size(adj, n, threshold, stop_after_first=True):
+        return []
+    minimum_sets = ld_masks_of_size(adj, n, n // 2)
+    if not minimum_sets:
+        raise AssertionError(
+            "No LD-set of size n/2-1 found, but the published n/2 upper bound "
+            "requires an LD-set of size n/2"
+        )
+    return minimum_sets
 
 
 def side_admissible(
@@ -169,7 +193,28 @@ def analyze_graph(graph: nx.Graph, graph6: str) -> dict[str, Any] | None:
     if len(terminals) != 2:
         raise AssertionError("degree-sequence filter must identify two terminals")
 
-    gamma, minimum_sets = minimum_ld_masks(adj, n)
+    # For twin-free subcubic H without isolated vertices, the published
+    # theorem gives gamma_LD(H) <= n/2. If there were a smaller LD-set,
+    # monotonicity would extend it to size n/2-1. Thus a single exact-size
+    # search decides whether H is strict or tight at half-order.
+    threshold_sets = ld_masks_of_size(adj, n, n // 2 - 1, stop_after_first=True)
+    if threshold_sets:
+        return {
+            "graph6": graph6,
+            "order": n,
+            "terminals": list(terminals),
+            "terminals_adjacent": bool(adj[terminals[0]] & (1 << terminals[1])),
+            "twin_free": True,
+            "tight_at_half": False,
+            "has_ld_set_of_size_n_over_2_minus_1": True,
+        }
+
+    minimum_sets = ld_masks_of_size(adj, n, n // 2)
+    if not minimum_sets:
+        raise AssertionError(
+            "Published n/2 upper bound was violated: no LD-set of size n/2"
+        )
+    gamma = n // 2
     base: dict[str, Any] = {
         "graph6": graph6,
         "order": n,
@@ -177,10 +222,8 @@ def analyze_graph(graph: nx.Graph, graph6: str) -> dict[str, Any] | None:
         "terminals_adjacent": bool(adj[terminals[0]] & (1 << terminals[1])),
         "twin_free": True,
         "gamma_LD": gamma,
-        "tight_at_half": gamma == n // 2,
+        "tight_at_half": True,
     }
-    if gamma != n // 2:
-        return base
 
     minimum_set_lookup = set(minimum_sets)
     min_terminal_distribution = Counter(

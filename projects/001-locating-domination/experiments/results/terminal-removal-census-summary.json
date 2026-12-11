@@ -7,14 +7,15 @@
     10,
     12,
     14,
-    16
+    16,
+    18
   ],
   "totals": {
-    "geng_records_read": 910966,
-    "exact_two_terminal_degree_sequence": 91505,
-    "graphs_with_twins": 25612,
-    "twin_free_two_terminal_graphs": 65893,
-    "non_tight_twin_free_graphs": 65890,
+    "geng_records_read": 15453540,
+    "exact_two_terminal_degree_sequence": 1149185,
+    "graphs_with_twins": 284448,
+    "twin_free_two_terminal_graphs": 864737,
+    "non_tight_twin_free_graphs": 864734,
     "tight_twin_free_graphs": 3
   },
   "per_order": {
@@ -73,6 +74,14 @@
       "twin_free_two_terminal_graphs": 60058,
       "non_tight_twin_free_graphs": 60058,
       "tight_twin_free_graphs": 0
+    },
+    "18": {
+      "geng_records_read": 14542574,
+      "exact_two_terminal_degree_sequence": 1057680,
+      "graphs_with_twins": 258836,
+      "twin_free_two_terminal_graphs": 798844,
+      "non_tight_twin_free_graphs": 798844,
+      "tight_twin_free_graphs": 0
     }
   },
   "tight_component_properties": {
@@ -90,7 +99,18 @@
     "R_fails": 0,
     "ordered_PQ_component_pairs_covered": 9
   },
-  "finite_conclusion": "Among all 65,893 twin-free connected graphs in the exact two-terminal degree class at orders 4,6,8,10,12,14,16, only three are tight at half-order, with orders 6,6,8. Every twin-free graph of order 10,12,14,16 in the class satisfies gamma_LD <= n/2 - 1.",
+  "finite_conclusion": "Among all 864,737 twin-free connected graphs in the exact two-terminal degree class at orders 4,6,8,10,12,14,16,18, only three are tight at half-order, with orders 6,6,8. Every twin-free graph of order 10,12,14,16,18 in the class satisfies gamma_LD <= n/2 - 1.",
   "literature_scope_note": "Chakraborty, Hakanen and Lehtilä (2026), Proposition 16, give an infinite family of tight twin-free subcubic graphs, but their construction contains leaves. The present census concerns graphs with minimum degree at least 2, exactly two degree-2 vertices, and all other vertices degree 3; it does not contradict or subsume that family.",
-  "caveat": "All claims are finite-order exhaustive results for the listed nauty censuses, not proofs for arbitrary orders."
+  "caveat": "All claims are finite-order exhaustive results for the listed nauty censuses, not proofs for arbitrary orders.",
+  "order18_boundary_state_audit": {
+    "tight_profile_count": 0,
+    "graphs_with_robust_cheap_state": 0,
+    "graphs_with_minimum_set_containing_both_terminals": 0,
+    "ordered_component_pairs_covered_by_sufficient_state": 0,
+    "first_failure_examples": {
+      "both_terminal_minimum": [],
+      "robust_cheap_boundary": [],
+      "terminal_removal": []
+    }
+  }
 }

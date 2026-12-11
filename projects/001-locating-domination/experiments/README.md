@@ -114,3 +114,23 @@ The newest version additionally reports `collision_multiplicity_histogram`, keye
 
 
 **Scope:** the current two-terminal criterion assumes the two cut edges are vertex-disjoint, so there are two distinct terminals on each side. This is the case for all five examples in the current manifest. A general treatment must separately handle 2-edge cuts whose edges share an endpoint.
+
+
+## Independent compressed-state criterion checker
+
+The script `two_terminal_interface_state_check.py` independently implements the exact finite interface state from `proofs/two-edge-cut-interface-criterion.md`. It does not import the original `two_terminal_interface.py` profiler. It groups side-admissible configurations by:
+- the selected-terminal mask;
+- the local-signature class of each unselected terminal (empty, exactly the other selected terminal, or containing an internal selected vertex);
+- the singleton-witness mask for selected terminals;
+- the number of selected internal vertices, with group multiplicity retaining how many concrete configurations realize the state.
+
+It composes state pairs using Types I–III, then materializes the predicted colliding vertex pairs and compares them with a fresh direct signature computation on the original glued graph for **every concrete locally compatible configuration pair**.
+
+Run from the repository root:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/two_terminal_interface_state_check.py \
+  > projects/001-locating-domination/experiments/results/two-terminal-interface-state-check.jsonl
+```
+
+The stored run in `results/two-terminal-interface-state-check.jsonl` passes all five manifest cases. It reports zero pair-set mismatches, reproduces each full collision multiplicity histogram, and recovers the whole-graph gamma_LD values and minimum-set counts. This is a computational implementation check for the proved matching-2-edge-cut criterion, not a proof of a general one-unit-deficit bound. The four-distinct-terminal scope limitation still applies.

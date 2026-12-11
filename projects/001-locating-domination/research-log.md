@@ -94,3 +94,20 @@ Move from bulk enumeration to structural analysis of the extremal graphs. Start 
 ### Immediate structural task
 
 Extract the graph6 encodings of the five bridge-bearing and five 2-connected-but-not-3-connected extremal graphs. Analyze their bridge-separated components and the locating signatures at bridge endpoints. Then determine whether a rigorous decomposition inequality for gamma_LD can be proved.
+
+
+## 2026-12-11 — Bridge-gluing lemma and bridge-deficit theorem
+
+- Derived and proved a bridge-gluing lemma: if G is formed from disjoint A and B by adding a single bridge xy, then the union of any locating-dominating set of A and any locating-dominating set of B is locating-dominating in G. Therefore gamma_LD(G) <= gamma_LD(A) + gamma_LD(B).
+- Checked Proposition 10 of Chakraborty, Hakanen and Lehtilä, arXiv:2406.19278v2. It states that every twin-free subcubic graph without isolated vertices satisfies gamma_LD(H) <= |V(H)|/2.
+- Applied this proposition to the two components obtained by deleting a bridge from a connected twin-free cubic graph. Each component is subcubic, has no isolated vertices, remains twin-free, and has exactly one degree-2 vertex; the handshaking lemma implies each component has odd order.
+- Since gamma_LD is integral, each component H satisfies gamma_LD(H) <= (|V(H)|-1)/2. The bridge-gluing lemma proves gamma_LD(G) <= |V(G)|/2 - 1.
+- Consequently, the proposed one-unit-deficit bound is now proved for every connected twin-free cubic graph containing a bridge. Any tight connected twin-free cubic example for Open Problem 22 must be bridgeless.
+- This is a derived corollary of a published proposition and an elementary gluing lemma. Its novelty relative to the literature has not yet been assessed.
+- Independently decoded and exhaustively re-enumerated the five bridge-bearing extremal graph6 examples. Their ten rooted components fall into three rooted isomorphism types A (order 7, gamma_LD 3, 14 minimum sets), B (order 7, gamma_LD 3, 18 minimum sets), and C (order 9, gamma_LD 4, 36 minimum sets). The five pairings are A+A, A+B, B+B, C+A and C+B; whole-graph gamma_LD equals the sum of the component values in all five cases.
+- The remaining five low-connectivity extremal graphs are bridgeless with vertex- and edge-connectivity 2. Each has exactly four 2-vertex cut pairs and one 2-edge cut under exhaustive pair checks.
+- Detailed proof, graph6 data, component classifications and cut information are recorded in `proofs/bridge-deficit-bound.md`.
+
+### Updated remaining mathematical target
+
+The global conjecture gamma_LD(G) <= |V(G)|/2 - 1 for connected twin-free cubic graphs of order at least 10 remains unproved, but the bridge-containing case is established. Focus next on bridgeless graphs, beginning with the 2-edge-cut class, where removing the cut produces two boundary vertices on each side and may create twins in the pieces.

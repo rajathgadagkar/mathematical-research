@@ -84,15 +84,15 @@ The profiler is exhaustive for the five manifest entries. Its output is finite c
 
 ### Diagnose cross-component signature collisions
 
-The two-terminal profiler also classifies every locally feasible pair that fails the full-graph LD test. It reports whether the duplicated signatures belong to:
-- an A-side terminal and B-side terminal;
-- an A-side terminal and B-side internal vertex;
-- an A-side internal vertex and B-side terminal;
-- an A-side internal vertex and B-side internal vertex.
+The two-terminal profiler classifies every locally feasible pair that fails the full-graph LD test. It distinguishes:
+- a first-side terminal and a second-side terminal;
+- a first-side terminal and a second-side internal vertex;
+- a first-side internal vertex and a second-side terminal;
+- a first-side internal vertex and a second-side internal vertex.
 
-For each category, it retains one concrete witness: the two outside vertices, their common signature, the selected terminal masks, and the external masks. Since the component configurations have already passed local validation, any remaining failure should be a cross-component duplicate signature; an undominated vertex or within-side duplicate causes the script to stop with an error.
+The current version retains one concrete witness per category and enumerates every duplicate-signature vertex pair, not just the first duplicate for a configuration pair. Since the component configurations have already passed local validation, an undominated vertex or within-side duplicate causes the script to stop with an error.
 
-After pulling the latest script, rerun the same command and inspect the added `cross_component_conflict_categories` and `first_conflict_examples_by_category` fields. These diagnostics are intended to identify the minimal boundary information needed for a general composition theorem.
+Inspect `invalid_configuration_pairs`, `cross_component_signature_conflicts`, `cross_component_conflict_categories`, and `conflict_examples_by_category`. The first field counts failing pairs of local configurations; the third and second fields count actual duplicate vertex pairs, grouped by role.
 
 
 ### Exact 2-edge-cut interface criterion and collision diagnostics

@@ -111,3 +111,6 @@ Rerun after pulling the latest script. Earlier output from versions before this 
 
 
 The newest version additionally reports `collision_multiplicity_histogram`, keyed by the number of distinct duplicate-signature vertex pairs in a failing configuration pair, and up to five `multiple_collision_examples`. This distinguishes the number of invalid pairs from the total number of collision pairs. For example, an invalid pair with two different duplicated-signature pairs contributes 1 to `invalid_configuration_pairs` and 2 to `cross_component_signature_conflicts`.
+
+
+**Scope:** the current two-terminal criterion assumes the two cut edges are vertex-disjoint, so there are two distinct terminals on each side. This is the case for all five examples in the current manifest. A general treatment must separately handle 2-edge cuts whose edges share an endpoint.

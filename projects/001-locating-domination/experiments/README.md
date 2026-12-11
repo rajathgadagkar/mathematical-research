@@ -399,3 +399,38 @@ two-terminal graph; the reduced graph need not itself have its terminals on
 a common 4-cycle. Thus this is one branch of a strong-induction proof of the
 full triangle-free statement, not a standalone proof of the common-cycle
 subclass at all orders.
+
+
+## Adjacent-terminal triangle-free census and proof case split
+
+The adjacent-terminal class is audited by
+projects/001-locating-domination/experiments/adjacent_terminal_census.py.
+For each supplied nauty graph6 stream, it filters to connected twin-free
+graphs with degree sequence (2,2,3,...,3), whose degree-2 vertices are
+adjacent, then to triangle-free graphs. It partitions the triangle-free
+graphs into:
+- no 4-cycle;
+- a 4-cycle containing both terminals;
+- 4-cycles avoiding both terminals.
+
+It also performs an exact search for an LD-set of size n/2-1 in every
+triangle-free adjacent-terminal graph. If none exists at order n>=10, the
+published subcubic n/2 bound forces gamma_LD=n/2.
+
+Run on the existing streams:
+
+    .venv/bin/python projects/001-locating-domination/experiments/adjacent_terminal_census.py \
+      --files /tmp/two-terminal-8.g6 /tmp/two-terminal-10.g6 \
+              /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 \
+              /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 \
+      > /tmp/adjacent-terminal-census.jsonl
+
+    tail -n 1 /tmp/adjacent-terminal-census.jsonl \
+      | .venv/bin/python -m json.tool
+
+The formal structural split is in
+proofs/adjacent-terminal-triangle-free-case-split.md. The no-4-cycle case
+is proved by the matching-number theorem plus a perfect-matching construction.
+The common-terminal 4-cycle case reduces to order n-2, with the order-8 base
+already audited. The remaining unresolved case has at least one 4-cycle and
+all 4-cycles avoid the two terminals.

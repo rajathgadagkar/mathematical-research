@@ -1,0 +1,21 @@
+{
+  "scope": "Complete nauty geng -cq -d2 -D3 14 census, filtered to connected graphs with degree sequence (2,2,3,...,3).",
+  "order": 14,
+  "geng_records_read": 56973,
+  "exact_two_terminal_degree_sequence": 7589,
+  "graphs_with_twins": 2376,
+  "twin_free_two_terminal_graphs": 5213,
+  "non_tight_twin_free_graphs": 5213,
+  "tight_twin_free_graphs": 0,
+  "tight_component_properties": {
+    "property_P_robust_cheap_boundary_state": "not applicable; no tight twin-free components",
+    "property_Q_minimum_set_contains_both_terminals": "not applicable; no tight twin-free components",
+    "property_R_each_terminal_removable_from_a_minimum_set": "not applicable; no tight twin-free components"
+  },
+  "first_failure_examples": {
+    "property_P": [],
+    "property_Q": [],
+    "property_R": []
+  },
+  "caveat": "The census is exhaustive for the generated order-14 class only. It does not imply that all higher-order twin-free two-terminal subcubic graphs are non-tight."
+}

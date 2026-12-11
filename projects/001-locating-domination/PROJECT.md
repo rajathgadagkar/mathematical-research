@@ -40,7 +40,7 @@ A graph is cubic if every vertex has degree 3. In the source paper, twin-free me
 - open twins u != v with N(u)=N(v);
 - closed twins u != v with N[u]=N[v].
 
-We will prove and document any simplification of these conditions for cubic graphs rather than assume it silently.
+**Correction concerning locating signatures:** The paper defines I_G(D;v)=N[v] intersect D, using *closed* neighbourhoods for all vertices. For v outside D, this agrees with N(v) intersect D, which is the signature used in the locating condition. Domination, however, must also check vertices of D (each is in its own closed neighbourhood). Our software and Lean definitions must mirror this accurately.
 
 ## Initial objective
 
@@ -60,6 +60,8 @@ We will prove and document any simplification of these conditions for cubic grap
 - Check each purported minimum with both a witness upper bound and a lower-bound certificate (exhaustion or solver certificate).
 - Do not claim exhaustive coverage unless the generator's coverage and counts have been checked against an authoritative enumeration.
 - Do not infer an infinite theorem from finite data.
+
+For cubic graphs on 12 vertices, the House of Graphs catalogue reports 85 connected non-isomorphic cubic graphs. This is our target count for validating the order-12 enumeration; it must not be interpreted as 85 twin-free graphs or 85 tight graphs.
 
 ## Formalization plan
 

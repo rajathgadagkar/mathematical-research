@@ -252,3 +252,18 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Justification: locating-domination is monotone under adding selected vertices. If any LD-set of size at most n/2-1 exists, it can be extended to size exactly n/2-1. The published subcubic upper bound gives gamma_LD(H)<=n/2 for each connected twin-free subcubic graph with no isolated vertices. Therefore, if no LD-set of size n/2-1 exists, gamma_LD(H)=n/2.
 - Only tight graphs then require enumerating every size-n/2 LD-set for the P/Q/R profiles. This is an exact optimization under the script's graph filter and published-bound assumption.
 - Next run should reuse the order-4 through order-14 graph6 files to confirm unchanged census counts under the optimized code, then generate and audit order 16.
+
+
+## 2026-12-11 — Exhaustive order-16 two-terminal component census
+
+- User ran nauty `geng -cq -d2 -D3 16`, then the optimized terminal-removal audit.
+- The generator emitted 848,895 connected records. Exactly 82,944 had degree sequence (2,2,3,...,3).
+- Among these, 22,886 had open or closed twins and 60,058 were twin-free.
+- All 60,058 twin-free graphs were non-tight: none had gamma_LD=8. Therefore every twin-free two-terminal component in this class at order 16 has gamma_LD <= 7 = 16/2 - 1.
+- No tight component was emitted, so there were no order-16 instances on which to test P, Q or R and no property counterexamples.
+- Saved the counts in `experiments/results/terminal-removal-16-summary.json`.
+- Regression run of the optimized audit on orders 4–14 reproduced the earlier aggregate counts exactly: 62,071 generator records, 8,561 exact degree-sequence graphs, 2,726 graphs with twins, 5,835 twin-free graphs, and three tight components (orders 6,6,8). This verifies that the optimization did not change the earlier classification.
+- Combined census through order 16: 910,966 generator records, 91,505 exact two-terminal-degree graphs, 25,612 with twins and 65,893 twin-free. Exactly three twin-free components are tight (orders 6,6,8); all 65,890 others are strict.
+- Consequently, among all tested orders 10,12,14,16, every twin-free component in this class satisfies gamma_LD <= n/2-1. This remains a finite computational observation.
+- Literature scope check: Proposition 16 of Chakraborty, Hakanen and Lehtilä gives an infinite tight family of twin-free subcubic graphs on 8k+2 vertices. Their construction contains leaves, so it lies outside our present minimum-degree-2 class. This is a key caveat: do not generalize our strict-bound conjecture to all twin-free subcubic graphs.
+- Next direction: use the exact two-terminal class and the published proof's structural reductions to look for a general strictness argument. A further census at order 18 is possible, but likely expensive; first estimate the generator output and consider streaming/batching the audit.

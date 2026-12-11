@@ -98,11 +98,11 @@ Their order-specific histograms are retained in the machine-readable profiler ou
 4. **No single girth or diameter condition is apparent.** More refined local structure or a decomposition theorem may be needed.
 5. **Inspect the actual graph6 encodings.** Classify the five bridge-bearing examples and the five 2-connected-but-not-3-connected examples. Compare their bridge blocks, degree-2 terminals after bridge deletion, and minimum locating-dominating sets.
 
-The empirical conjecture
-[
-\gamma_{LD}(G)\leq |V(G)|/2-1
-]
-for connected twin-free cubic graphs of order at least 10 remains unproved. The structural profiles suggest possible proof directions, but establish no general theorem.
+The full-class working conjecture is:
+
+    gamma_LD(G) <= |V(G)|/2 - 1
+
+for connected twin-free cubic graphs of order at least 10. It remains unproved for the full class, although the bridge-containing subcase is established by the theorem documented below. The structural profiles alone do not establish the bridgeless case.
 
 
 ## Bridge decomposition: a proved subfamily bound

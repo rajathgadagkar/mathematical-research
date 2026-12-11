@@ -131,6 +131,8 @@ def main() -> int:
     per_order: dict[str, Counter[str]] = {}
     examples: dict[str, list[dict[str, Any]]] = {}
     terminal_cycle_histograms: dict[str, dict[str, Counter[str]]] = {}
+    terminal_cycle_histograms_by_class: dict[str, dict[str, dict[str, Counter[str]]]] = {}
+    bridge_counts_by_class: dict[str, dict[str, Counter[str]]] = {}
 
     seen_paths: set[Path] = set()
     for path in args.files:
@@ -202,6 +204,22 @@ def main() -> int:
                     str(cycle_profile["max_terminals_on_four_cycle"])
                 ] += 1
 
+                class_histograms = terminal_cycle_histograms_by_class.setdefault(
+                    str(n), {}
+                ).setdefault(category, {
+                    "max_terminals_on_triangle": Counter(),
+                    "max_terminals_on_four_cycle": Counter(),
+                })
+                class_histograms["max_terminals_on_triangle"][
+                    str(cycle_profile["max_terminals_on_triangle"])
+                ] += 1
+                class_histograms["max_terminals_on_four_cycle"][
+                    str(cycle_profile["max_terminals_on_four_cycle"])
+                ] += 1
+                bridge_counts_by_class.setdefault(str(n), {}).setdefault(
+                    category, Counter()
+                )[str(bridges)] += 1
+
                 if len(examples.setdefault(category, [])) < args.examples_per_class:
                     examples[category].append({
                         "order": n,
@@ -245,6 +263,27 @@ def main() -> int:
             }
             for order, histograms in sorted(
                 terminal_cycle_histograms.items(), key=lambda item: int(item[0])
+            )
+        },
+        "terminal_cycle_histograms_by_class": {
+            order: {
+                category: {
+                    key: dict(sorted(counter.items(), key=lambda item: int(item[0])))
+                    for key, counter in sorted(histograms.items())
+                }
+                for category, histograms in sorted(classes.items())
+            }
+            for order, classes in sorted(
+                terminal_cycle_histograms_by_class.items(), key=lambda item: int(item[0])
+            )
+        },
+        "bridge_counts_by_class": {
+            order: {
+                category: dict(sorted(counter.items(), key=lambda item: int(item[0])))
+                for category, counter in sorted(classes.items())
+            }
+            for order, classes in sorted(
+                bridge_counts_by_class.items(), key=lambda item: int(item[0])
             )
         },
         "examples_emitted": {

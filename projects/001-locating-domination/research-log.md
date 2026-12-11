@@ -315,3 +315,20 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - For our exact two-terminal class, any subcase requiring a leaf in the original graph is excluded by the minimum-degree-2 hypothesis. However, deleting cycle edges or vertices can create leaves and support vertices, so the published reductions do not automatically yield the stronger one-unit saving.
 - The two-degree-2-on-one-4-cycle branch is a promising induction target: deleting the adjacent terminals leaves a smaller graph with two degree-2 vertices. The twin-free reduced-graph branch should be tested first; the twin-producing branch needs its own analysis. No general induction claim is made yet.
 - Added `short_cycle_profile.py`, a streaming census helper that partitions twin-free exact two-terminal graphs into bridgeless girth-at-least-five, girth-at-least-five with bridges, triangle-free with 4-cycles, and triangle-containing classes. It records terminal participation in short cycles and representative graph6 examples. The script has been added to the experiment README; it has not yet been run on the order-16/18 graph6 streams.
+
+
+## 2026-12-12 — Structural classification of the order-16 and order-18 two-terminal censuses
+
+- User ran the streaming `short_cycle_profile.py` on the complete order-16 and order-18 `geng -cq -d2 -D3` streams.
+- Combined generator records: 15,391,469; exact two-terminal degree-sequence graphs: 1,140,624; graphs with twins: 281,722; twin-free graphs: 858,902.
+- The structural classes partition the 858,902 twin-free graphs:
+  - bridgeless girth at least five: 18,703 (1,240 at order 16; 17,463 at order 18);
+  - girth at least five with bridges: 0 at both orders;
+  - triangle-free with at least one 4-cycle: 198,640 (13,983; 184,657);
+  - contains a triangle: 641,559 (44,835; 596,724).
+- There are 9,324 bridge-containing twin-free graphs (828 at order 16 and 8,496 at order 18). Since the girth-at-least-five-with-bridges class is empty in these censuses, every bridge-containing graph in these two orders also contains a triangle or a 4-cycle. This is not asserted as an all-orders fact.
+- The maximum number of degree-2 terminals on any triangle is 0 or 1; no triangle contains both terminals in the twin-free census. The combined histogram is 734,261 graphs with no terminal on a triangle and 124,641 with exactly one terminal on some triangle.
+- For 4-cycles, the combined maximum-terminal histogram is 625,549 graphs with no terminal on any 4-cycle, 226,824 with one terminal on some 4-cycle, and 6,529 with two terminals on some 4-cycle. This histogram spans all structural classes, including graphs with triangles.
+- Added the exact aggregate to `experiments/results/short-cycle-census-summary.json`, documented the partition in the experiment README, and modified the profiler to print explicit zero-valued class counters for each order.
+- The 18,703 bridgeless girth-at-least-five graphs are covered by the newly recorded matching-based strict-bound theorem. The two principal remaining structural classes are triangle-free graphs with 4-cycles and graphs containing triangles; the bridge-containing examples lie within these cyclic classes.
+- These are finite exhaustive results at orders 16 and 18. They do not imply that the empty high-girth-with-bridge class remains empty at larger orders.

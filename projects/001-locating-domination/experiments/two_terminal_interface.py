@@ -284,6 +284,8 @@ def process_case(
     globally_valid_pairs = 0
     invalid_configuration_pairs = 0
     collision_pair_count = 0
+    collision_multiplicity: Counter[int] = Counter()
+    multiple_collision_examples: list[dict[str, Any]] = []
     conflict_categories: Counter[str] = Counter()
     conflict_examples: dict[str, dict[str, Any]] = {}
     best_total: int | None = None
@@ -308,6 +310,18 @@ def process_case(
                     conflicts = all_ld_conflicts(graph, selected)
                     if conflicts:
                         invalid_configuration_pairs += 1
+                        collision_multiplicity[len(conflicts)] += 1
+                        if len(conflicts) > 1 and len(multiple_collision_examples) < 5:
+                            multiple_collision_examples.append({
+                                "selected_terminal_masks_A_B": [
+                                    config_first["terminal_mask"],
+                                    config_second["terminal_mask"],
+                                ],
+                                "external_masks_A_B": [mask_second, mask_first],
+                                "selected_A": sorted(config_first["selected"]),
+                                "selected_B": sorted(config_second["selected"]),
+                                "conflicts": conflicts,
+                            })
                         for conflict in conflicts:
                             if conflict["kind"] != "duplicate":
                                 raise RuntimeError(
@@ -393,6 +407,11 @@ def process_case(
         "invalid_configuration_pairs": invalid_configuration_pairs,
         "cross_component_signature_conflicts": collision_pair_count,
         "cross_component_conflict_categories": dict(sorted(conflict_categories.items())),
+        "collision_multiplicity_histogram": {
+            str(multiplicity): count
+            for multiplicity, count in sorted(collision_multiplicity.items())
+        },
+        "multiple_collision_examples": multiple_collision_examples,
         "conflict_examples_by_category": conflict_examples,
         "whole_graph_gamma_LD": best_total,
         "whole_graph_minimum_set_count": minimum_set_count,

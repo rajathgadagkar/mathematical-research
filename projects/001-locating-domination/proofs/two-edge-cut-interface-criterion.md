@@ -7,7 +7,7 @@ Let A and B be disjoint finite simple graphs. Let
 X=\{x_1,x_2\}\subseteq V(A),\qquad
 Y=\{y_1,y_2\}\subseteq V(B),
 \]
-where the four terminals are distinct. Form G by adding exactly the two edges x1-y1 and x2-y2 between A and B, with no other cross-edges.
+where the four terminals are distinct. Thus the two cut edges form a matching: they are vertex-disjoint, with one distinct endpoint on each side. Form G by adding exactly the two edges x1-y1 and x2-y2 between A and B, with no other cross-edges. The criterion below does not yet cover a 2-edge cut whose two edges share an endpoint.
 
 Choose D_A subseteq V(A), D_B subseteq V(B), and put D = D_A union D_B.
 

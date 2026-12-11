@@ -381,3 +381,18 @@ Audit the order-8 adjacent-terminal base case exactly:
 The base audit uses exhaustive subset search and separately reports the
 number of connected twin-free order-8 graphs with adjacent degree-2
 terminals, their exact gamma_LD distribution, and any tight examples.
+
+
+### Order-8 base case for the adjacent-terminal 4-cycle reduction
+
+The complete `geng -cq -d2 -D3 8` stream has 60 records. Nineteen have the
+target degree sequence, eight of those have twins, and eleven are twin-free.
+Exactly two twin-free graphs have adjacent degree-2 terminals; exact exhaustive
+search gives `gamma_LD=3` for both. Thus both attain the required base bound
+`3=8/2-1`. This verifies a class broader than the required triangle-free
+base, since the audit does not impose triangle-freeness.
+
+The result is stored in `results/adjacent-terminal-order8-summary.json`.
+Consequently, the common-4-cycle reduction now proves the strict bound for
+every connected triangle-free twin-free two-terminal graph of even order
+at least 10 whose two degree-2 terminals lie on a common 4-cycle.

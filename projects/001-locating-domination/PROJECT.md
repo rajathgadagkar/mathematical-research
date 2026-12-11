@@ -1,67 +1,75 @@
-# Project 001 — Locating-domination in connected twin-free cubic graphs
+# Project 001: Locating-domination in connected twin-free cubic graphs
 
-**Area:** Graph theory; domination; identification codes
-**Status:** FOUNDATIONS / LITERATURE REVIEW
-**Opened:** 2026-12-11
-**Core object:** Finite connected, twin-free, cubic graphs
+## Research theme
 
-## Why this project belongs here
+Study the location-domination number of connected twin-free cubic graphs, with emphasis on extremal examples, structural characterizations, constructions, and asymptotic behaviour.
 
-This is our first focused mathematical investigation. It begins from a published open question, but the scope is broader than attempting to answer that one question. We will study the locating-domination structure of cubic graphs, reproduce known examples and bounds, investigate constructions and structural lemmas, and determine whether the work leads to a new theorem, classification, family, or counterexample.
+This is a mathematical research project, not merely an attempt to prove a named conjecture. It may lead to new lemmas, constructions, bounds, characterizations, algorithms, or a resolution of an open problem.
 
-## Initial research question
+## Primary published open questions
 
-Can we construct and characterize connected twin-free cubic graphs whose location-domination number is exactly half their order? In particular, can we find a new tight example beyond the small examples in the literature, and can any such example be extended to an infinite family?
+Chakraborty, Hakanen and Lehtilä (2026), *The n/2-bound for locating-dominating sets in subcubic graphs*, arXiv:2406.19278v2, conclusion:
 
-This question is a starting point, not a claim that a new example or construction exists.
+- **Open Problem 22:** Does there exist an infinite family of connected (twin-free) cubic graphs G with gamma_LD(G)=|V(G)|/2?
+- The authors note that a single connected twin-free cubic graph on at least ten vertices attaining equality would already be interesting.
+- **Open Problem 23:** What is the asymptotically tight upper bound for gamma_LD among connected twin-free cubic graphs on at least ten vertices?
+
+The exact wording and scope are transcribed in `literature/2026-subcubic-paper-audit.md`.
+
+## What is already known
+
+- For a graph G and locating-dominating set D, every vertex outside D has a nonempty open-neighbourhood signature N(v) intersect D, and these signatures are pairwise distinct.
+- Foucaud and Henning (2016) proved the n/2 upper bound for twin-free cubic graphs.
+- Chakraborty, Hakanen and Lehtilä (2026) proved the n/2 bound for all connected cubic graphs except K4 and K3,3, including graphs with twins.
+- Their Proposition 21 gives an infinite tight family among connected twin-free **subcubic** graphs, but those examples are not cubic.
+- The 2026 article reports known connected twin-free cubic tight examples only on 6 and 8 vertices; the authors manually checked all connected twin-free cubic graphs on 10 vertices and found no tight examples.
+
+Therefore, **we must not describe the n/2 upper bound for cubic graphs as open**. Our focus is tightness, classification, structural properties and asymptotics.
 
 ## Definitions
 
-Let `G = (V,E)` be a finite simple undirected graph. For `v ∈ V`, let `N(v)` be its open neighbourhood and `N[v] = N(v) ∪ {v}` its closed neighbourhood.
+Let G=(V,E) be a finite simple undirected graph. For v in V, N(v) is its open neighbourhood and N[v]=N(v) union {v}.
 
-A set `D ⊆ V` is a **locating-dominating set** if:
+A set D subset V is locating-dominating if:
+1. For every v in V\D, N(v) intersect D is nonempty.
+2. For distinct u,v in V\D, N(u) intersect D is not equal to N(v) intersect D.
 
-1. Every vertex `v ∈ V \ D` has at least one neighbour in `D`.
-2. For distinct `u,v ∈ V \ D`, the sets `N(u) ∩ D` and `N(v) ∩ D` are different.
+The minimum cardinality is gamma_LD(G).
 
-The minimum size of such a set is the **location-domination number**, denoted `γ_LD(G)`.
+A graph is cubic if every vertex has degree 3. In the source paper, twin-free means having neither:
+- open twins u != v with N(u)=N(v);
+- closed twins u != v with N[u]=N[v].
 
-A graph is **cubic** if every vertex has degree three. It is **twin-free** if no distinct vertices have the same open neighbourhood and no distinct vertices have the same closed neighbourhood. We will state explicitly which twin convention each cited theorem uses.
+We will prove and document any simplification of these conditions for cubic graphs rather than assume it silently.
 
-## Initial known-results map
+## Initial objective
 
-The literature includes a half-order upper bound for connected twin-free cubic graphs, small tight examples, and later work on subcubic graphs and related classes. A recent paper by Chakraborty, Hakanen and Lehtilä states further open questions about tight connected twin-free cubic graphs. We must verify every statement and its current status against the original paper and subsequent literature before treating it as open.
+1. Reproduce the known tight graphs on 6 and 8 vertices.
+2. Independently reproduce the order-10 nonexistence result reported by the authors.
+3. Exhaustively enumerate connected cubic graphs on 12 vertices, filter twin-free graphs, and compute exact locating-domination numbers.
+4. Extend the computational study to higher orders where feasible.
+5. Study structure of extremal and near-extremal graphs.
+6. Seek an infinite construction or a rigorous asymptotic bound / characterization.
 
-The working hypothesis is not that an infinite family must exist. We will investigate both constructive possibilities and structural obstructions.
+## Computation policy
 
-## Initial work packages
+- Use a canonical, documented generator (nauty/geng or an equivalent independently validated generator).
+- Record generator version, command line, graph counts, filtering rules, and graph6/sparse6 data.
+- Validate graph properties independently.
+- Compute gamma_LD exactly by exhaustive subset search or a verifiably correct SAT/ILP encoding.
+- Check each purported minimum with both a witness upper bound and a lower-bound certificate (exhaustion or solver certificate).
+- Do not claim exhaustive coverage unless the generator's coverage and counts have been checked against an authoritative enumeration.
+- Do not infer an infinite theorem from finite data.
 
-1. Read the original locating-domination papers and reproduce the exact definitions and theorems.
-2. Build a table of known connected twin-free cubic examples and exact `γ_LD` values.
-3. Reproduce the known prism and cube examples computationally.
-4. Validate the graph-generation and twin-detection pipeline against trusted small-order counts.
-5. Perform exhaustive computations only when the full search space and generator configuration are verified.
-6. Investigate structural features of tight and near-tight graphs.
-7. Develop candidate lemmas and constructions; seek counterexamples before proving them.
-8. Formalize stable definitions and central finite lemmas in Lean 4.
-9. Reassess the research question and novelty against the latest literature.
+## Formalization plan
 
-## Possible outcomes
+Formalize finite simple graphs, open neighbourhood, degree, cubicity, open/closed twins, domination, locating signatures and locating-domination in Lean 4. Then formalize:
+- correctness of the computational checker on finite graphs;
+- explicit known graph witnesses and their exact gamma_LD;
+- any new structural lemma or infinite-family theorem.
 
-- A new tight example or infinite family.
-- A structural characterization of equality or near-equality cases.
-- A stronger upper bound or a new lower-bound construction.
-- A useful lemma or proof technique applicable to a broader graph class.
-- A carefully established obstruction or negative result.
+Lean formalization is an independent proof check, not a replacement for checking that theorem statements match the mathematical literature.
 
-A computational observation alone is not automatically a publication-level contribution.
+## Current status
 
-## Suggested project structure
-
-- `literature/`: original papers, notes, citation map.
-- `notes/`: definitions, examples, derivations, ideas.
-- `experiments/`: scripts, raw output, and experiment reports.
-- `proofs/`: human-readable proof attempts and completed proofs.
-- `lean/`: Lean 4 formalization.
-- `manuscript/`: LaTeX source and figures.
-- `audit/`: adversarial review, statement-fidelity and novelty checks.
+**Literature audit corrected; computation not yet exhaustive.** The order-12 search is the next milestone. No new theorem or counterexample is claimed.

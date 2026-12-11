@@ -21,12 +21,24 @@ The proposition applies to twin-free subcubic graphs, not only to cubic graphs.
 
     gamma_LD(G) <= gamma_LD(A) + gamma_LD(B).
 
-**Proof.** Set D = D_A ∪ D_B. Every vertex outside D already has a nonempty signature using selected vertices in its own side, so it remains dominated in G.
+**Proof.** Set D = D_A ∪ D_B. For each vertex outside D in A, its local signature
+\[
+S_A(v)=N_A(v)\cap D_A
+\]
+is nonempty, and the analogous local signature \(S_B(w)=N_B(w)\) is nonempty for every \(w\in V(B)\setminus D_B\).
 
-Within A, the only signature that can change is that of x: it may acquire y if y is in D_B. Since y is not in D_A and no other vertex of A is adjacent to y, this new marker cannot create a collision with the signature of another vertex of A. Thus signatures remain pairwise distinct within A. The same argument applies within B.
+The only vertex of A whose signature can acquire a vertex from B is x, and it acquires y precisely when y is in D_B. Symmetrically, only y can acquire x, and it does so precisely when x is in D_A. Thus every vertex outside D remains dominated.
 
-It remains to rule out equality between a signature from A and one from B. Every such signature contains a nonempty subset of selected vertices from its own side. An A-side signature can contain a B-side selected vertex only if it is the signature of x and y is selected. A B-side signature can contain an A-side selected vertex only if it is the signature of y and x is selected. For a cross-side equality, both additions would be necessary. But then y is selected, so y cannot be the outside vertex whose signature is being compared. This is a contradiction. Hence signatures from opposite sides cannot coincide, and D is locating-dominating in G. QED.
+Signatures remain distinct within A: the signatures were already distinct in A, and if x is outside D_A its augmented signature contains y, which no other A-side signature can contain. The same argument applies within B.
 
+For signatures on opposite sides, consider four cases.
+
+1. If neither x nor y is selected, every A-side signature is a nonempty subset of D_A and every B-side signature is a nonempty subset of D_B. These sets are disjoint.
+2. If y is selected but x is not, the only A-side signature that can contain y is the signature of x. That signature also contains the nonempty local set S_A(x) subset of D_A. Every B-side signature is a subset of D_B, so it cannot equal this signature; the other A-side signatures are nonempty subsets of D_A and cannot equal a B-side signature either.
+3. If x is selected but y is not, the symmetric argument applies. The only B-side signature that can contain x is the signature of y, and it also contains the nonempty local set S_B(y) subset of D_B.
+4. If both x and y are selected, neither has a signature. Every remaining A-side signature is a nonempty subset of D_A, and every remaining B-side signature is a nonempty subset of D_B, so they cannot be equal.
+
+Thus all outside signatures in G are nonempty and pairwise distinct. Therefore D is locating-dominating in G. QED.
 ## 3. Bridge-deficit theorem
 
 **Theorem.** If G is a connected twin-free cubic graph with a bridge and n = |V(G)|, then

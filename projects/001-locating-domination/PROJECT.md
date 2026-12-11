@@ -42,14 +42,32 @@ A graph is cubic if every vertex has degree 3. In the source paper, twin-free me
 
 **Correction concerning locating signatures:** The paper defines I_G(D;v)=N[v] intersect D, using *closed* neighbourhoods for all vertices. For v outside D, this agrees with N(v) intersect D, which is the signature used in the locating condition. Domination, however, must also check vertices of D (each is in its own closed neighbourhood). Our software and Lean definitions must mirror this accurately.
 
-## Initial objective
+## Computational milestones
 
-1. Reproduce the known tight graphs on 6 and 8 vertices.
-2. Independently reproduce the order-10 nonexistence result reported by the authors.
-3. Exhaustively enumerate connected cubic graphs on 12 vertices, filter twin-free graphs, and compute exact locating-domination numbers.
-4. Extend the computational study to higher orders where feasible.
-5. Study structure of extremal and near-extremal graphs.
-6. Seek an infinite construction or a rigorous asymptotic bound / characterization.
+The following connected-cubic graph censuses have been completed with nauty/geng and the primary exact checker. Each census count matched the expected connected-cubic count, and each was independently cross-checked using the NetworkX set-based implementation.
+
+| Order n | Connected cubic graphs | Twin-free graphs | gamma_LD distribution among twin-free graphs | Maximum gamma_LD | Tight twin-free graphs |
+|---:|---:|---:|---|---:|---:|
+| 10 | 19 | 12 | 4: 12 | 4 | 0 |
+| 12 | 85 | 52 | 4: 33; 5: 19 | 5 | 0 |
+| 14 | 509 | 321 | 5: 301; 6: 20 | 6 | 0 |
+| 16 | 4,060 | 2,720 | 6: 2,713; 7: 7 | 7 | 0 |
+
+At each tested order n=10,12,14,16, the maximum gamma_LD among connected twin-free cubic graphs is n/2 - 1, and at least one graph attains this value. At order 16, exactly seven of the 2,720 twin-free graphs attain it.
+
+The finite data motivates, but does not prove, the working hypothesis:
+
+**For every connected twin-free cubic graph G of order n >= 10, gamma_LD(G) <= n/2 - 1.**
+
+This remains an unproved conjecture. These four finite censuses do not resolve Open Problem 22 or establish an asymptotic theorem for Open Problem 23.
+
+## Next research objectives
+
+1. Profile the graphs attaining gamma_LD = n/2 - 1 at orders 10, 12, 14 and 16.
+2. Investigate their girth, diameter, vertex- and edge-connectivity, bridges, articulation points, cycle structure, perfect matchings and automorphisms.
+3. Look for structural characterizations, a recursive construction, or a proof mechanism explaining the one-unit deficit.
+4. Extend the census to order 18 if computation and validation remain feasible.
+5. Formalize core graph definitions and any proved structural lemmas in Lean 4.
 
 ## Computation policy
 
@@ -60,8 +78,6 @@ A graph is cubic if every vertex has degree 3. In the source paper, twin-free me
 - Check each purported minimum with both a witness upper bound and a lower-bound certificate (exhaustion or solver certificate).
 - Do not claim exhaustive coverage unless the generator's coverage and counts have been checked against an authoritative enumeration.
 - Do not infer an infinite theorem from finite data.
-
-For cubic graphs on 12 vertices, the House of Graphs catalogue reports 85 connected non-isomorphic cubic graphs. This is our target count for validating the order-12 enumeration; it must not be interpreted as 85 twin-free graphs or 85 tight graphs.
 
 ## Formalization plan
 
@@ -74,4 +90,4 @@ Lean formalization is an independent proof check, not a replacement for checking
 
 ## Current status
 
-**Literature audit corrected; computation not yet exhaustive.** The order-12 search is the next milestone. No new theorem or counterexample is claimed.
+**Four exhaustive finite-order censuses (10, 12, 14 and 16) have been completed and independently cross-checked.** No tight connected twin-free cubic graph appears at these orders. The one-unit-deficit bound is attained at every tested order, with seven order-16 extremal graphs. Structural analysis is now the immediate next milestone. No general theorem or resolution of the cited open problems is claimed.

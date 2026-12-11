@@ -175,3 +175,10 @@ done
 ```
 
 The audit outputs one record for every tight twin-free component and a final summary. The final summary includes per-order generator-record, degree-sequence, twin-free and tight-graph counts, so the coverage at each order can be inspected separately. Inspect `terminal_removal_property`, `robust_cheap_boundary_state_property`, and `both_terminal_minimum_property`. A zero count for either P or Q gives a concrete counterexample to the sufficient-state programme. The small fixtures only validate the implementation on known components; the nauty census is the substantive broader test.
+
+
+### Completed census through order 12
+
+The exhaustive terminal-state audit has been run on connected `(2,2,3,...,3))-degree graphs of orders 4, 6, 8, 10 and 12. The aggregate and per-order counts are stored in `results/terminal-removal-census-summary.json`.
+
+There were 972 graphs with the target degree sequence, 622 twin-free graphs, and exactly three tight twin-free graphs (orders 6, 6 and 8). All three satisfy P, Q and R. No counterexample to these properties was found through order 12. This remains a finite-order observation, not a theorem for arbitrary order.

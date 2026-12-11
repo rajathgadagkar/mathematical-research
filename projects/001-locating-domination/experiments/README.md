@@ -322,7 +322,7 @@ conditional counts.
 
 The user's refined run gives the following breakdown inside the triangle-free
 4-cycle class. Entries count graphs by the maximum number of degree-2
-terminals lying together on a 4-cycle:
+terminals lying together on any one 4-cycle:
 
 | Number of terminals on a 4-cycle | Order 16 | Order 18 | Combined |
 |---|---:|---:|---:|
@@ -335,8 +335,10 @@ were opposite, their degree-2 neighbourhoods would be identical, making them
 open twins.
 
 For the triangle-containing class, the maximum number of degree-2 terminals
-on a triangle is 0 for 516,918 graphs and 1 for 124,641 graphs. Thus no
-triangle contains both terminals in these twin-free censuses.
+on any one triangle is 0 for 516,918 graphs and 1 for 124,641 graphs. Thus no
+triangle contains both terminals in these twin-free censuses. The latter count
+means at least one triangle contains a terminal; the two terminals may occur
+on separate triangles in the same graph.
 
 Bridge-count distributions (number of bridges per graph) are:
 

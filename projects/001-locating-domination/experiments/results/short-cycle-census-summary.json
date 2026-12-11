@@ -170,5 +170,83 @@
     "Among triangle-containing graphs, no triangle contains both degree-2 terminals: 516,918 graphs have no terminal on any triangle and 124,641 have exactly one terminal on some triangle.",
     "Across the 858,902 twin-free graphs at orders 16 and 18, bridge-count distribution is 849,578 with no bridges, 8,656 with one bridge, 639 with two bridges and 29 with three bridges.",
     "The 234 bridge-containing graphs in the triangle-free-with-four-cycle class and the bridge-containing triangle graphs together account for all 9,324 bridge-containing examples. These are finite census observations only."
-  ]
+  ],
+  "refined_run_verified": {
+    "source": "User-run short_cycle_profile.py on /tmp/two-terminal-16.g6 and /tmp/two-terminal-18.g6",
+    "conditional_counts": {
+      "triangle_free_with_four_cycle": {
+        "max_terminals_on_four_cycle": {
+          "0": 135848,
+          "1": 61267,
+          "2": 1525
+        }
+      },
+      "contains_triangle": {
+        "max_terminals_on_triangle": {
+          "0": 516918,
+          "1": 124641
+        },
+        "max_terminals_on_four_cycle": {
+          "0": 471998,
+          "1": 165557,
+          "2": 5004
+        }
+      }
+    },
+    "bridge_counts_by_class": {
+      "16": {
+        "bridgeless_girth_at_least_five": {
+          "0": 1240
+        },
+        "triangle_free_with_four_cycle": {
+          "0": 13968,
+          "1": 15
+        },
+        "contains_triangle": {
+          "0": 44022,
+          "1": 756,
+          "2": 54,
+          "3": 3
+        }
+      },
+      "18": {
+        "bridgeless_girth_at_least_five": {
+          "0": 17463
+        },
+        "triangle_free_with_four_cycle": {
+          "0": 184438,
+          "1": 210,
+          "2": 9
+        },
+        "contains_triangle": {
+          "0": 588447,
+          "1": 7675,
+          "2": 576,
+          "3": 26
+        }
+      },
+      "combined": {
+        "bridgeless_girth_at_least_five": {
+          "0": 18703
+        },
+        "triangle_free_with_four_cycle": {
+          "0": 198406,
+          "1": 225,
+          "2": 9
+        },
+        "contains_triangle": {
+          "0": 632469,
+          "1": 8431,
+          "2": 630,
+          "3": 29
+        }
+      }
+    },
+    "combined_bridge_count_distribution": {
+      "0": 849578,
+      "1": 8656,
+      "2": 639,
+      "3": 29
+    }
+  }
 }

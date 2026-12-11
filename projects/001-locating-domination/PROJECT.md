@@ -24,7 +24,7 @@ The exact wording and scope are transcribed in `literature/2026-subcubic-paper-a
 - Their Proposition 21 gives an infinite tight family among connected twin-free **subcubic** graphs, but those examples are not cubic.
 - The 2026 article reports known connected twin-free cubic tight examples only on 6 and 8 vertices; the authors manually checked all connected twin-free cubic graphs on 10 vertices and found no tight examples.
 
-Therefore, **we must not describe the n/2 upper bound for cubic graphs as open**. Our focus is tightness, classification, structural properties and asymptotics.
+Therefore, **we must not describe the n/2 upper bound for cubic graphs as open**. Our focus is tightness, classification, structural properties and asymptotics. In addition, a bridge-gluing lemma and Proposition 10 of the 2026 paper imply that every connected twin-free cubic graph containing a bridge satisfies the stronger bound gamma_LD(G) <= |V(G)|/2 - 1. The proof is in `proofs/bridge-deficit-bound.md`; hence any tight example for Open Problem 22 must be bridgeless.
 
 ## Definitions
 
@@ -55,19 +55,19 @@ The following connected-cubic graph censuses have been completed with nauty/geng
 
 At each tested order n=10,12,14,16, the maximum gamma_LD among connected twin-free cubic graphs is n/2 - 1, and at least one graph attains this value. At order 16, exactly seven of the 2,720 twin-free graphs attain it.
 
-The finite data motivates, but does not prove, the working hypothesis:
+The finite data motivates the working hypothesis below for the full class. Its bridge-containing subcase is already proved by the bridge-deficit theorem in `proofs/bridge-deficit-bound.md`; the unresolved subcase is bridgeless graphs:
 
 **For every connected twin-free cubic graph G of order n >= 10, gamma_LD(G) <= n/2 - 1.**
 
-This remains an unproved conjecture. These four finite censuses do not resolve Open Problem 22 or establish an asymptotic theorem for Open Problem 23.
+This remains unproved for the full class, although the bridge-containing subcase is established. These four finite censuses do not resolve Open Problem 22 or establish an asymptotic theorem for Open Problem 23.
 
 ## Next research objectives
 
-1. Profile the graphs attaining gamma_LD = n/2 - 1 at orders 10, 12, 14 and 16.
-2. Investigate their girth, diameter, vertex- and edge-connectivity, bridges, articulation points, cycle structure, perfect matchings and automorphisms.
-3. Look for structural characterizations, a recursive construction, or a proof mechanism explaining the one-unit deficit.
+1. Analyze bridgeless extremal graphs, especially those with 2-edge cuts or 2-vertex cuts.
+2. Seek a two-edge-cut decomposition inequality that accounts for the two boundary vertices on each side and possible twins created by cutting.
+3. Look for a proof mechanism for the one-unit deficit in bridgeless graphs.
 4. Extend the census to order 18 if computation and validation remain feasible.
-5. Formalize core graph definitions and any proved structural lemmas in Lean 4.
+5. Formalize the bridge-gluing lemma, bridge-deficit theorem and any further structural results in Lean 4.
 
 ## Computation policy
 
@@ -90,4 +90,4 @@ Lean formalization is an independent proof check, not a replacement for checking
 
 ## Current status
 
-**Four exhaustive finite-order censuses (10, 12, 14 and 16) have been completed and independently cross-checked.** No tight connected twin-free cubic graph appears at these orders. The one-unit-deficit bound is attained at every tested order, with seven order-16 extremal graphs. Structural analysis is now the immediate next milestone. No general theorem or resolution of the cited open problems is claimed.
+**Four exhaustive finite-order censuses (10, 12, 14 and 16) have been completed and independently cross-checked.** No tight connected twin-free cubic graph appears at these orders. The one-unit-deficit bound is attained at every tested order, with seven order-16 extremal graphs. In addition, the bridge-containing subcase of the one-unit-deficit bound is now proved. The unresolved target is the bridgeless subfamily. No resolution of Open Problem 22 or Open Problem 23 is claimed.

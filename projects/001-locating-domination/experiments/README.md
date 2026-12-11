@@ -93,3 +93,18 @@ The two-terminal profiler also classifies every locally feasible pair that fails
 For each category, it retains one concrete witness: the two outside vertices, their common signature, the selected terminal masks, and the external masks. Since the component configurations have already passed local validation, any remaining failure should be a cross-component duplicate signature; an undominated vertex or within-side duplicate causes the script to stop with an error.
 
 After pulling the latest script, rerun the same command and inspect the added `cross_component_conflict_categories` and `first_conflict_examples_by_category` fields. These diagnostics are intended to identify the minimal boundary information needed for a general composition theorem.
+
+
+### Exact 2-edge-cut interface criterion and collision diagnostics
+
+For a cut with edges x1-y1 and x2-y2, local admissibility means that after adding the selected opposite endpoint to each terminal's local signature, every unselected vertex on each side has a nonempty signature and the signatures within that side are pairwise distinct. Under this assumption, internal vertices on opposite sides cannot have equal signatures: their nonempty signatures are subsets of disjoint selected vertex sets. Cross-side collisions can therefore only involve at least one cut terminal.
+
+The exact possibilities are proved in `proofs/two-edge-cut-interface-criterion.md`. The criterion shows that a complete finite interface state need only retain the selected-terminal mask, the local signature class of each unselected terminal (empty, exactly the other selected terminal, or containing an internal selected vertex), and for each selected terminal a flag recording whether an internal vertex has singleton signature consisting of that terminal. The program continues to check complete signatures directly, rather than trusting this compression.
+
+The current profiler enumerates **all** duplicate-signature vertex pairs, not just the first duplicate in an invalid configuration pair. Its output distinguishes:
+- `invalid_configuration_pairs`: number of locally compatible configuration pairs that fail the whole-graph LD test;
+- `cross_component_signature_conflicts`: total number of duplicate-signature vertex pairs across all such configurations;
+- `cross_component_conflict_categories`: counts of those duplicate vertex pairs by terminal/internal roles;
+- `conflict_examples_by_category`: one witness per category.
+
+Rerun after pulling the latest script. Earlier output from versions before this change classified only the first duplicate per invalid configuration pair and must not be interpreted as a full count of duplicate vertex pairs.

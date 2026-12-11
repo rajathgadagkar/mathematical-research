@@ -217,3 +217,5 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Both twin-free order-6 examples satisfy P, Q and R. Their exact profiles are: P-type: 16 minimum LD-sets, R counts (2,2), four cheap mask-3 states of which two have both local terminal signatures nonempty, and four minimum sets containing both terminals. R-type: 14 minimum LD-sets, R counts (1,1), four cheap mask-3 states of which two are robust, and four minimum sets containing both terminals.
 - Added the reproducible census script experiments/terminal_removal_audit.py, graph6 fixtures for the known P/Q/R/S/T rooted pieces, and the formal composition proof proofs/tight-two-terminal-component-gluing.md.
 - Next finite test: run nauty geng -cq -d2 -D3 n for n=4,6,8,10,12 and audit all connected twin-free two-terminal graphs for exact tightness and properties P, Q and R. This is a counterexample search, not a proof of the proposed properties.
+
+- Refined the terminal-state audit summary to report coverage counts separately for each input order, in addition to aggregate counts and failure examples.

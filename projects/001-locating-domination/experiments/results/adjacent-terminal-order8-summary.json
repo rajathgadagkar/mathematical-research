@@ -1,0 +1,15 @@
+{
+  "scope": "Complete nauty geng -cq -d2 -D3 8 census, restricted to connected graphs with degree sequence (2,2,3,3,3,3,3,3), then to twin-free graphs with adjacent degree-2 terminals. Exact gamma_LD computed by exhaustive subset search for every graph in the final class.",
+  "nauty_records_read": 60,
+  "connected_exact_degree_sequence_graphs": 19,
+  "graphs_with_twins": 8,
+  "twin_free_graphs": 11,
+  "twin_free_nonadjacent_terminal_graphs": 9,
+  "twin_free_adjacent_terminal_graphs": 2,
+  "exact_gamma_distribution_for_twin_free_adjacent_terminal_class": {
+    "3": 2
+  },
+  "tight_adjacent_terminal_examples": 0,
+  "conclusion": "Both connected twin-free order-8 two-terminal graphs whose degree-2 terminals are adjacent have gamma_LD=3=8/2-1. In particular, the order-8 triangle-free adjacent-terminal base case required by the common-4-cycle induction is satisfied. The audited class includes all such triangle-free graphs and is a superset of that base class.",
+  "caveat": "The audit computes gamma_LD only for the two twin-free adjacent-terminal graphs. It does not compute gamma_LD for the nine twin-free nonadjacent-terminal graphs, and it does not address other graph orders."
+}

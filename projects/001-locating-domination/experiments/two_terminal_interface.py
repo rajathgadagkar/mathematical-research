@@ -46,25 +46,35 @@ def terminal_mask(selected: set[int], terminals: tuple[int, int]) -> int:
     return sum(1 << i for i, terminal in enumerate(terminals) if terminal in selected)
 
 
-def first_ld_conflict(
+def all_ld_conflicts(
     graph: nx.Graph, selected: set[int]
-) -> dict[str, Any] | None:
-    """Return the first undominated vertex or duplicate-signature pair."""
-    seen: dict[frozenset[int], int] = {}
+) -> list[dict[str, Any]]:
+    """Return every undominated vertex and every pair of equal outside signatures."""
+    by_signature: dict[frozenset[int], list[int]] = {}
+    conflicts: list[dict[str, Any]] = []
+
     for vertex in graph.nodes:
         if vertex in selected:
             continue
         signature = frozenset(set(graph.neighbors(vertex)) & selected)
         if not signature:
-            return {"kind": "undominated", "vertex": vertex, "signature": []}
-        if signature in seen:
-            return {
-                "kind": "duplicate",
-                "vertices": [seen[signature], vertex],
-                "signature": sorted(signature),
-            }
-        seen[signature] = vertex
-    return None
+            conflicts.append({
+                "kind": "undominated",
+                "vertex": vertex,
+                "signature": [],
+            })
+        else:
+            by_signature.setdefault(signature, []).append(vertex)
+
+    for signature, vertices in by_signature.items():
+        if len(vertices) > 1:
+            for u, v in itertools.combinations(vertices, 2):
+                conflicts.append({
+                    "kind": "duplicate",
+                    "vertices": [u, v],
+                    "signature": sorted(signature),
+                })
+    return conflicts
 
 
 def component_configurations(
@@ -272,7 +282,8 @@ def process_case(
 
     locally_compatible_pairs = 0
     globally_valid_pairs = 0
-    cross_conflicts = 0
+    invalid_configuration_pairs = 0
+    collision_pair_count = 0
     conflict_categories: Counter[str] = Counter()
     conflict_examples: dict[str, dict[str, Any]] = {}
     best_total: int | None = None
@@ -294,46 +305,48 @@ def process_case(
                 for config_second in second_configs:
                     locally_compatible_pairs += 1
                     selected = config_first["selected"] | config_second["selected"]
-                    conflict = first_ld_conflict(graph, selected)
-                    if conflict is not None:
-                        if conflict["kind"] != "duplicate":
-                            raise RuntimeError(
-                                "unexpected undominated vertex after both component "
-                                "configurations passed local validation: "
-                                + repr(conflict)
+                    conflicts = all_ld_conflicts(graph, selected)
+                    if conflicts:
+                        invalid_configuration_pairs += 1
+                        for conflict in conflicts:
+                            if conflict["kind"] != "duplicate":
+                                raise RuntimeError(
+                                    "unexpected undominated vertex after both component "
+                                    "configurations passed local validation: "
+                                    + repr(conflict)
+                                )
+                            u, v = conflict["vertices"]
+                            if (u in first) == (v in first):
+                                raise RuntimeError(
+                                    "unexpected within-component collision after local "
+                                    "validation: " + repr(conflict)
+                                )
+                            if u in first:
+                                a_vertex, b_vertex = u, v
+                            else:
+                                a_vertex, b_vertex = v, u
+                            a_role = (
+                                "A_terminal" if a_vertex in set(t_first) else "A_internal"
                             )
-                        u, v = conflict["vertices"]
-                        if (u in first) == (v in first):
-                            raise RuntimeError(
-                                "unexpected within-component collision after local "
-                                "validation: " + repr(conflict)
+                            b_role = (
+                                "B_terminal" if b_vertex in set(t_second) else "B_internal"
                             )
-                        if u in first:
-                            a_vertex, b_vertex = u, v
-                        else:
-                            a_vertex, b_vertex = v, u
-                        a_role = (
-                            "A_terminal" if a_vertex in set(t_first) else "A_internal"
-                        )
-                        b_role = (
-                            "B_terminal" if b_vertex in set(t_second) else "B_internal"
-                        )
-                        category = a_role + "_vs_" + b_role
-                        conflict_categories[category] += 1
-                        cross_conflicts += 1
-                        if category not in conflict_examples:
-                            signature = set(conflict["signature"])
-                            conflict_examples[category] = {
-                                "vertices_A_B": [a_vertex, b_vertex],
-                                "signature": conflict["signature"],
-                                "signature_in_A": sorted(signature & set(first.nodes)),
-                                "signature_in_B": sorted(signature & set(second.nodes)),
-                                "selected_terminal_masks_A_B": [
-                                    config_first["terminal_mask"],
-                                    config_second["terminal_mask"],
-                                ],
-                                "external_masks_A_B": [mask_second, mask_first],
-                            }
+                            category = a_role + "_vs_" + b_role
+                            conflict_categories[category] += 1
+                            collision_pair_count += 1
+                            if category not in conflict_examples:
+                                signature = set(conflict["signature"])
+                                conflict_examples[category] = {
+                                    "vertices_A_B": [a_vertex, b_vertex],
+                                    "signature": conflict["signature"],
+                                    "signature_in_A": sorted(signature & set(first.nodes)),
+                                    "signature_in_B": sorted(signature & set(second.nodes)),
+                                    "selected_terminal_masks_A_B": [
+                                        config_first["terminal_mask"],
+                                        config_second["terminal_mask"],
+                                    ],
+                                    "external_masks_A_B": [mask_second, mask_first],
+                                }
                         continue
 
                     globally_valid_pairs += 1
@@ -377,9 +390,10 @@ def process_case(
         "standalone_minimum_pair_unions_valid": standalone_pair_unions_valid,
         "locally_compatible_configuration_pairs": locally_compatible_pairs,
         "globally_valid_configuration_pairs": globally_valid_pairs,
-        "cross_component_signature_conflicts": cross_conflicts,
+        "invalid_configuration_pairs": invalid_configuration_pairs,
+        "cross_component_signature_conflicts": collision_pair_count,
         "cross_component_conflict_categories": dict(sorted(conflict_categories.items())),
-        "first_conflict_examples_by_category": conflict_examples,
+        "conflict_examples_by_category": conflict_examples,
         "whole_graph_gamma_LD": best_total,
         "whole_graph_minimum_set_count": minimum_set_count,
         "whole_graph_minimum_component_size_distribution": {

@@ -1,24 +1,40 @@
 # Project 001 experiments
 
-The exact graph6 verifier is `ld_audit.py` in this directory.
+The exact graph6 verifier is `ld_audit.py` in this directory. The independent set-based implementation is `crosscheck_networkx.py`.
 
-## Reproduce the order-12 cubic census
+## Reproduce an exhaustive cubic census
 
 Install nauty (on macOS with Homebrew, try `brew install nauty`) and verify that `geng` is on PATH.
 
-From the repository root:
+For example, from the repository root, generate and audit order 16:
 
 ```bash
-geng -cq -d3 -D3 12 | \
-  python3 projects/001-locating-domination/experiments/ld_audit.py \
-  --stdin --expected-count 85 --require-connected-cubic
+geng -cq -d3 -D3 16 > projects/001-locating-domination/experiments/results/cubic-16.g6
+
+python3 projects/001-locating-domination/experiments/ld_audit.py \
+  --file projects/001-locating-domination/experiments/results/cubic-16.g6 \
+  --expected-count 4060 --require-connected-cubic \
+  > projects/001-locating-domination/experiments/results/cubic-16-analysis.jsonl \
+  2> projects/001-locating-domination/experiments/results/cubic-16-summary.json
 ```
 
-The reported 85 count is the independently published House of Graphs count for connected non-isomorphic cubic graphs of order 12. Matching this count is a necessary census check, not by itself a formal proof that the output is correct. Preserve the raw graph6 stream and the nauty version alongside the JSON output.
+The same workflow is used at orders 10, 12 and 14, with expected connected-cubic counts 19, 85 and 509 respectively. The order-16 expected count is 4,060. Preserve the raw graph6 stream, per-graph JSONL and summary JSON alongside the nauty version. The House of Graphs counts are census checks; a matching count is necessary validation, not by itself a formal proof that an external generator is correct.
 
-## What the checker computes
+## Independent exact cross-check
 
-For each graph6 record it independently checks:
+The NetworkX checker uses a separate set-based representation and exhaustive subset search:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/crosscheck_networkx.py \
+  projects/001-locating-domination/experiments/results/cubic-16.g6 \
+  --expected-count 4060 | tail -n 1
+```
+
+The virtual environment must have NetworkX installed. The primary checker itself uses only the Python standard library.
+
+## What the primary checker computes
+
+For each graph6 record it checks:
 - graph6 encoding and simple adjacency;
 - connectedness;
 - degree 3 at every vertex;
@@ -27,4 +43,26 @@ For each graph6 record it independently checks:
 
 A set D is locating-dominating precisely when every vertex v outside D has a nonempty open-neighbourhood signature N(v) intersect D, and these signatures are pairwise distinct. The domination condition for vertices inside D is automatic because the closed neighbourhood of each selected vertex contains itself.
 
-The script uses only the Python standard library. It does not generate graphs: completeness depends on the external generator and the count/provenance checks.
+The primary script does not generate graphs: completeness depends on the external generator and the count/provenance checks.
+
+## Structural profiling of extremal graphs
+
+After producing the per-graph JSONL files for orders 10, 12, 14 and 16, compare all twin-free graphs attaining gamma_LD = n/2 - 1:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/structural_profile.py \
+  projects/001-locating-domination/experiments/results/cubic-10-analysis.jsonl \
+  projects/001-locating-domination/experiments/results/cubic-12-analysis.jsonl \
+  projects/001-locating-domination/experiments/results/cubic-14-analysis.jsonl \
+  projects/001-locating-domination/experiments/results/cubic-16-analysis.jsonl
+```
+
+The script prints each extremal graph's graph6 encoding and profiles:
+- girth and diameter;
+- vertex- and edge-connectivity;
+- number of bridges and articulation points;
+- number of triangles and simple 4-cycles (including cycles with chords);
+- number of perfect matchings;
+- automorphism-group size.
+
+It also prints invariant distributions separately for each order. This is exploratory computational evidence. Any structural pattern must be checked against definitions, independently reproduced where feasible, and proved before being stated as a theorem.

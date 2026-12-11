@@ -204,3 +204,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Each component has even order, since it has exactly two degree-2 vertices and all other vertices have degree 3 (2|E(H)|=3|V(H)|-2). If both components are twin-free, the published subcubic n/2 upper bound applies. If at least one component is strict, integrality improves its contribution by one, proving gamma_LD(G) <= |V(G)|/2 - 1.
 - Added the formal statements and proof to proofs/matching-two-edge-cut-reduction.md, and documented the conditions and limitations in the experiment README.
 - Remaining cases: a component may acquire degree-2 open twins after cutting; both components may be tight at half-order; or both terminal pairs may be adjacent, allowing the Type III alternating-singleton obstruction. These are separate targets, not covered by the corollary.
+
+
+## 2026-12-11 — Tight-component boundary-state reduction and census setup
+
+- Formalized a robust cheap boundary state P for a tight two-terminal component H: a set S of size |V(H)|/2-1 avoids both terminals, is side-admissible when both external mates are selected, and has nonempty local signatures at both terminals.
+- Formalized property Q: some minimum LD-set of H contains both terminals.
+- Proved a composition lemma: if A has P and B has Q, then across any matching 2-edge cut joining their terminals, the union of the P-state on A and the Q minimum LD-set on B is a locating-dominating set. The exact interface criterion excludes Type I because both local A-terminal signatures are nonempty, and excludes Types II and III because both B terminals are selected.
+- Thus P+Q gives gamma_LD(G) <= |V(G)|/2-1 for the two-piece sum. No twin-freeness assumption on the pieces is needed for the composition lemma once the states are present.
+- Kept the earlier single-terminal removal property R as a separate empirical property: for each terminal, a minimum LD-set containing that terminal can be reduced by deleting it to a side-admissible size-|V|/2-1 configuration under its single external mate.
+- Re-examined the complete graph atlas through order 7. Among connected graphs of orders 4 and 6 with degree sequence 2,2,3,...,3, order 4 has one graph (with twins); order 6 has four non-isomorphic graphs, two twin-free, and both twin-free graphs are tight with gamma_LD=3.
+- Both twin-free order-6 examples satisfy P, Q and R. Their exact profiles are: P-type: 16 minimum LD-sets, R counts (2,2), four cheap mask-3 states of which two have both local terminal signatures nonempty, and four minimum sets containing both terminals. R-type: 14 minimum LD-sets, R counts (1,1), four cheap mask-3 states of which two are robust, and four minimum sets containing both terminals.
+- Added the reproducible census script experiments/terminal_removal_audit.py, graph6 fixtures for the known P/Q/R/S/T rooted pieces, and the formal composition proof proofs/tight-two-terminal-component-gluing.md.
+- Next finite test: run nauty geng -cq -d2 -D3 n for n=4,6,8,10,12 and audit all connected twin-free two-terminal graphs for exact tightness and properties P, Q and R. This is a counterexample search, not a proof of the proposed properties.

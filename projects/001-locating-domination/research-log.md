@@ -170,3 +170,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Every collision observed is terminal-internal and hence has singleton common signature equal to the selected opposite terminal. This is empirical for the five cases, not universal for arbitrary matching 2-edge sums.
 - The T+Q case has 401 duplicate pairs across 399 invalid configuration pairs, so at least one failing configuration pair has multiple duplicate pairs. The new multiplicity histogram will determine the exact distribution.
 - The proved interface criterion assumes a matching 2-edge cut with four distinct endpoints. Shared-endpoint 2-edge cuts are not yet covered.
+
+
+## 2026-12-11 — Collision multiplicity resolved for the five matching 2-edge cuts
+
+- User reran the latest `two_terminal_interface.py` after the per-configuration multiplicity histogram was added.
+- For P+Q, R+Q, Q+Q and Q+S, every invalid locally compatible configuration pair has exactly one duplicate-signature vertex pair: histogram counts 90, 100, 400 and 396, respectively.
+- For T+Q, the histogram is `{"1": 397, "2": 2}`: 397 invalid configuration pairs have one duplicate pair and two invalid configuration pairs have two duplicate pairs each. No configuration pair has more than two duplicate pairs.
+- Hence T+Q has 399 invalid configuration pairs but 401 duplicate-signature pairs. The difference of two is exactly explained by the two configurations with two separate collisions; it is not caused by a triple collision.
+- In both multiple-collision configurations, the selected terminal masks are (A,B)=(0,3), external masks (A,B)=(3,0), and selected sets are A={1,7,10}, B={3,4,12,13} in the first and B={3,5,12,14} in the second. Each has duplicate signatures {12} and {3}, on vertex pairs (2,5) and (9,14), or (2,4) and (9,13), respectively.
+- The two collisions in each configuration are distinct terminal/internal obstructions in the same orientation. This finite example demonstrates that both selected-terminal singleton-witness conditions may be triggered simultaneously.
+- Updated `experiments/results/two-edge-cut-analysis.md` with the full histogram and concrete configurations. These findings concern only the five enumerated matching 2-edge cuts and do not establish a general bound.

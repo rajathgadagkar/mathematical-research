@@ -9,9 +9,10 @@ then to twin-free graphs whose two degree-2 vertices are adjacent. It
 classifies the triangle-free graphs by their 4-cycle structure and searches
 exactly for a locating-dominating set of size n/2-1.
 
-For connected twin-free subcubic graphs without isolated vertices, the
-published n/2 bound implies that failure to find an LD-set of size n/2-1
-means gamma_LD=n/2. The order-8 census is included to audit the base case.
+Locating-domination is monotone under adding selected vertices: any
+smaller LD-set can be extended to size n/2-1. Thus failure to find an LD-set
+of size n/2-1 gives gamma_LD >= n/2; the published subcubic n/2 bound then
+gives equality. The order-8 census is included to audit the base case.
 
 This is an exact audit for the supplied nauty streams; it does not establish
 an all-orders theorem.

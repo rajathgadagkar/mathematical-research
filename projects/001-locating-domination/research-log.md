@@ -332,3 +332,10 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Added the exact aggregate to `experiments/results/short-cycle-census-summary.json`, documented the partition in the experiment README, and modified the profiler to print explicit zero-valued class counters for each order.
 - The 18,703 bridgeless girth-at-least-five graphs are covered by the newly recorded matching-based strict-bound theorem. The two principal remaining structural classes are triangle-free graphs with 4-cycles and graphs containing triangles; the bridge-containing examples lie within these cyclic classes.
 - These are finite exhaustive results at orders 16 and 18. They do not imply that the empty high-girth-with-bridge class remains empty at larger orders.
+
+
+## 2026-12-12 — Refined cycle-terminal profiling
+
+- Extended `short_cycle_profile.py` to report terminal-on-triangle and terminal-on-4-cycle histograms separately within each structural class, as well as bridge-count distributions by structural class and order.
+- This refinement is intended to isolate the triangle-free-with-4-cycle subcases according to whether neither, one, or both degree-2 terminals lie on a 4-cycle. It also locates bridge-containing examples within the triangle-containing and triangle-free 4-cycle classes.
+- The previous aggregate counts remain unchanged; rerun orders 16 and 18 to obtain the new conditional histograms. No new mathematical claim is made until those conditional counts have been checked.

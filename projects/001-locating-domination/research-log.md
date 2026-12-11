@@ -307,3 +307,11 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - In both cases, every outside vertex has its matching partner selected, except the two specially treated vertices. Any collision between two matched outside vertices would create a 4-cycle; a collision with a special vertex would also create a 4-cycle. In the near-perfect case the two terminal signatures are distinct by twin-freeness.
 - This proves the strict bound for the bridgeless girth-at-least-five subfamily. It does not cover graphs containing triangles, 4-cycles, or bridges, and does not establish the full two-terminal conjecture.
 - Added the formal proof and a reproduction/scope note to the experiment README. The result is structural and independent of the finite nauty census.
+
+
+## 2026-12-12 — Short-cycle proof-gap map
+
+- Re-read the case split in Proposition 10 of Chakraborty, Hakanen and Lehtilä (2026). In the triangle-free branch, the proof reduces to 4-cycles and separates cases according to whether zero, one or two degree-2 vertices lie on the cycle. When two do, they must be adjacent. In the triangle branch, it separates triangles containing one degree-2 vertex from all-cubic triangles.
+- For our exact two-terminal class, any subcase requiring a leaf in the original graph is excluded by the minimum-degree-2 hypothesis. However, deleting cycle edges or vertices can create leaves and support vertices, so the published reductions do not automatically yield the stronger one-unit saving.
+- The two-degree-2-on-one-4-cycle branch is a promising induction target: deleting the adjacent terminals leaves a smaller graph with two degree-2 vertices. The twin-free reduced-graph branch should be tested first; the twin-producing branch needs its own analysis. No general induction claim is made yet.
+- Added `short_cycle_profile.py`, a streaming census helper that partitions twin-free exact two-terminal graphs into bridgeless girth-at-least-five, girth-at-least-five with bridges, triangle-free with 4-cycles, and triangle-containing classes. It records terminal participation in short cycles and representative graph6 examples. The script has been added to the experiment README; it has not yet been run on the order-16/18 graph6 streams.

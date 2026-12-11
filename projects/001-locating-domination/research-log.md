@@ -361,3 +361,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Proved a one-vertex extension lemma: for every LD-set D' of H', at least one of D' union {s} and D' union {t} is an LD-set of H. Adding s can fail only when a is selected, b is not selected and b's old signature is exactly {a}; in that case adding t is valid. Thus gamma_LD(H)<=gamma_LD(H')+1.
 - Consequently, if the strict bound holds for H' at order n-2, it holds for H. This closes the both-terminals-on-a-common-4-cycle case within a strong induction for the triangle-free two-terminal class, subject to verifying the order-8 adjacent-terminal base needed when n=10.
 - Added the formal reduction proof and an exact exhaustive order-8 audit script. The script has not yet been run by the user on the order-8 graph6 stream; no base-case count is claimed yet.
+
+
+## 2026-12-12 — Order-8 adjacent-terminal base case verified
+
+- User ran the exact audit on the complete `geng -cq -d2 -D3 8` stream.
+- The generator emitted 60 connected records; 19 had degree sequence `(2,2,3,3,3,3,3,3)); 8 had twins and 11 were twin-free.
+- Of the 11 twin-free graphs, 9 had nonadjacent degree-2 terminals and 2 had adjacent degree-2 terminals.
+- The audit exhaustively computed `gamma_LD=3` for both adjacent-terminal graphs. Thus both satisfy the strict base bound `3=8/2-1`; no tight adjacent-terminal order-8 examples exist.
+- This is a superset check for the induction base: the audit did not impose triangle-freeness, so the result applies in particular to all triangle-free twin-free order-8 graphs with adjacent degree-2 terminals. The nine nonadjacent-terminal graphs were not subjected to exact gamma computation by this script.
+- Updated the formal four-cycle reduction proof with the verified base case and its inductive corollary. The common-4-cycle case is now proved for every even order n>=10 in the connected triangle-free twin-free two-terminal class.
+- Added `experiments/results/adjacent-terminal-order8-summary.json`, and documented the verified base in the experiment README.

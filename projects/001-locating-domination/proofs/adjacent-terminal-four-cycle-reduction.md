@@ -74,3 +74,36 @@ This reduction does not settle the triangle-free cases in which zero or one term
 ## Scope
 
 The extension lemma itself does not need triangle-freeness or twin-freeness. Those assumptions are used to prove that \(H'\) remains in the intended graph class. The reduction is structural and applies independently of the finite order-16/18 census.
+
+
+## 4. Order-8 base case verified
+
+The complete nauty census `geng -cq -d2 -D3 8` contains 60 connected
+generator records, of which 19 have degree sequence
+`(2,2,3,3,3,3,3,3)). Eight of those have twins, leaving 11 twin-free
+two-terminal graphs. Exactly two of the 11 have adjacent degree-2 terminals.
+
+The exact audit `experiments/adjacent_terminal_order8_audit.py` computed
+`gamma_LD=3` for both adjacent-terminal graphs. Thus both satisfy
+[
+gamma_{LD}(H')=3=8/2-1.
+]
+The audit class is broader than the needed base class because it does not
+require triangle-freeness; therefore it verifies, in particular, every
+connected triangle-free twin-free order-8 graph with adjacent degree-2
+terminals.
+
+Combining this base case with Lemmas 1 and 2 proves the following inductive
+subcase for every even (ngeq 10):
+
+**Corollary.** If (H) is connected, triangle-free and twin-free, has exactly
+two degree-2 vertices and all other vertices degree 3, and its two degree-2
+vertices lie on a common 4-cycle, then
+[
+gamma_{LD}(H)leq n/2-1.
+]
+
+The induction is on even order. At order 10, the reduction reaches the
+verified order-8 base. At every larger order, deleting the two terminals
+produces a graph of order (n-2) in the same triangle-free twin-free
+two-terminal class, so the induction hypothesis applies.

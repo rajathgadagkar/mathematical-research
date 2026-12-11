@@ -108,3 +108,6 @@ The current profiler enumerates **all** duplicate-signature vertex pairs, not ju
 - `conflict_examples_by_category`: one witness per category.
 
 Rerun after pulling the latest script. Earlier output from versions before this change classified only the first duplicate per invalid configuration pair and must not be interpreted as a full count of duplicate vertex pairs.
+
+
+The newest version additionally reports `collision_multiplicity_histogram`, keyed by the number of distinct duplicate-signature vertex pairs in a failing configuration pair, and up to five `multiple_collision_examples`. This distinguishes the number of invalid pairs from the total number of collision pairs. For example, an invalid pair with two different duplicated-signature pairs contributes 1 to `invalid_configuration_pairs` and 2 to `cross_component_signature_conflicts`.

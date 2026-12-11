@@ -64,10 +64,10 @@ This remains unproved for the full class, although the bridge-containing subcase
 ## Next research objectives
 
 1. Analyze bridgeless extremal graphs, especially those with 2-edge cuts or 2-vertex cuts.
-2. Seek a two-edge-cut decomposition inequality that accounts for the two boundary vertices on each side and possible twins created by cutting.
+2. Use the exact two-edge-cut interface criterion in `proofs/two-edge-cut-interface-criterion.md` to optimize over terminal-selection, terminal-signature-class and singleton-witness states; seek a one-unit-saving composition inequality.
 3. Look for a proof mechanism for the one-unit deficit in bridgeless graphs.
 4. Extend the census to order 18 if computation and validation remain feasible.
-5. Formalize the bridge-gluing lemma, bridge-deficit theorem and any further structural results in Lean 4.
+5. Formalize the bridge-gluing lemma, bridge-deficit theorem and the two-edge-cut interface criterion in Lean 4.
 
 ## Computation policy
 

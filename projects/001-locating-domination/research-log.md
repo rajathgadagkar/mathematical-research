@@ -295,3 +295,15 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The rerun exactly reproduces the previously recorded order-16 counts: 848,895 generator records, 82,944 exact two-terminal degree-sequence graphs, 22,886 with twins, 60,058 twin-free graphs and zero tight twin-free graphs.
 - The summary also reports zero failures for the P, Q and R checks, and zero tight profiles. Since no tight graph exists at this order, the P/Q/R checks have no instances.
 - This confirms that the streaming input implementation preserves the order-16 classification. Together with the completed order-18 streaming run, the larger-order results now use the same streaming implementation.
+
+
+## 2026-12-12 — Strict bound for bridgeless girth-at-least-five two-terminal graphs
+
+- Proved that every finite simple connected bridgeless graph H of even order n>=10, with exactly two degree-2 vertices s,t and all other vertices degree 3, and with no triangles or 4-cycles, satisfies gamma_LD(H)<=n/2-1. The theorem is recorded in `proofs/girth-five-two-terminal-strict-bound.md`.
+- Add a new edge e=st (a parallel copy if st already exists) to form a bridgeless cubic multigraph. By Petersen's theorem it has a perfect matching.
+- If the perfect matching avoids e, or e can be replaced by an original st edge, H has a perfect matching. Otherwise deleting e leaves a matching covering all vertices except s,t. If a matching edge joins N(s) to N(t), switching it with the two incident terminal edges yields a perfect matching of H. Thus either H has a perfect matching or there is a near-perfect matching leaving s,t uncovered and containing no edge between their neighbourhoods.
+- In the perfect-matching case, remove an internal matching edge uv. Triangle-freeness and 4-cycle-freeness ensure the four neighbours of u,v lie on distinct remaining matching edges. Select those four neighbours and one endpoint of every other matching edge. This gives n/2-1 selected vertices.
+- In the near-perfect case, select all of N(s) union N(t), then one endpoint from every other matching edge. The absence of triangles and of a matching edge between the terminal neighbourhoods ensures these selected vertices occupy distinct matching edges. Again the set has size n/2-1.
+- In both cases, every outside vertex has its matching partner selected, except the two specially treated vertices. Any collision between two matched outside vertices would create a 4-cycle; a collision with a special vertex would also create a 4-cycle. In the near-perfect case the two terminal signatures are distinct by twin-freeness.
+- This proves the strict bound for the bridgeless girth-at-least-five subfamily. It does not cover graphs containing triangles, 4-cycles, or bridges, and does not establish the full two-terminal conjecture.
+- Added the formal proof and a reproduction/scope note to the experiment README. The result is structural and independent of the finite nauty census.

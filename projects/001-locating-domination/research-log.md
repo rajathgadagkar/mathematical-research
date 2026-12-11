@@ -274,3 +274,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Changed `terminal_removal_audit.py` to stream graph6 records line by line. It no longer reads a full large input file into memory or retains every graph encoding in a duplicate-detection set.
 - Duplicate input paths are rejected explicitly. This preserves the canonical single-stream use case produced by nauty `geng` while reducing memory overhead for the planned order-18 search.
 - The exact graph filter and LD-set tests are unchanged. The optimized tightness criterion remains: test size n/2-1, relying on monotonicity and the published twin-free subcubic n/2 upper bound; enumerate all size-n/2 sets only when no size n/2-1 LD-set exists.
+
+
+## 2026-12-12 — Exhaustive order-18 two-terminal component census
+
+- User ran nauty `geng -cq -d2 -D3 18`; the generator emitted 14,542,574 connected graph records.
+- The streaming terminal-state audit identified 1,057,680 graphs with exact degree sequence `(2,2,3,...,3)`.
+- Of these, 258,836 had open or closed twins and 798,844 were twin-free.
+- Every one of the 798,844 twin-free graphs was non-tight: the audit found no locating-dominating set obstruction at size 8 and reports zero tight profiles. Equivalently, every such graph has `gamma_LD <= 8 = 18/2-1`.
+- No tight component was found, so there were no order-18 examples on which to test P, Q or R; the property-failure example lists are empty because the tight-profile stage had no cases.
+- Updated the cumulative census through order 18: 15,453,540 generator records; 1,149,185 exact two-terminal degree-sequence graphs; 284,448 with twins; 864,737 twin-free; 864,734 non-tight and exactly 3 tight (orders 6,6,8).
+- The order-18 audit JSONL was written to the user's local `experiments/results/terminal-removal-18.jsonl`. The compact aggregate was added to `experiments/results/terminal-removal-census-summary.json`; the README and this research log now document the result.
+- The user also reran the streaming audit at order 16 and it exited successfully, writing `/tmp/terminal-removal-16-streaming.jsonl`. The terminal output did not include its final JSON summary, so an explicit final-record comparison is still advisable.
+- This is an exhaustive finite result for order 18 in the exact two-terminal degree class. It does not establish P, Q or R for arbitrary order or prove the strict bound in general.

@@ -194,3 +194,12 @@ The complete `geng -cq -d2 -D3 14` run read 56,973 connected graph records. Of t
 The audit uses the published upper bound `gamma_LD(H) <= |V(H)|/2` for twin-free subcubic graphs without isolated vertices. It tests only whether an LD-set of size `n/2-1` exists. This is sufficient because the locating-dominating property is monotone under adding selected vertices: any smaller LD-set can be extended to size `n/2-1` without losing domination or separation. If no such set exists, the published upper bound forces `gamma_LD(H)=n/2`; only then does the script enumerate all minimum sets of size `n/2` for the P/Q/R audit.
 
 This optimization is exact under the stated graph filter and the cited published upper bound. It replaces the earlier search through all subset sizes and is intended to make the order-16 component census more practical.
+
+
+### Completed order-16 census and cumulative picture
+
+The complete order-16 `geng -cq -d2 -D3 16` census produced 848,895 connected records, 82,944 with degree sequence `(2,2,3,...,3)`, 22,886 with twins and 60,058 twin-free. Every twin-free graph in the target class was non-tight: `gamma_LD <= 7 = 16/2-1`. Counts are in `results/terminal-removal-16-summary.json`.
+
+Across orders 4,6,8,10,12,14,16 there are 910,966 generator records, 91,505 graphs with the exact degree sequence, 25,612 graphs with twins, and 65,893 twin-free graphs. Exactly three twin-free graphs are tight at half-order (orders 6,6,8); the remaining 65,890 are strict. The combined counts are in `results/terminal-removal-census-summary.json`.
+
+**Scope caveat from the literature:** Chakraborty, Hakanen and Lehtilä, Proposition 16, construct infinitely many tight twin-free subcubic graphs, but those graphs contain leaves. Our census concerns minimum degree 2 with exactly two degree-2 vertices and all others degree 3. The conjectured strict bound must retain this minimum-degree restriction.

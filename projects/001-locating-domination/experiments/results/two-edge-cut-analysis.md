@@ -78,3 +78,38 @@ For a component H with terminals p and q, introduce a finite boundary-state prof
 The two component profiles could then be combined while explicitly checking cross-component signature collisions. The target is a valid composition theorem or inequality for a 2-edge cut that explains when a one-unit saving below n/2 is forced.
 
 This is a research programme suggested by five finite examples, not a proved general bound.
+
+
+## 6. Exhaustive two-terminal interface profiles
+
+The reproducible enumerator is `experiments/two_terminal_interface.py`, with the five graph6/cut records in `experiments/two-edge-cut-cases.json`. For a side H with terminals t1,t2, external mask e∈{0,1,2,3} indicates which opposite-side terminal endpoints are selected. For each subset D⊆V(H), the program computes the signatures of vertices outside D, adding the corresponding opposite endpoint to a terminal's signature when its external-mask bit is set. It retains exactly those configurations whose local signatures are nonempty and pairwise distinct.
+
+The minimum internal costs and counts from the exhaustive run are:
+
+| Rooted type | Order | External mask 00 | Mask 01 | Mask 10 | Mask 11 |
+|---|---:|---:|---:|---:|---:|
+| P | 6 | 3 (16) | 2 (3) | 2 (3) | 2 (6) |
+| Q | 8 | 4 (40) | 3 (4) | 3 (4) | 3 (12) |
+| R | 6 | 3 (14) | 2 (3) | 2 (3) | 2 (8) |
+| S | 8 | 3 (4) | 3 (12) | 3 (12) | 3 (24) |
+| T | 8 | 3 (3) | 3 (13) | 3 (9) | 3 (19) |
+
+Each cell is minimum number of selected vertices in the component (number of configurations attaining that minimum). Mask bits are in the order of the two cut edges in the manifest; mask 01 means the external mate of the first terminal is selected, and mask 10 means the external mate of the second terminal is selected. The asymmetry of T between masks 01 and 10 is real: its two marked terminals are not interchangeable by an automorphism preserving the component.
+
+The component profiles are necessary but not sufficient on their own for composition. The exhaustive combination step found:
+
+| Whole graph order/type pair | Locally compatible configuration pairs | Pairs that are globally LD in the glued graph | Cross-component signature conflicts |
+|---|---:|---:|---:|
+| 14: P+Q | 6,577 | 6,487 | 90 |
+| 14: R+Q | 6,601 | 6,501 | 100 |
+| 16: Q+Q | 22,301 | 21,901 | 400 |
+| 16: Q+S | 23,693 | 23,297 | 396 |
+| 16: T+Q | 23,318 | 22,919 | 399 |
+
+So a composition theorem must track the terminal signatures well enough to rule out cross-component collisions. Merely recording the minimum cost for each external mask is insufficient.
+
+The whole-graph minimum values and counts agree with the earlier exact whole-graph checks: 6 with 176 minimum sets (P+Q), 6 with 200 (R+Q), 7 with 288 (Q+Q), 7 with 684 (Q+S), and 7 with 582 (T+Q).
+
+### Interpretation
+
+The external terminal state can reduce the minimum internal cost of some components: P and R drop from 3 to 2 when at least one external endpoint is selected; Q drops from 4 to 3; S and T retain their standalone minimum cost. This identifies the mechanism behind several one-vertex savings, but the cross-conflict counts show that the two sides cannot be composed using costs alone. A useful interface state must also encode the signatures of outside vertices adjacent to terminals, especially the signatures of the two terminals themselves.

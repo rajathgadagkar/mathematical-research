@@ -134,3 +134,14 @@ Run from the repository root:
 ```
 
 The stored run in `results/two-terminal-interface-state-check.jsonl` passes all five manifest cases. It reports zero pair-set mismatches, reproduces each full collision multiplicity histogram, and recovers the whole-graph gamma_LD values and minimum-set counts. This is a computational implementation check for the proved matching-2-edge-cut criterion, not a proof of a general one-unit-deficit bound. The four-distinct-terminal scope limitation still applies.
+
+
+## A first reduction for matching 2-edge cuts
+
+The proved standalone-set composition lemma and its one-unit-deficit corollary are in **proofs/matching-two-edge-cut-reduction.md**.
+
+If at least one component's two cut terminals are nonadjacent, then the union of any locating-dominating set of the first component and any locating-dominating set of the second is locating-dominating in the glued graph. The Type I/II obstructions are impossible because standalone LD sets dominate each terminal locally; Type III requires the two terminal pairs to be adjacent in both components.
+
+Consequently, when both components are twin-free, at least one component has a strict subcubic |V|/2 bound, and at least one terminal pair is nonadjacent, the whole cubic graph satisfies gamma_LD(G) <= |V(G)|/2 - 1.
+
+The reduction does not yet cover components that acquire degree-2 open twins, pairs of components both tight at half-order, or the adjacent-terminal Type III case.

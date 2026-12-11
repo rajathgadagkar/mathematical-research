@@ -275,3 +275,34 @@ graphs containing a triangle. It also records the maximum number of degree-2
 terminals on any triangle or 4-cycle. Its cycle detection counts 4-cycles even
 when they have chords. This provides a finite structural map for prioritizing
 the remaining proof cases; it does not compute locating-domination numbers.
+
+
+### Results: structural classification at orders 16 and 18
+
+The streaming profiler was run on the complete `geng -cq -d2 -D3 16` and
+`geng -cq -d2 -D3 18` streams. It read 15,391,469 graph records, filtered
+1,140,624 graphs with degree sequence `(2,2,3,...,3)`, and retained 858,902
+twin-free graphs. The structural classes partition these twin-free graphs:
+
+| Structural class | Order 16 | Order 18 | Total |
+|---|---:|---:|---:|
+| Bridgeless, girth at least 5 | 1,240 | 17,463 | 18,703 |
+| Girth at least 5 with bridges | 0 | 0 | 0 |
+| Triangle-free with a 4-cycle | 13,983 | 184,657 | 198,640 |
+| Contains a triangle | 44,835 | 596,724 | 641,559 |
+| **Total twin-free** | **60,058** | **798,844** | **858,902** |
+
+There were 9,324 bridge-containing twin-free graphs (828 at order 16 and
+8,496 at order 18). Since the girth-at-least-five-with-bridges class is empty,
+all of these finite examples also contain a triangle or a 4-cycle. This is a
+finite observation, not a general theorem.
+
+The maximum number of degree-2 terminals lying on any triangle was 0 or 1;
+no triangle contained both terminals. Across both orders, the maximum number
+of terminals on any 4-cycle was 0 in 625,549 graphs, 1 in 226,824 graphs, and
+2 in 6,529 graphs. The 4-cycle histogram includes graphs with triangles as
+well; the class counts above prioritize the triangle-containing class.
+
+The aggregate is stored in `results/short-cycle-census-summary.json`.
+The short-cycle profiler now emits explicit zero counts for empty structural
+classes, avoiding ambiguity from omitted dictionary keys.

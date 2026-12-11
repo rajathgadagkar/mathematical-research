@@ -64,16 +64,111 @@
     }
   },
   "combined_terminal_cycle_histograms": {
-    "max_terminals_on_triangle": {
-      "0": 734261,
+    "triangle_free_with_four_cycle": {
+      "0": 135848,
+      "1": 61267,
+      "2": 1525
+    },
+    "contains_triangle_on_triangle": {
+      "0": 516918,
       "1": 124641
     },
-    "max_terminals_on_four_cycle": {
-      "0": 625549,
-      "1": 226824,
-      "2": 6529
+    "contains_triangle_on_four_cycle": {
+      "0": 471998,
+      "1": 165557,
+      "2": 5004
     }
   },
   "finite_conclusion": "For orders 16 and 18, all 858,902 twin-free graphs in the exact two-terminal degree class fall into exactly three nonempty structural classes: 18,703 bridgeless girth-at-least-five graphs, 198,640 triangle-free graphs containing a 4-cycle, and 641,559 graphs containing a triangle. No girth-at-least-five graph with a bridge occurs. The 9,324 bridge-containing graphs are included in the triangle and/or triangle-free-with-4-cycle classes.",
-  "caveat": "These are finite exhaustive census counts for the supplied nauty streams, not an all-orders structural theorem. The triangle-containing class may also contain 4-cycles; it is prioritized by the classifier."
+  "caveat": "These are finite exhaustive census counts for the supplied nauty streams, not an all-orders structural theorem. The triangle-containing class may also contain 4-cycles; it is prioritized by the classifier.",
+  "terminal_cycle_histograms_by_class": {
+    "triangle_free_with_four_cycle": {
+      "max_terminals_on_four_cycle": {
+        "0": 135848,
+        "1": 61267,
+        "2": 1525
+      }
+    },
+    "contains_triangle": {
+      "max_terminals_on_triangle": {
+        "0": 516918,
+        "1": 124641
+      },
+      "max_terminals_on_four_cycle": {
+        "0": 471998,
+        "1": 165557,
+        "2": 5004
+      }
+    },
+    "bridgeless_girth_at_least_five": {
+      "max_terminals_on_triangle": {
+        "0": 18703
+      },
+      "max_terminals_on_four_cycle": {
+        "0": 18703
+      }
+    }
+  },
+  "bridge_counts_by_class": {
+    "16": {
+      "bridgeless_girth_at_least_five": {
+        "0": 1240
+      },
+      "triangle_free_with_four_cycle": {
+        "0": 13968,
+        "1": 15
+      },
+      "contains_triangle": {
+        "0": 44022,
+        "1": 756,
+        "2": 54,
+        "3": 3
+      }
+    },
+    "18": {
+      "bridgeless_girth_at_least_five": {
+        "0": 17463
+      },
+      "triangle_free_with_four_cycle": {
+        "0": 184438,
+        "1": 210,
+        "2": 9
+      },
+      "contains_triangle": {
+        "0": 588447,
+        "1": 7675,
+        "2": 576,
+        "3": 26
+      }
+    },
+    "combined": {
+      "bridgeless_girth_at_least_five": {
+        "0": 18703
+      },
+      "triangle_free_with_four_cycle": {
+        "0": 198406,
+        "1": 225,
+        "2": 9
+      },
+      "contains_triangle": {
+        "0": 632469,
+        "1": 8431,
+        "2": 630,
+        "3": 29
+      }
+    }
+  },
+  "combined_bridge_count_distribution": {
+    "0": 849578,
+    "1": 8656,
+    "2": 639,
+    "3": 29
+  },
+  "finite_structural_observations": [
+    "In the triangle-free-with-four-cycle class, 135,848 graphs have no degree-2 terminal on any 4-cycle, 61,267 have exactly one terminal on some 4-cycle, and 1,525 have both terminals on a common 4-cycle.",
+    "In a twin-free graph with exactly two degree-2 vertices, if both terminals lie on a common 4-cycle, they must be adjacent on that cycle; if they were opposite, they would have identical open neighbourhoods.",
+    "Among triangle-containing graphs, no triangle contains both degree-2 terminals: 516,918 graphs have no terminal on any triangle and 124,641 have exactly one terminal on some triangle.",
+    "Across the 858,902 twin-free graphs at orders 16 and 18, bridge-count distribution is 849,578 with no bridges, 8,656 with one bridge, 639 with two bridges and 29 with three bridges.",
+    "The 234 bridge-containing graphs in the triangle-free-with-four-cycle class and the bridge-containing triangle graphs together account for all 9,324 bridge-containing examples. These are finite census observations only."
+  ]
 }

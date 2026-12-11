@@ -134,3 +134,23 @@ The previous diagnostic version recorded only the first duplicate found for each
 - first-side terminal versus second-side internal: 40, 40, 200, 180 and 214 (674 in total).
 
 Thus all 1,385 invalid configuration pairs had a terminal–internal first obstruction. These are counts of invalid configuration pairs classified by their first collision, **not** counts of all duplicate-signature vertex pairs. A configuration pair may have more than one duplicate. The updated profiler now enumerates every duplicate-signature pair and reports both the number of invalid configuration pairs and the full collision-pair counts by category. Its new output must be run before reporting those totals.
+
+
+## 9. Latest all-collision diagnostic run
+
+The updated `two_terminal_interface.py` now counts every duplicate-signature vertex pair, rather than only the first duplicate in each failing configuration pair. The user's corrected run gives:
+
+| Example | Invalid configuration pairs | Total duplicate-signature pairs | First-side internal vs second-side terminal | First-side terminal vs second-side internal |
+|---|---:|---:|---:|---:|
+| Order 14, P+Q | 90 | 90 | 50 | 40 |
+| Order 14, R+Q | 100 | 100 | 60 | 40 |
+| Order 16, Q+Q | 400 | 400 | 200 | 200 |
+| Order 16, Q+S | 396 | 396 | 216 | 180 |
+| Order 16, T+Q | 399 | 401 | 185 | 216 |
+| **Total** | **1,385** | **1,387** | **711** | **676** |
+
+No terminal-terminal collision occurred in these five examples. Internal-internal collisions are impossible under side-admissibility by the exact interface criterion. In the T+Q example, the two extra duplicate pairs show that at least one invalid configuration pair contains more than one colliding vertex pair. The per-configuration multiplicity histogram is being added to identify the exact pattern.
+
+All collision pairs observed in the five examples are terminal–internal collisions, and the exact criterion shows these are singleton-signature collisions (the common signature is exactly the selected opposite terminal). This is a property of these five computations, not a universal fact for every two-edge sum.
+
+**Scope:** the exact criterion and current code assume a matching 2-edge cut with four distinct terminals. A 2-edge cut with a shared endpoint requires a different boundary model.

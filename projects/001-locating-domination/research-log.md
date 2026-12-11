@@ -244,3 +244,11 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The counts are stored in `experiments/results/terminal-removal-14-summary.json`. The user's per-graph audit output contained only the summary record because no tight graph records were emitted.
 - Combined with the exhaustive census through order 12, the only tight twin-free components found through order 14 have orders 6, 6 and 8. This is a finite observation, not a theorem about larger orders.
 - Next test: consider order 16. The raw order-16 graph6 stream will be large enough that the audit may be run as a streaming process or split into manageable stages; preserve generator counts and exact audit output.
+
+
+## 2026-12-11 — Optimized exact tightness detection
+
+- Replaced the search through all subset sizes for each twin-free two-terminal graph with a single exact search for an LD-set of size n/2-1.
+- Justification: locating-domination is monotone under adding selected vertices. If any LD-set of size at most n/2-1 exists, it can be extended to size exactly n/2-1. The published subcubic upper bound gives gamma_LD(H)<=n/2 for each connected twin-free subcubic graph with no isolated vertices. Therefore, if no LD-set of size n/2-1 exists, gamma_LD(H)=n/2.
+- Only tight graphs then require enumerating every size-n/2 LD-set for the P/Q/R profiles. This is an exact optimization under the script's graph filter and published-bound assumption.
+- Next run should reuse the order-4 through order-14 graph6 files to confirm unchanged census counts under the optimized code, then generate and audit order 16.

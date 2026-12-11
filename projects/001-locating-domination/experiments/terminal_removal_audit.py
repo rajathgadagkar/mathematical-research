@@ -164,6 +164,12 @@ def singleton_witness_mask(
     return result
 
 
+def graph6_lines(path: Path):
+    """Yield graph6 records one line at a time to keep large censuses bounded."""
+    with path.open("r", encoding="ascii") as stream:
+        yield from stream
+
+
 def analyze_graph(graph: nx.Graph, graph6: str) -> dict[str, Any] | None:
     n = graph.number_of_nodes()
     if n < 4 or n % 2:
@@ -303,21 +309,21 @@ def main() -> int:
         "robust_cheap_boundary": [],
         "both_terminal_minimum": [],
     }
-    all_graph6_seen: set[str] = set()
+    seen_paths: set[Path] = set()
 
     for path in args.files:
         if not path.exists():
             raise FileNotFoundError(path)
-        for raw_line in path.read_text(encoding="ascii").splitlines():
+        resolved_path = path.resolve()
+        if resolved_path in seen_paths:
+            raise ValueError(f"duplicate input path: {path}")
+        seen_paths.add(resolved_path)
+        for raw_line in graph6_lines(path):
             line = raw_line.strip()
             if not line:
                 continue
             if line.startswith(">>graph6<<"):
                 line = line[len(">>graph6<<"):]
-            if line in all_graph6_seen:
-                counters["duplicate_graph6_records"] += 1
-                continue
-            all_graph6_seen.add(line)
             counters["geng_records_read"] += 1
 
             graph = nx.from_graph6_bytes(line.encode("ascii"))

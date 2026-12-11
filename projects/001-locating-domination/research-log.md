@@ -158,3 +158,15 @@ Enrich the two-terminal state to include the actual signatures of the vertices o
 ### Immediate next step
 
 Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_component_signature_conflicts`, and `cross_component_conflict_categories`. Use those full counts to see whether terminal–terminal collisions or multiple simultaneous obstructions occur in any configuration pair. Then implement the compressed interface state explicitly and compare its composition decisions against the direct full-graph check on all five examples.
+
+
+## 2026-12-11 — Full collision-pair counts for the five matching 2-edge cuts
+
+- User reran the updated all-conflicts implementation on all five manifest cases.
+- Invalid configuration-pair counts were 90, 100, 400, 396 and 399 (total 1,385).
+- Total duplicate-signature vertex-pair counts were 90, 100, 400, 396 and 401 (total 1,387).
+- By role, first-side internal versus second-side terminal collision pairs were 50, 60, 200, 216 and 185 (total 711); first-side terminal versus second-side internal were 40, 40, 200, 180 and 216 (total 676).
+- No terminal-terminal collision was reported in these five examples. Internal-internal collisions are excluded by the exact interface criterion, since their nonempty signatures lie in disjoint selected vertex sets.
+- Every collision observed is terminal-internal and hence has singleton common signature equal to the selected opposite terminal. This is empirical for the five cases, not universal for arbitrary matching 2-edge sums.
+- The T+Q case has 401 duplicate pairs across 399 invalid configuration pairs, so at least one failing configuration pair has multiple duplicate pairs. The new multiplicity histogram will determine the exact distribution.
+- The proved interface criterion assumes a matching 2-edge cut with four distinct endpoints. Shared-endpoint 2-edge cuts are not yet covered.

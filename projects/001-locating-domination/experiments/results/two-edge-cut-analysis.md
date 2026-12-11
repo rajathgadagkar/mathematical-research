@@ -133,7 +133,7 @@ The previous diagnostic version recorded only the first duplicate found for each
 - first-side internal versus second-side terminal: 50, 60, 200, 216 and 185 (711 in total);
 - first-side terminal versus second-side internal: 40, 40, 200, 180 and 214 (674 in total).
 
-Thus all 1,385 invalid configuration pairs had a terminal–internal first obstruction. These are counts of invalid configuration pairs classified by their first collision, **not** counts of all duplicate-signature vertex pairs. A configuration pair may have more than one duplicate. The updated profiler now enumerates every duplicate-signature pair and reports both the number of invalid configuration pairs and the full collision-pair counts by category. Its new output must be run before reporting those totals.
+Thus all 1,385 invalid configuration pairs had a terminal–internal first obstruction. These are counts of invalid configuration pairs classified by their first collision, **not** counts of all duplicate-signature vertex pairs. A configuration pair may have more than one duplicate. The updated profiler now enumerates every duplicate-signature pair and reports both the number of invalid configuration pairs and the full collision-pair counts by category. The corrected all-pairs counts and the per-configuration multiplicity histogram are recorded below.
 
 
 ## 9. Latest all-collision diagnostic run
@@ -149,8 +149,42 @@ The updated `two_terminal_interface.py` now counts every duplicate-signature ver
 | Order 16, T+Q | 399 | 401 | 185 | 216 |
 | **Total** | **1,385** | **1,387** | **711** | **676** |
 
-No terminal-terminal collision occurred in these five examples. Internal-internal collisions are impossible under side-admissibility by the exact interface criterion. In the T+Q example, the two extra duplicate pairs show that at least one invalid configuration pair contains more than one colliding vertex pair. The per-configuration multiplicity histogram is being added to identify the exact pattern.
+No terminal-terminal collision occurred in these five examples. Internal-internal collisions are impossible under side-admissibility by the exact interface criterion. In the T+Q example, the two extra duplicate pairs show that at least one invalid configuration pair contains more than one colliding vertex pair. The completed multiplicity histogram and exact examples are given in Section 10.
 
 All collision pairs observed in the five examples are terminal–internal collisions, and the exact criterion shows these are singleton-signature collisions (the common signature is exactly the selected opposite terminal). This is a property of these five computations, not a universal fact for every two-edge sum.
 
 **Scope:** the exact criterion and current code assume a matching 2-edge cut with four distinct terminals. A 2-edge cut with a shared endpoint requires a different boundary model.
+
+
+## 10. Per-configuration collision multiplicity
+
+The user reran the updated profiler after the multiplicity-histogram change. The histogram counts invalid configuration pairs by the number of duplicate-signature vertex pairs in that configuration pair.
+
+| Example | Invalid configuration pairs | Histogram: duplicate pairs per invalid configuration |
+|---|---:|---|
+| Order 14, P+Q | 90 | 1: 90 |
+| Order 14, R+Q | 100 | 1: 100 |
+| Order 16, Q+Q | 400 | 1: 400 |
+| Order 16, Q+S | 396 | 1: 396 |
+| Order 16, T+Q | 399 | 1: 397; 2: 2 |
+
+Thus, in the T+Q case, exactly 397 invalid configuration pairs have one duplicate-signature pair and exactly two invalid configuration pairs have two duplicate-signature pairs. No invalid configuration pair has three or more duplicate pairs. The total is therefore
+\[
+397 + 2\cdot 2 = 401
+\]
+duplicate-signature pairs across 399 invalid configuration pairs. The two-pair excess is fully explained by two configurations, each containing two distinct collisions; there is no triple collision.
+
+The profiler reports the following two multiple-collision configurations:
+
+| Field | Configuration 1 | Configuration 2 |
+|---|---|---|
+| Selected terminal masks (A,B) | (0,3) | (0,3) |
+| External masks (A,B) | (3,0) | (3,0) |
+| Selected vertices in A | {1,7,10} | {1,7,10} |
+| Selected vertices in B | {3,4,12,13} | {3,5,12,14} |
+| First duplicate | vertices (2,5), signature {12} | vertices (2,4), signature {12} |
+| Second duplicate | vertices (9,14), signature {3} | vertices (9,13), signature {3} |
+
+Both configurations have the same terminal-selection pattern: neither A terminal is selected, while both B terminals are selected. The two collisions are therefore two distinct terminal-to-internal obstructions in the same orientation, with different singleton signatures. Each configuration independently fails the whole-graph locating condition twice.
+
+This completes the explanation of the 1,387-versus-1,385 discrepancy. It also shows why an interface implementation must retain the singleton-witness information separately for both selected terminals: one configuration can simultaneously trigger both terminal/internal collision conditions. The result is exhaustive for the five listed matching 2-edge-cut examples only; it is not a universal frequency or structural theorem.

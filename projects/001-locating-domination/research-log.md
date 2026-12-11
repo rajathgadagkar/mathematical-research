@@ -287,3 +287,11 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The order-18 audit JSONL was written to the user's local `experiments/results/terminal-removal-18.jsonl`. The compact aggregate was added to `experiments/results/terminal-removal-census-summary.json`; the README and this research log now document the result.
 - The user also reran the streaming audit at order 16 and it exited successfully, writing `/tmp/terminal-removal-16-streaming.jsonl`. The terminal output did not include its final JSON summary, so an explicit final-record comparison is still advisable.
 - This is an exhaustive finite result for order 18 in the exact two-terminal degree class. It does not establish P, Q or R for arbitrary order or prove the strict bound in general.
+
+
+## 2026-12-12 — Order-16 streaming regression confirmed
+
+- User inspected the final JSON summary from the streaming rerun of `terminal_removal_audit.py` on the order-16 graph6 file.
+- The rerun exactly reproduces the previously recorded order-16 counts: 848,895 generator records, 82,944 exact two-terminal degree-sequence graphs, 22,886 with twins, 60,058 twin-free graphs and zero tight twin-free graphs.
+- The summary also reports zero failures for the P, Q and R checks, and zero tight profiles. Since no tight graph exists at this order, the P/Q/R checks have no instances.
+- This confirms that the streaming input implementation preserves the order-16 classification. Together with the completed order-18 streaming run, the larger-order results now use the same streaming implementation.

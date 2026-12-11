@@ -66,3 +66,17 @@ The script prints each extremal graph's graph6 encoding and profiles:
 - automorphism-group size.
 
 It also prints invariant distributions separately for each order. This is exploratory computational evidence. Any structural pattern must be checked against definitions, independently reproduced where feasible, and proved before being stated as a theorem.
+
+
+## Two-terminal interface profiles for 2-edge cuts
+
+The five documented bridgeless examples and their cut edges are stored in `two-edge-cut-cases.json`. Enumerate every component selection under all four possible external-terminal selection masks, and combine the configurations while checking signatures in the original graph:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/two_terminal_interface.py \
+  > projects/001-locating-domination/experiments/results/two-terminal-interface-profiles.jsonl
+```
+
+A bit in an external mask indicates whether the opposite-side endpoint of the corresponding cut edge is selected. For each component and external mask, the output records the number of valid local configurations, the minimum number of selected internal vertices, and the number and terminal-selection patterns of minimizers. Whole-graph pairing then checks cross-component signature collisions explicitly.
+
+The profiler is exhaustive for the five manifest entries. Its output is finite computational evidence for these decompositions, not a general 2-edge-cut theorem.

@@ -1,0 +1,17 @@
+{
+  "scope": "Complete nauty geng -cq -d2 -D3 16 census, filtered to connected graphs with degree sequence (2,2,3,...,3).",
+  "order": 16,
+  "geng_records_read": 848895,
+  "exact_two_terminal_degree_sequence": 82944,
+  "graphs_with_twins": 22886,
+  "twin_free_two_terminal_graphs": 60058,
+  "non_tight_twin_free_graphs": 60058,
+  "tight_twin_free_graphs": 0,
+  "gamma_LD_conclusion": "Every twin-free graph in this class has gamma_LD <= 7 = 16/2 - 1.",
+  "property_failures": {
+    "P_robust_cheap_boundary_state": [],
+    "Q_minimum_set_contains_both_terminals": [],
+    "R_each_terminal_removable_from_some_minimum_set": []
+  },
+  "caveat": "Exhaustive result for order 16 only. The graph class has minimum degree 2, exactly two degree-2 vertices, and all other vertices degree 3."
+}

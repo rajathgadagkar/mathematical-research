@@ -211,6 +211,18 @@ def main() -> int:
                         **cycle_profile,
                     })
 
+    structural_classes = (
+        "bridgeless_girth_at_least_five",
+        "girth_at_least_five_with_bridges",
+        "triangle_free_with_four_cycle",
+        "contains_triangle",
+    )
+    for category in structural_classes:
+        totals.setdefault(category, 0)
+        examples.setdefault(category, [])
+        for order_counts in per_order.values():
+            order_counts.setdefault(category, 0)
+
     for category, records in sorted(examples.items()):
         for record in records:
             print(json.dumps({

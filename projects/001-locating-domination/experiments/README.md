@@ -251,3 +251,27 @@ matching-neighbourhood conflicts and duplicate signatures.
 
 This is a proved structural subcase, not merely a census observation. It does
 not cover components with triangles, 4-cycles, or bridges.
+
+
+## Short-cycle and bridge classification
+
+Before attacking the remaining two-terminal cases, classify the twin-free
+graphs by their short cycles and bridges:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/short_cycle_profile.py \
+  --files /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 \
+  > /tmp/two-terminal-short-cycle-profile.jsonl
+
+tail -n 1 /tmp/two-terminal-short-cycle-profile.jsonl \
+  | .venv/bin/python -m json.tool
+
+grep '"record_type": "example"' /tmp/two-terminal-short-cycle-profile.jsonl
+```
+
+The streaming profiler separates four classes: bridgeless girth-at-least-five,
+girth-at-least-five with bridges, triangle-free graphs with a 4-cycle, and
+graphs containing a triangle. It also records the maximum number of degree-2
+terminals on any triangle or 4-cycle. Its cycle detection counts 4-cycles even
+when they have chords. This provides a finite structural map for prioritizing
+the remaining proof cases; it does not compute locating-domination numbers.

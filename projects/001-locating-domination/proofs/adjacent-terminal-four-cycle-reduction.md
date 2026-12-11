@@ -2,11 +2,11 @@
 
 ## Setup
 
-Let \(H\) be a connected triangle-free graph with exactly two degree-2 vertices \(s,t\), all other vertices of degree 3. Suppose \(s,t\) lie on a 4-cycle. Since the graph is simple and triangle-free, label that cycle
+Let \(H\) be a connected triangle-free twin-free graph with exactly two degree-2 vertices \(s,t\), all other vertices of degree 3. Suppose \(s,t\) lie on a 4-cycle. They cannot be opposite on that cycle: because both have degree 2, opposite terminals would have identical open neighbourhoods, contradicting twin-freeness. Thus they are adjacent, and we may label the cycle
 \[
 s-t-a-b-s.
 \]
-In particular, the terminals \(s,t\) are adjacent, and \(a,b\) are distinct degree-3 vertices.
+In particular, \(a,b\) are distinct degree-3 vertices.
 
 Let
 \[

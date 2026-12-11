@@ -182,3 +182,8 @@ The audit outputs one record for every tight twin-free component and a final sum
 The exhaustive terminal-state audit has been run on connected `(2,2,3,...,3))-degree graphs of orders 4, 6, 8, 10 and 12. The aggregate and per-order counts are stored in `results/terminal-removal-census-summary.json`.
 
 There were 972 graphs with the target degree sequence, 622 twin-free graphs, and exactly three tight twin-free graphs (orders 6, 6 and 8). All three satisfy P, Q and R. No counterexample to these properties was found through order 12. This remains a finite-order observation, not a theorem for arbitrary order.
+
+
+### Order-14 two-terminal component census
+
+The complete `geng -cq -d2 -D3 14` run read 56,973 connected graph records. Of these, 7,589 had degree sequence `(2,2,3,...,3)); 2,376 had twins and 5,213 were twin-free. All 5,213 twin-free graphs were non-tight at order 14. Therefore no tight twin-free two-terminal component of order 14 was found, and P, Q and R have no cases at this order. Counts are stored in `results/terminal-removal-14-summary.json`.

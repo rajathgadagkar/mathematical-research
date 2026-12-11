@@ -219,3 +219,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Next finite test: run nauty geng -cq -d2 -D3 n for n=4,6,8,10,12 and audit all connected twin-free two-terminal graphs for exact tightness and properties P, Q and R. This is a counterexample search, not a proof of the proposed properties.
 
 - Refined the terminal-state audit summary to report coverage counts separately for each input order, in addition to aggregate counts and failure examples.
+
+
+## 2026-12-11 — Exhaustive tight two-terminal component census through order 12
+
+- User ran nauty `geng -cq -d2 -D3 n` for n=4,6,8,10,12, then applied the exact two-terminal degree-sequence filter and terminal-state audit.
+- Across the five input streams, 5,098 connected generator records were read; 972 had degree sequence (2,2,3,...,3).
+- Of those 972, 350 had open or closed twins and 622 were twin-free.
+- Among the twin-free graphs, 619 were non-tight and exactly 3 were tight at gamma_LD=n/2. Their orders are 6, 6 and 8.
+- Per-order exact-degree-sequence counts were 1, 4, 19, 113 and 835 for orders 4, 6, 8, 10 and 12. The corresponding twin-free counts were 0, 2, 11, 69 and 540. Tight twin-free counts were 0, 2, 1, 0 and 0.
+- All three tight twin-free components satisfy Property P (robust cheap boundary state), Property Q (a minimum LD-set contains both terminals), and Property R (each terminal can be removed from some minimum LD-set while retaining single-external-mask side-admissibility). No failures occurred.
+- Thus the P+Q composition lemma covers all 3×3=9 ordered pairs of the three tight component types found in this census. This is finite evidence only and does not establish P, Q or R for arbitrary order.
+- The aggregate counts and per-order breakdown are stored in `experiments/results/terminal-removal-census-summary.json`. The raw per-component audit JSONL remains in the user's local results folder and was not part of the shared census summary.
+- Next exhaustive test: order 14, followed by order 16 if the run is computationally practical. Inspect any newly discovered tight components for P, Q and R before making broader conjectures.

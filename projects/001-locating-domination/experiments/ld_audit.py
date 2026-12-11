@@ -82,8 +82,10 @@ def parse_graph6(line: str) -> Graph:
 
     adj = [0] * n
     k = 0
-    for i in range(n):
-        for j in range(i + 1, n):
+    # graph6 orders pairs by increasing larger endpoint:
+    # (0,1), (0,2),(1,2), (0,3),(1,3),(2,3), ...
+    for j in range(1, n):
+        for i in range(j):
             if bits[k]:
                 adj[i] |= 1 << j
                 adj[j] |= 1 << i

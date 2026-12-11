@@ -351,3 +351,13 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Combined bridge-count distribution: 849,578 with no bridges, 8,656 with one, 639 with two and 29 with three (total 858,902).
 - Updated the machine-readable short-cycle summary, experiment README and research log with these conditional distributions. These results are exhaustive for the order-16 and order-18 nauty streams only, not all orders.
 - The most focused 4-cycle target is now the 1,525 triangle-free graphs in which both terminals lie on a common 4-cycle; twin-freeness forces those terminals to be adjacent. The larger subcases with neither or exactly one terminal on a 4-cycle should remain separate in subsequent proofs.
+
+
+## 2026-12-12 — Reduction for a 4-cycle containing both degree-2 terminals
+
+- For a triangle-free graph H with degree-2 terminals s,t on a common 4-cycle s-t-a-b-s, deleting s,t leaves H'=H-{s,t} with adjacent degree-2 terminals a,b and all other vertices degree 3.
+- Proved H' remains connected: every component of H' must contain a or b because these are the only remaining vertices adjacent to s,t, and a,b are adjacent.
+- Proved H' remains twin-free: all pairs other than a,b retain their neighbourhoods; degree separates a,b from all other remaining vertices; a,b are adjacent so are not open twins; a closed-twin relation between them would create a triangle in H.
+- Proved a one-vertex extension lemma: for every LD-set D' of H', at least one of D' union {s} and D' union {t} is an LD-set of H. Adding s can fail only when a is selected, b is not selected and b's old signature is exactly {a}; in that case adding t is valid. Thus gamma_LD(H)<=gamma_LD(H')+1.
+- Consequently, if the strict bound holds for H' at order n-2, it holds for H. This closes the both-terminals-on-a-common-4-cycle case within a strong induction for the triangle-free two-terminal class, subject to verifying the order-8 adjacent-terminal base needed when n=10.
+- Added the formal reduction proof and an exact exhaustive order-8 audit script. The script has not yet been run by the user on the order-8 graph6 stream; no base-case count is claimed yet.

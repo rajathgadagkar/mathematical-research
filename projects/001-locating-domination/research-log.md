@@ -128,3 +128,18 @@ The global conjecture gamma_LD(G) <= |V(G)|/2 - 1 for connected twin-free cubic 
 ### Next step
 
 Develop a two-terminal interface-state profile for each side of a 2-edge cut. The state must retain terminal selection and external-neighbour selection, plus terminal signatures, so that cross-component collisions can be checked. Seek a composition inequality for this bridgeless subfamily. The bridge-deficit theorem does not by itself extend to a 2-edge cut.
+
+
+## 2026-12-11 — Exhaustive two-terminal interface profiles
+
+- Added a reusable NetworkX-based enumerator `two_terminal_interface.py` and manifest `two-edge-cut-cases.json` for the five bridgeless examples with a unique 2-edge cut.
+- For each component, the script enumerates every selected subset under each of the four external-terminal selection masks. It retains configurations for which all vertices outside the local selected set have nonempty, pairwise distinct signatures within that side after the external terminal contribution is included.
+- The rooted component profile table is: P (order 6) minimum costs/counts under masks 00,01,10,11: 3(16),2(3),2(3),2(6); Q (order 8): 4(40),3(4),3(4),3(12); R (order 6): 3(14),2(3),2(3),2(8); S (order 8): 3(4),3(12),3(12),3(24); T (order 8): 3(3),3(13),3(9),3(19).
+- In the pair-composition pass, the script separately checked whole-graph signatures. Locally feasible configuration pairs versus globally valid pairs were: P+Q 6,577/6,487; R+Q 6,601/6,501; Q+Q 22,301/21,901; Q+S 23,693/23,297; T+Q 23,318/22,919. Thus local feasibility profiles without terminal-signature data do not suffice; cross-component collisions are non-negligible.
+- Whole-graph minima and counts were reproduced: P+Q 6 (176 sets), R+Q 6 (200), Q+Q 7 (288), Q+S 7 (684), T+Q 7 (582).
+- This is an exhaustive computation on the five listed cut decompositions only. It is not a general 2-edge-cut gluing theorem.
+- The state table and counts are recorded in `experiments/results/two-edge-cut-analysis.md`; the command and interpretation are in `experiments/README.md`.
+
+### Next proof target
+
+Enrich the two-terminal state to include the actual signatures of the vertices outside the selected set, not only terminal selection masks and minimum costs. Derive a composition rule that tracks internal separation and the possible cross-side collisions; then seek a sufficient condition or inequality guaranteeing a one-unit saving for a general 2-edge cut.

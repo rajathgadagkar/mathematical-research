@@ -234,3 +234,20 @@ No tight order-18 graph was found, so there were no order-18 instances for the P
 Across orders 4,6,8,10,12,14,16,18, the complete runs read 15,453,540 generator records, of which 1,149,185 had exact degree sequence `(2,2,3,...,3)`. There were 284,448 graphs with twins and 864,737 twin-free graphs. Exactly three twin-free graphs were tight at half-order (orders 6,6,8); the remaining 864,734 were strict. In particular, all twin-free graphs at each tested order 10,12,14,16,18 satisfy `gamma_LD <= n/2-1`.
 
 These are exhaustive finite census results for the listed orders, not a proof for arbitrary order. The caveat about the known infinite tight subcubic family with leaves remains essential.
+
+
+## A proved girth-at-least-five subcase
+
+The proof in **proofs/girth-five-two-terminal-strict-bound.md** establishes
+`gamma_LD(H) <= |V(H)|/2 - 1` for every connected bridgeless twin-free graph
+H with exactly two degree-2 vertices, all other vertices degree 3, and no
+3- or 4-cycles, provided `|V(H)| >= 10`.
+
+The argument adds an edge between the degree-2 vertices, applies Petersen's
+theorem to the resulting bridgeless cubic multigraph, and builds an LD-set
+from either a perfect matching of H or a matching that leaves the two
+degree-2 vertices uncovered. Triangle-freeness and 4-cycle-freeness prevent
+matching-neighbourhood conflicts and duplicate signatures.
+
+This is a proved structural subcase, not merely a census observation. It does
+not cover components with triangles, 4-cycles, or bridges.

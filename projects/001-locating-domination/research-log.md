@@ -111,3 +111,20 @@ Extract the graph6 encodings of the five bridge-bearing and five 2-connected-but
 ### Updated remaining mathematical target
 
 The global conjecture gamma_LD(G) <= |V(G)|/2 - 1 for connected twin-free cubic graphs of order at least 10 remains unproved, but the bridge-containing case is established. Focus next on bridgeless graphs, beginning with the 2-edge-cut class, where removing the cut produces two boundary vertices on each side and may create twins in the pieces.
+
+
+## 2026-12-11 — Two-edge-cut analysis of bridgeless extremal examples
+
+- Examined the five bridgeless order-14/order-16 extremal graphs with vertex- and edge-connectivity 2.
+- For each graph, exhaustive pairwise edge-removal checks found exactly one 2-edge cut; removing it produced two connected components with two degree-2 terminals apiece.
+- All ten components are connected twin-free subcubic graphs with no articulation vertex and with vertex- and edge-connectivity 2.
+- The ten components fall into five rooted isomorphism types P–T when the two degree-2 terminals are marked as an unordered pair: P (order 6, gamma_LD 3, 16 minimum sets), Q (order 8, gamma_LD 4, 40 minimum sets), R (order 6, gamma_LD 3, 14 minimum sets), S (order 8, gamma_LD 3, 4 minimum sets), and T (order 8, gamma_LD 3, 3 minimum sets).
+- The five pairs are P+Q, R+Q, Q+Q, Q+S and T+Q. Their standalone component gamma_LD sums are respectively 7,7,8,7,7, while the whole-graph values are 6,6,7,7,7.
+- For each decomposition, all pairs of standalone component minimum LD sets were checked in the original graph; every union was locating-dominating. The product counts are 640, 560, 1,600, 160 and 120. These checks are specific to the five examples and are not asserted as a general 2-edge-cut gluing theorem.
+- Independent set-based and bit-mask exhaustive subset searches agreed on the minimum gamma_LD and the number of minimum sets for all five whole graphs and all ten components.
+- The global minimum sets can have different component-size splits; in the first three graphs one component contributes one fewer selected vertex than its standalone gamma_LD number, with the other side compensating. This is the finite-data boundary effect behind the one-unit saving in those examples.
+- The detailed two-terminal component profiles and exact counts are documented in `experiments/results/two-edge-cut-analysis.md`.
+
+### Next step
+
+Develop a two-terminal interface-state profile for each side of a 2-edge cut. The state must retain terminal selection and external-neighbour selection, plus terminal signatures, so that cross-component collisions can be checked. Seek a composition inequality for this bridgeless subfamily. The bridge-deficit theorem does not by itself extend to a 2-edge cut.

@@ -93,17 +93,31 @@ require triangle-freeness; therefore it verifies, in particular, every
 connected triangle-free twin-free order-8 graph with adjacent degree-2
 terminals.
 
-Combining this base case with Lemmas 1 and 2 proves the following inductive
-subcase for every even (ngeq 10):
+Combining this base case with Lemmas 1 and 2 gives the following precise
+conclusions.
 
-**Corollary.** If (H) is connected, triangle-free and twin-free, has exactly
-two degree-2 vertices and all other vertices degree 3, and its two degree-2
-vertices lie on a common 4-cycle, then
+**Order-10 case.** If H has order 10 and its two degree-2 terminals lie on a
+common 4-cycle, then H' has order 8 and adjacent degree-2 terminals. The base
+audit gives gamma_LD(H')=3, so
 [
-gamma_{LD}(H)leq n/2-1.
+gamma_LD(H) <= 3+1 = 4 = 10/2-1.
 ]
+Thus this structural case is settled at order 10.
 
-The induction is on even order. At order 10, the reduction reaches the
-verified order-8 base. At every larger order, deleting the two terminals
-produces a graph of order (n-2) in the same triangle-free twin-free
-two-terminal class, so the induction hypothesis applies.
+**Inductive reduction at larger orders.** For any even n>=12, if H has its
+two terminals on a common 4-cycle, then
+[
+gamma_LD(H) <= gamma_LD(H')+1,
+]
+where H' is a connected triangle-free twin-free two-terminal graph of
+order n-2.
+
+This is a valid reduction within a strong-induction proof of the strict bound
+for the entire triangle-free two-terminal class. It is not by itself an
+induction proof restricted to the common-4-cycle subclass: the new adjacent
+terminals a,b in H' need not lie on a further 4-cycle. Therefore, for n>=12,
+applying the induction hypothesis requires the general order-(n-2) statement,
+including its other structural cases.
+
+The remaining triangle-free cases to handle at each induction stage include
+graphs in which no 4-cycle contains both terminals.

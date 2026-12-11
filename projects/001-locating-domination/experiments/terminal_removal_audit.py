@@ -260,6 +260,7 @@ def main() -> int:
     args = parser.parse_args()
 
     counters: Counter[str] = Counter()
+    per_order: dict[str, Counter[str]] = {}
     tight_profiles: list[dict[str, Any]] = []
     failure_examples: dict[str, list[str]] = {
         "terminal_removal": [],
@@ -285,38 +286,48 @@ def main() -> int:
 
             graph = nx.from_graph6_bytes(line.encode("ascii"))
             n = graph.number_of_nodes()
+            order_counts = per_order.setdefault(str(n), Counter())
+            order_counts["geng_records_read"] += 1
             if n % 2 or n < 4 or not nx.is_connected(graph):
                 continue
             degrees = sorted(dict(graph.degree()).values())
             if degrees != [2, 2] + [3] * (n - 2):
                 continue
             counters["exact_two_terminal_degree_sequence"] += 1
+            order_counts["exact_two_terminal_degree_sequence"] += 1
 
             profile = analyze_graph(graph, line)
             if profile is None:
                 continue
             if not profile["twin_free"]:
                 counters["graphs_with_twins"] += 1
+                order_counts["graphs_with_twins"] += 1
                 continue
 
             counters["twin_free_two_terminal_graphs"] += 1
+            order_counts["twin_free_two_terminal_graphs"] += 1
             if not profile["tight_at_half"]:
                 counters["non_tight_twin_free_graphs"] += 1
+                order_counts["non_tight_twin_free_graphs"] += 1
                 continue
 
             counters["tight_twin_free_graphs"] += 1
+            order_counts["tight_twin_free_graphs"] += 1
             tight_profiles.append(profile)
 
             if not profile["terminal_removal_property"]:
                 counters["terminal_removal_failures"] += 1
+                order_counts["terminal_removal_failures"] += 1
                 if len(failure_examples["terminal_removal"]) < 20:
                     failure_examples["terminal_removal"].append(line)
             if not profile["robust_cheap_boundary_state_property"]:
                 counters["robust_cheap_boundary_failures"] += 1
+                order_counts["robust_cheap_boundary_failures"] += 1
                 if len(failure_examples["robust_cheap_boundary"]) < 20:
                     failure_examples["robust_cheap_boundary"].append(line)
             if not profile["both_terminal_minimum_property"]:
                 counters["both_terminal_minimum_failures"] += 1
+                order_counts["both_terminal_minimum_failures"] += 1
                 if len(failure_examples["both_terminal_minimum"]) < 20:
                     failure_examples["both_terminal_minimum"].append(line)
 
@@ -333,6 +344,10 @@ def main() -> int:
     print(json.dumps({
         "record_type": "summary",
         "counts": dict(sorted(counters.items())),
+        "per_order_counts": {
+            order: dict(sorted(order_counter.items()))
+            for order, order_counter in sorted(per_order.items(), key=lambda item: int(item[0]))
+        },
         "tight_profile_count": len(tight_profiles),
         "graphs_with_robust_cheap_state": len(cheap_profiles),
         "graphs_with_minimum_set_containing_both_terminals": len(large_profiles),

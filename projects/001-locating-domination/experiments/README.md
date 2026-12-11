@@ -306,3 +306,13 @@ well; the class counts above prioritize the triangle-containing class.
 The aggregate is stored in `results/short-cycle-census-summary.json`.
 The short-cycle profiler now emits explicit zero counts for empty structural
 classes, avoiding ambiguity from omitted dictionary keys.
+
+
+### Refined terminal-on-cycle and bridge counts
+
+The profiler also reports `terminal_cycle_histograms_by_class` and
+`bridge_counts_by_class`. These distinguish, within the triangle-free
+4-cycle class, graphs in which the maximum number of degree-2 terminals on a
+4-cycle is 0, 1 or 2, and show which cycle classes contain bridges. Run the
+same order-16/18 command after pulling the latest script to produce these
+conditional counts.

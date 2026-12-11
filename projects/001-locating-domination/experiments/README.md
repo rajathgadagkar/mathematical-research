@@ -145,3 +145,33 @@ If at least one component's two cut terminals are nonadjacent, then the union of
 Consequently, when both components are twin-free, at least one component has a strict subcubic |V|/2 bound, and at least one terminal pair is nonadjacent, the whole cubic graph satisfies gamma_LD(G) <= |V(G)|/2 - 1.
 
 The reduction does not yet cover components that acquire degree-2 open twins, pairs of components both tight at half-order, or the adjacent-terminal Type III case.
+
+
+## Tight two-terminal component boundary-state census
+
+The composition lemma in **proofs/tight-two-terminal-component-gluing.md** shows that a one-unit saving follows if one component has a robust cheap boundary state and the other has a minimum LD-set containing both terminals.
+
+The exhaustive audit is `terminal_removal_audit.py`. It tests:
+- Property P: a size `n/2-1` set avoiding both terminals is side-admissible with both external mates selected, and both terminals already have nonempty local signatures;
+- Property Q: some minimum LD-set contains both terminals;
+- Property R: for each terminal, deleting it from a minimum LD-set leaves a side-admissible set of size `n/2-1` when its external mate is selected.
+
+The known component types P, Q, R, S and T, plus repeat occurrences, are stored in `results/two-terminal-component-fixtures.g6`.
+
+### Generate broader graph classes with nauty
+
+For each even order, geng produces all connected graphs with minimum degree at least 2 and maximum degree at most 3; the Python audit filters the exact degree sequence `2,2,3,...,3`.
+
+```bash
+for n in 4 6 8 10 12; do
+  geng -cq -d2 -D3 "$n" > "/tmp/two-terminal-$n.g6"
+done
+
+.venv/bin/python projects/001-locating-domination/experiments/terminal_removal_audit.py \
+  --files /tmp/two-terminal-4.g6 /tmp/two-terminal-6.g6 \
+          /tmp/two-terminal-8.g6 /tmp/two-terminal-10.g6 \
+          /tmp/two-terminal-12.g6 \
+  > projects/001-locating-domination/experiments/results/terminal-removal-audit.jsonl
+```
+
+The audit outputs one record for every tight twin-free component and a final summary. Inspect `terminal_removal_property`, `robust_cheap_boundary_state_property`, and `both_terminal_minimum_property`. A zero count for either P or Q gives a concrete counterexample to the sufficient-state programme. The small fixtures only validate the implementation on known components; the nauty census is the substantive broader test.

@@ -3,12 +3,14 @@
 
 import importlib.util
 from pathlib import Path
+import sys
 import unittest
 
 SCRIPT = Path(__file__).parents[1] / "ld_audit.py"
 SPEC = importlib.util.spec_from_file_location("ld_audit", SCRIPT)
+assert SPEC is not None and SPEC.loader is not None
 ld = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
+sys.modules[SPEC.name] = ld
 SPEC.loader.exec_module(ld)
 
 

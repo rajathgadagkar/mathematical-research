@@ -113,3 +113,24 @@ The whole-graph minimum values and counts agree with the earlier exact whole-gra
 ### Interpretation
 
 The external terminal state can reduce the minimum internal cost of some components: P and R drop from 3 to 2 when at least one external endpoint is selected; Q drops from 4 to 3; S and T retain their standalone minimum cost. This identifies the mechanism behind several one-vertex savings, but the cross-conflict counts show that the two sides cannot be composed using costs alone. A useful interface state must also encode the signatures of outside vertices adjacent to terminals, especially the signatures of the two terminals themselves.
+
+
+## 7. Exact interface criterion
+
+A general exact criterion for composing two side-admissible configurations over a 2-edge cut is now proved in `proofs/two-edge-cut-interface-criterion.md`. It shows that cross-side signature collisions can only occur in three forms:
+
+1. an A-terminal and a B-internal vertex, when the terminal has no local selected neighbour, its opposite endpoint is selected, and an internal vertex on the other side has singleton signature equal to that endpoint;
+2. an A-internal vertex and a B-terminal, symmetrically;
+3. two terminals on opposite sides, whose two local signature portions exactly equal the selected opposite boundary-terminal singletons (or the empty set).
+
+Two internal vertices on opposite sides cannot collide, because their nonempty signatures lie in disjoint selected vertex sets.
+
+For each component, the exact finite compressed state therefore records the two-terminal selection mask, the local signature class of each unselected terminal (empty, exactly the other selected terminal, or containing an internal selected vertex), and for each selected terminal a singleton-witness flag indicating whether an internal vertex has signature consisting solely of that terminal. Together with side-admissibility, these states are sufficient to decide whether a pair of configurations composes to a whole-graph LD set.
+
+## 8. Interpretation of the latest collision diagnostics
+
+The previous diagnostic version recorded only the first duplicate found for each invalid configuration pair. Across the five cut decompositions, those first-found categories were:
+- first-side internal versus second-side terminal: 50, 60, 200, 216 and 185 (711 in total);
+- first-side terminal versus second-side internal: 40, 40, 200, 180 and 214 (674 in total).
+
+Thus all 1,385 invalid configuration pairs had a terminal–internal first obstruction. These are counts of invalid configuration pairs classified by their first collision, **not** counts of all duplicate-signature vertex pairs. A configuration pair may have more than one duplicate. The updated profiler now enumerates every duplicate-signature pair and reports both the number of invalid configuration pairs and the full collision-pair counts by category. Its new output must be run before reporting those totals.

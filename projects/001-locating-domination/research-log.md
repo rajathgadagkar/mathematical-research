@@ -194,3 +194,13 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The checker recovered the previous whole-graph optima and minimum-set counts: P+Q 6 (176), R+Q 6 (200), Q+Q 7 (288), Q+S 7 (684), and T+Q 7 (582).
 - The run is preserved in `experiments/results/two-terminal-interface-state-check.jsonl`.
 - This verifies the implementation of the compressed criterion on the five enumerated matching 2-edge cuts. It neither extends the proof to shared-endpoint cuts nor proves the proposed one-unit-deficit bound for all 2-edge-cut graphs.
+
+
+## 2026-12-11 — Standalone-set reduction for matching 2-edge cuts
+
+- Proved that for a matching 2-edge cut, the union of standalone locating-dominating sets of the two components is locating-dominating whenever at least one component's two cut terminals are nonadjacent.
+- The proof specializes the exact interface criterion: Type I and Type II are impossible because an unselected terminal is already dominated inside its own component. Type III forces each terminal pair to be adjacent and each unselected terminal to have the other selected terminal as its entire local signature.
+- Therefore, when at least one terminal pair is nonadjacent, gamma_LD(G) <= gamma_LD(A)+gamma_LD(B).
+- Each component has even order, since it has exactly two degree-2 vertices and all other vertices have degree 3 (2|E(H)|=3|V(H)|-2). If both components are twin-free, the published subcubic n/2 upper bound applies. If at least one component is strict, integrality improves its contribution by one, proving gamma_LD(G) <= |V(G)|/2 - 1.
+- Added the formal statements and proof to proofs/matching-two-edge-cut-reduction.md, and documented the conditions and limitations in the experiment README.
+- Remaining cases: a component may acquire degree-2 open twins after cutting; both components may be tight at half-order; or both terminal pairs may be adjacent, allowing the Type III alternating-singleton obstruction. These are separate targets, not covered by the corollary.

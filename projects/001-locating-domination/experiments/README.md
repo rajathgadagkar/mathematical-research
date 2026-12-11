@@ -393,6 +393,9 @@ search gives `gamma_LD=3` for both. Thus both attain the required base bound
 base, since the audit does not impose triangle-freeness.
 
 The result is stored in `results/adjacent-terminal-order8-summary.json`.
-Consequently, the common-4-cycle reduction now proves the strict bound for
-every connected triangle-free twin-free two-terminal graph of even order
-at least 10 whose two degree-2 terminals lie on a common 4-cycle.
+It settles the common-4-cycle case at order 10. At every larger order, the
+reduction lowers the problem to an arbitrary smaller triangle-free twin-free
+two-terminal graph; the reduced graph need not itself have its terminals on
+a common 4-cycle. Thus this is one branch of a strong-induction proof of the
+full triangle-free statement, not a standalone proof of the common-cycle
+subclass at all orders.

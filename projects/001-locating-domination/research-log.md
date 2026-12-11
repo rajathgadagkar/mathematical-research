@@ -380,3 +380,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Therefore the verified order-8 base settles the common-terminal 4-cycle case at order 10. For n>=12, the reduction gives gamma_LD(H)<=gamma_LD(H')+1, where H' is an arbitrary connected triangle-free twin-free two-terminal graph of order n-2.
 - The reduction is consequently one branch of a strong-induction proof for the full triangle-free two-terminal class. It cannot be iterated as an induction restricted only to graphs whose two terminals share a 4-cycle unless the reduced graph independently has that property.
 - Revised the proof and experiment README to state this scope precisely. The order-10 conclusion and the one-step reduction at larger orders remain valid.
+
+
+## 2026-12-12 — Adjacent-terminal class: strengthened C4-free theorem and case split
+
+- Strengthened the previous girth-at-least-five theorem: bridgelessness is not needed. For a connected twin-free two-terminal graph H of even order n>=10 with no triangles or 4-cycles, if H has no perfect matching, Proposition 6.6 of Garijo, González and Márquez gives gamma_LD(H)<=alpha'(H), and alpha'(H)<=n/2-1. If H has a perfect matching, the explicit matching construction gives an LD-set of size n/2-1.
+- The matching-number theorem is in D. Garijo, A. González and A. Márquez, Resolving sets for breaking symmetries of graphs, arXiv:1401.3686 (2014), Section 6, Proposition 6.6. Its statement applies to every twin-free graph without a 4-cycle and of order at least 4.
+- Proved the terminal-cycle dichotomy: when the two degree-2 terminals s,t are adjacent, a 4-cycle containing s must also contain t, since the two cycle-neighbours of s are its entire neighbourhood and include t. Thus a 4-cycle cannot contain exactly one terminal.
+- The triangle-free adjacent-terminal class splits into three cases: (A) no 4-cycle, now settled; (B) a 4-cycle containing both terminals, which reduces to a graph of order n-2 by the one-terminal-extension lemma and has its order-10 instance settled by the verified order-8 base; and (C) 4-cycles exist but all avoid both terminals, the remaining hard case.
+- Created experiments/adjacent_terminal_census.py to classify every supplied connected twin-free triangle-free adjacent-terminal graph into Cases A, B and C and search exactly for an LD-set of size n/2-1. It includes the order-8 base and emits any tight counterexamples.
+- Created proofs/adjacent-terminal-triangle-free-case-split.md to record the partition, the proven branches and the remaining obstruction.
+- The adjacent-terminal census has not yet been run by the user. No new computational counts are claimed for this subfamily.

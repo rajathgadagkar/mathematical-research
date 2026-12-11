@@ -174,4 +174,4 @@ done
   > projects/001-locating-domination/experiments/results/terminal-removal-audit.jsonl
 ```
 
-The audit outputs one record for every tight twin-free component and a final summary. Inspect `terminal_removal_property`, `robust_cheap_boundary_state_property`, and `both_terminal_minimum_property`. A zero count for either P or Q gives a concrete counterexample to the sufficient-state programme. The small fixtures only validate the implementation on known components; the nauty census is the substantive broader test.
+The audit outputs one record for every tight twin-free component and a final summary. The final summary includes per-order generator-record, degree-sequence, twin-free and tight-graph counts, so the coverage at each order can be inspected separately. Inspect `terminal_removal_property`, `robust_cheap_boundary_state_property`, and `both_terminal_minimum_property`. A zero count for either P or Q gives a concrete counterexample to the sufficient-state programme. The small fixtures only validate the implementation on known components; the nauty census is the substantive broader test.

@@ -187,3 +187,10 @@ There were 972 graphs with the target degree sequence, 622 twin-free graphs, and
 ### Order-14 two-terminal component census
 
 The complete `geng -cq -d2 -D3 14` run read 56,973 connected graph records. Of these, 7,589 had degree sequence `(2,2,3,...,3)); 2,376 had twins and 5,213 were twin-free. All 5,213 twin-free graphs were non-tight at order 14. Therefore no tight twin-free two-terminal component of order 14 was found, and P, Q and R have no cases at this order. Counts are stored in `results/terminal-removal-14-summary.json`.
+
+
+### Faster tightness test in the terminal-state audit
+
+The audit uses the published upper bound `gamma_LD(H) <= |V(H)|/2` for twin-free subcubic graphs without isolated vertices. It tests only whether an LD-set of size `n/2-1` exists. This is sufficient because the locating-dominating property is monotone under adding selected vertices: any smaller LD-set can be extended to size `n/2-1` without losing domination or separation. If no such set exists, the published upper bound forces `gamma_LD(H)=n/2`; only then does the script enumerate all minimum sets of size `n/2` for the P/Q/R audit.
+
+This optimization is exact under the stated graph filter and the cited published upper bound. It replaces the earlier search through all subset sizes and is intended to make the order-16 component census more practical.

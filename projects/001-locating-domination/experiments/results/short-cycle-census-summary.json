@@ -165,9 +165,9 @@
     "3": 29
   },
   "finite_structural_observations": [
-    "In the triangle-free-with-four-cycle class, 135,848 graphs have no degree-2 terminal on any 4-cycle, 61,267 have exactly one terminal on some 4-cycle, and 1,525 have both terminals on a common 4-cycle.",
+    "In the triangle-free-with-four-cycle class, 135,848 graphs have no degree-2 terminal on any 4-cycle; 61,267 have at least one terminal on a 4-cycle but no 4-cycle contains both terminals; 1,525 have both terminals on a common 4-cycle.",
     "In a twin-free graph with exactly two degree-2 vertices, if both terminals lie on a common 4-cycle, they must be adjacent on that cycle; if they were opposite, they would have identical open neighbourhoods.",
-    "Among triangle-containing graphs, no triangle contains both degree-2 terminals: 516,918 graphs have no terminal on any triangle and 124,641 have exactly one terminal on some triangle.",
+    "Among triangle-containing graphs, 516,918 have no degree-2 terminal on any triangle and 124,641 have at least one triangle containing a terminal. No triangle contains both terminals in these twin-free censuses.",
     "Across the 858,902 twin-free graphs at orders 16 and 18, bridge-count distribution is 849,578 with no bridges, 8,656 with one bridge, 639 with two bridges and 29 with three bridges.",
     "The 234 bridge-containing graphs in the triangle-free-with-four-cycle class and the bridge-containing triangle graphs together account for all 9,324 bridge-containing examples. These are finite census observations only."
   ],

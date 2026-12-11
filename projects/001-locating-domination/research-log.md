@@ -267,3 +267,10 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Consequently, among all tested orders 10,12,14,16, every twin-free component in this class satisfies gamma_LD <= n/2-1. This remains a finite computational observation.
 - Literature scope check: Proposition 16 of Chakraborty, Hakanen and Lehtilä gives an infinite tight family of twin-free subcubic graphs on 8k+2 vertices. Their construction contains leaves, so it lies outside our present minimum-degree-2 class. This is a key caveat: do not generalize our strict-bound conjecture to all twin-free subcubic graphs.
 - Next direction: use the exact two-terminal class and the published proof's structural reductions to look for a general strictness argument. A further census at order 18 is possible, but likely expensive; first estimate the generator output and consider streaming/batching the audit.
+
+
+## 2026-12-11 — Streaming support for larger terminal-component censuses
+
+- Changed `terminal_removal_audit.py` to stream graph6 records line by line. It no longer reads a full large input file into memory or retains every graph encoding in a duplicate-detection set.
+- Duplicate input paths are rejected explicitly. This preserves the canonical single-stream use case produced by nauty `geng` while reducing memory overhead for the planned order-18 search.
+- The exact graph filter and LD-set tests are unchanged. The optimized tightness criterion remains: test size n/2-1, relying on monotonicity and the published twin-free subcubic n/2 upper bound; enumerate all size-n/2 sets only when no size n/2-1 LD-set exists.

@@ -76,3 +76,21 @@ This remains an unproved conjecture. Exhaustive checks at four finite orders do 
 ### Next research direction
 
 Move from bulk enumeration to structural analysis of the extremal graphs. Start with the seven order-16 twin-free cubic graphs satisfying gamma_LD = 7, then compare them with the extremal graphs at orders 10, 12 and 14. Record girth, diameter, vertex- and edge-connectivity, bridges, articulation points, cycle structure, and automorphism-group information where available. Seek a common structural mechanism or a construction that explains the n/2 - 1 value. Treat patterns found computationally as conjectures until they are proved.
+
+
+## 2026-12-11 — Structural profiling of extremal graphs (orders 10–16)
+
+- User ran `structural_profile.py` against all four primary per-graph JSONL census files. It selected 58 graphs attaining gamma_LD = n/2 - 1: 12 at order 10, 19 at order 12, 20 at order 14 and 7 at order 16.
+- All 12 order-10 and all 19 order-12 extremal graphs are 3-vertex-connected and 3-edge-connected; none has a bridge or articulation point.
+- At order 14, the 20 extremal graphs have vertex-connectivity distribution 3:15, 2:2, 1:3, and the same aggregate edge-connectivity distribution. Three have one bridge, and each of those three has two articulation points.
+- At order 16, the seven extremal graphs have vertex-connectivity distribution 3:2, 2:3, 1:2, and the same aggregate edge-connectivity distribution. Two have one bridge, and each of those two has two articulation points.
+- Across all 58 extremal graphs, 48 are 3-vertex-connected, 5 have vertex connectivity 2 and 5 have vertex connectivity 1. Thus 3-connectivity is not necessary for attaining n/2 - 1.
+- Girth distributions: order 10, 3:7, 4:4, 5:1; order 12, 3:10, 4:9; order 14, 3:6, 4:13, 6:1; order 16, 3:3, 4:4. No single girth condition is common to all 58.
+- Diameter distributions: order 10, 2:1 and 3:11; order 12, 3:12 and 4:7; order 14, 3:2, 4:12, 5:4, 6:1, 7:1; order 16, 4:1, 5:2, 6:3, 7:1.
+- The extremal fraction among twin-free graphs decreases across the tested orders: 100% (12/12), 36.54% (19/52), 6.23% (20/321), and about 0.26% (7/2720). This is only a finite-order observation.
+- The bridge-bearing extremal examples motivate studying locating-domination under bridge decompositions. No additivity formula or structural theorem is claimed.
+- The aggregate results and research questions are documented in `experiments/results/extremal-structural-summary.md`. The full per-graph profiles remain in the user's local `extremal-structural-profiles.jsonl` until committed.
+
+### Immediate structural task
+
+Extract the graph6 encodings of the five bridge-bearing and five 2-connected-but-not-3-connected extremal graphs. Analyze their bridge-separated components and the locating signatures at bridge endpoints. Then determine whether a rigorous decomposition inequality for gamma_LD can be proved.

@@ -14,6 +14,16 @@
 
 Set up nauty/geng (or another validated cubic graph generator), reproduce counts by order, and build two independent exact gamma_LD checkers before making any discovery claim.
 
+## 2026-12-11 — Order-10 exhaustive census
+
+- User generated the complete order-10 connected cubic graph census with nauty: 19 graph6 records, matching the expected connected-cubic census count.
+- The primary exact checker processed all 19 records; all were connected and cubic, 12 were twin-free and 7 had at least one twin type.
+- Across all 19 graphs, the exact gamma_LD distribution was 18 graphs with value 4 and 1 graph with value 5.
+- All 12 twin-free graphs had gamma_LD = 4; none had gamma_LD = 5. Thus there is no tight connected twin-free cubic graph of order 10.
+- The independent NetworkX implementation was run locally against the same 19 graph6 records. It confirmed 19 connected cubic records, 12 twin-free graphs, 7 with twins, 18 total graphs with gamma_LD = 4, 1 with gamma_LD = 5, and all 12 twin-free graphs with gamma_LD = 4.
+- The raw graph6 file, per-graph JSONL analysis and summary JSON were committed and pushed in commit `4959777`.
+- This independently reproduces the source paper's reported negative result at order 10. It does not resolve Open Problem 22.
+
 ## 2026-12-11 — Order-12 exhaustive census
 
 - User installed Homebrew nauty 2.9.3 and ran `geng -cq -d3 -D3 12`.
@@ -36,32 +46,33 @@ Set up nauty/geng (or another validated cubic graph generator), reproduce counts
 - The NetworkX cross-check was initially unavailable because NetworkX was not installed in the user's environment; it was later run successfully from the project's virtual environment.
 - Order-14 conclusion: no connected twin-free cubic graph on 14 vertices has gamma_LD = 7. This is a finite-order result only.
 
-## 2026-12-11 — Order-10 exhaustive census
+## 2026-12-11 — Order-16 exhaustive census
 
-- User generated the complete order-10 connected cubic graph census with nauty: 19 graph6 records, matching the expected connected-cubic census count.
-- The primary exact checker processed all 19 records; all were connected and cubic, 12 were twin-free and 7 had at least one twin type.
-- Across all 19 graphs, the exact gamma_LD distribution was 18 graphs with value 4 and 1 graph with value 5.
-- All 12 twin-free graphs had gamma_LD = 4; none had gamma_LD = 5. Thus there is no tight connected twin-free cubic graph of order 10.
-- The independent NetworkX implementation was run locally against the same 19 graph6 records. It confirmed 19 connected cubic records, 12 twin-free graphs, 7 with twins, 18 total graphs with gamma_LD = 4, 1 with gamma_LD = 5, and all 12 twin-free graphs with gamma_LD = 4.
-- The raw graph6 file, per-graph JSONL analysis and summary JSON were committed and pushed in commit `4959777`.
-- This independently reproduces the source paper's reported negative result at order 10. It does not resolve Open Problem 22.
+- User generated the order-16 connected cubic graph census with nauty `geng -cq -d3 -D3 16`.
+- The generator emitted 4,060 graph6 records, matching the expected connected-cubic census count. The primary bit-mask checker processed all 4,060 as connected cubic graphs.
+- The primary checker classified 2,720 graphs as twin-free and 1,340 as having at least one twin type.
+- Across all 4,060 graphs, the exact gamma_LD distribution was 3,936 graphs with value 6 and 124 with value 7.
+- Among the 2,720 twin-free graphs, 2,713 have gamma_LD = 6 and 7 have gamma_LD = 7. None has gamma_LD = 8, the tight value at order 16.
+- The independent NetworkX/set-based checker was run on the same graph6 file with expected count 4,060. Its summary matched the primary checker: 4,060 connected cubic records, 2,720 twin-free, 1,340 with twins, all-graph distribution 3,936 at gamma_LD = 6 and 124 at gamma_LD = 7, and twin-free distribution 2,713 at 6 and 7 at 7.
+- Thus the maximum gamma_LD among connected twin-free cubic graphs of order 16 is 7 = 16/2 - 1, attained by exactly 7 graphs. This is a finite-order computational result, not a proof for arbitrary order.
 
 ## Current empirical picture
 
-| Order n | Connected cubic graphs | Twin-free graphs | Exact gamma_LD distribution among twin-free graphs | Maximum gamma_LD | n/2 - 1 |
-|---:|---:|---:|---|---:|---:|
-| 10 | 19 | 12 | 4: 12 | 4 | 4 |
-| 12 | 85 | 52 | 4: 33; 5: 19 | 5 | 5 |
-| 14 | 509 | 321 | 5: 301; 6: 20 | 6 | 6 |
+| Order n | Connected cubic graphs | Twin-free graphs | Exact gamma_LD distribution among twin-free graphs | Maximum gamma_LD | n/2 - 1 | Number attaining n/2 - 1 |
+|---:|---:|---:|---|---:|---:|---:|
+| 10 | 19 | 12 | 4: 12 | 4 | 4 | 12 |
+| 12 | 85 | 52 | 4: 33; 5: 19 | 5 | 5 | 19 |
+| 14 | 509 | 321 | 5: 301; 6: 20 | 6 | 6 | 20 |
+| 16 | 4,060 | 2,720 | 6: 2,713; 7: 7 | 7 | 7 | 7 |
 
-The order-10, order-12 and order-14 censuses contain no tight connected twin-free cubic graph, where tight means gamma_LD(G) = n/2. At each of these orders, however, at least one twin-free graph attains gamma_LD(G) = n/2 - 1. Thus the proposed one-unit-deficit bound is sharp at all three tested orders.
+The order-10, order-12, order-14 and order-16 censuses contain no tight connected twin-free cubic graph, where tight means gamma_LD(G) = n/2. At each of these orders, at least one twin-free graph attains gamma_LD(G) = n/2 - 1. The proposed one-unit-deficit bound is therefore sharp at all four tested orders.
 
 A working hypothesis is:
 
 **For every connected twin-free cubic graph G of order n >= 10, gamma_LD(G) <= n/2 - 1.**
 
-This remains an unproved conjecture. Exhaustive checks at three finite orders do not imply the claim for all orders and do not resolve Open Problem 23's asymptotic question.
+This remains an unproved conjecture. Exhaustive checks at four finite orders do not imply the claim for all orders and do not resolve Open Problem 23's asymptotic question.
 
 ### Next research direction
 
-Proceed to the order-16 census, but pair enumeration with structural analysis. In particular, compare the graphs attaining gamma_LD = n/2 - 1 at orders 10, 12 and 14. Record their girth, connectivity, bridges/cuts where relevant, cycle structure, automorphisms and other graph invariants. Look for a common structural mechanism or a family/construction explaining why the maximum is one below n/2. Treat any pattern discovered computationally as a conjecture until proved.
+Move from bulk enumeration to structural analysis of the extremal graphs. Start with the seven order-16 twin-free cubic graphs satisfying gamma_LD = 7, then compare them with the extremal graphs at orders 10, 12 and 14. Record girth, diameter, vertex- and edge-connectivity, bridges, articulation points, cycle structure, and automorphism-group information where available. Seek a common structural mechanism or a construction that explains the n/2 - 1 value. Treat patterns found computationally as conjectures until they are proved.

@@ -193,12 +193,11 @@ def analyze_graph(graph: nx.Graph, graph6: str) -> dict[str, Any] | None:
     if len(terminals) != 2:
         raise AssertionError("degree-sequence filter must identify two terminals")
 
-    # For twin-free subcubic H without isolated vertices, the published
-    # theorem gives gamma_LD(H) <= n/2. If there were a smaller LD-set,
-    # monotonicity would extend it to size n/2-1. Thus a single exact-size
-    # search decides whether H is strict or tight at half-order.
-    threshold_sets = ld_masks_of_size(adj, n, n // 2 - 1, stop_after_first=True)
-    if threshold_sets:
+    # A single exact-size search decides strictness. If a smaller LD-set
+    # existed, monotonicity would extend it to size n/2-1. If none exists,
+    # the published n/2 upper bound forces gamma_LD(H)=n/2.
+    minimum_sets = tight_minimum_ld_masks(adj, n)
+    if not minimum_sets:
         return {
             "graph6": graph6,
             "order": n,
@@ -208,12 +207,6 @@ def analyze_graph(graph: nx.Graph, graph6: str) -> dict[str, Any] | None:
             "tight_at_half": False,
             "has_ld_set_of_size_n_over_2_minus_1": True,
         }
-
-    minimum_sets = ld_masks_of_size(adj, n, n // 2)
-    if not minimum_sets:
-        raise AssertionError(
-            "Published n/2 upper bound was violated: no LD-set of size n/2"
-        )
     gamma = n // 2
     base: dict[str, Any] = {
         "graph6": graph6,

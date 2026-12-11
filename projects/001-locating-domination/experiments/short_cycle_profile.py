@@ -235,7 +235,7 @@ def main() -> int:
                 terminal_cycle_histograms.items(), key=lambda item: int(item[0])
             )
         },
-        "example_counts": {
+        "examples_emitted": {
             category: len(records) for category, records in sorted(examples.items())
         },
     }, sort_keys=True))

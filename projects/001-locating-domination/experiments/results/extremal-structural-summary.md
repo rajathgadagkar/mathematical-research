@@ -103,3 +103,21 @@ The empirical conjecture
 \gamma_{LD}(G)\leq |V(G)|/2-1
 ]
 for connected twin-free cubic graphs of order at least 10 remains unproved. The structural profiles suggest possible proof directions, but establish no general theorem.
+
+
+## Bridge decomposition: a proved subfamily bound
+
+A general bridge-gluing lemma and the published Proposition 10 of Chakraborty, Hakanen and Lehtilä yield a theorem: **every connected twin-free cubic graph containing a bridge satisfies `gamma_LD(G) <= |V(G)|/2 - 1`.** The proof and its hypotheses are recorded in `proofs/bridge-deficit-bound.md`. In particular, any tight connected twin-free cubic graph sought in Open Problem 22 must be bridgeless.
+
+### The five bridge-bearing extremal examples
+
+Deleting the bridges from the five bridge-bearing extremal graphs produces ten rooted components, but only three rooted isomorphism types:
+- Type A: 7 vertices, one degree-2 root, `gamma_LD=3`, 14 minimum LD sets.
+- Type B: 7 vertices, one degree-2 root, `gamma_LD=3`, 18 minimum LD sets.
+- Type C: 9 vertices, one degree-2 root, `gamma_LD=4`, 36 minimum LD sets.
+
+The five whole graphs decompose as A+A, A+B, B+B, C+A and C+B. Their exact whole-graph locating-domination numbers equal the sums of the standalone component numbers: 6 for the order-14 examples and 7 for the order-16 examples. The graph6 encodings, bridge endpoints and exact minimum-set counts are recorded in `proofs/bridge-deficit-bound.md`.
+
+### Five other low-connectivity examples
+
+The other five low-connectivity extremal graphs are bridgeless, with vertex- and edge-connectivity 2. Each has exactly four separating vertex pairs of size two and exactly one 2-edge cut (checked by exhaustive pair enumeration). Their graph6 encodings and 2-edge cuts are recorded in `proofs/bridge-deficit-bound.md`. These are a next target for a two-edge-cut decomposition argument.

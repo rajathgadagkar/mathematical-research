@@ -181,3 +181,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - In both multiple-collision configurations, the selected terminal masks are (A,B)=(0,3), external masks (A,B)=(3,0), and selected sets are A={1,7,10}, B={3,4,12,13} in the first and B={3,5,12,14} in the second. Each has duplicate signatures {12} and {3}, on vertex pairs (2,5) and (9,14), or (2,4) and (9,13), respectively.
 - The two collisions in each configuration are distinct terminal/internal obstructions in the same orientation. This finite example demonstrates that both selected-terminal singleton-witness conditions may be triggered simultaneously.
 - Updated `experiments/results/two-edge-cut-analysis.md` with the full histogram and concrete configurations. These findings concern only the five enumerated matching 2-edge cuts and do not establish a general bound.
+
+
+## 2026-12-11 — Independent validation of the compressed two-terminal state
+
+- Added `two_terminal_interface_state_check.py`. It deliberately does not import the original exhaustive profiler; it independently enumerates side-admissible configurations and groups them by terminal-selection mask, unselected-terminal signature classes, selected-terminal singleton-witness mask, internal selection cost and multiplicity.
+- Implemented the three exact cross-collision cases from `proofs/two-edge-cut-interface-criterion.md`. For every concrete locally compatible configuration pair, the checker materializes the predicted colliding vertex pairs and compares their signatures with a fresh direct computation in the original glued graph.
+- All five manifest cases passed with **zero decision or vertex-pair/signature mismatches**.
+- Locally compatible configuration pairs checked: P+Q 6,577; R+Q 6,601; Q+Q 22,301; Q+S 23,693; T+Q 23,318.
+- Compressed state-pair combinations checked: 540, 476, 797, 912 and 978, respectively.
+- Predicted/direct duplicate-pair totals agreed exactly: 90, 100, 400, 396 and 401. The multiplicity histograms were also reproduced exactly, including T+Q's `{"1":397,"2":2}`.
+- The checker recovered the previous whole-graph optima and minimum-set counts: P+Q 6 (176), R+Q 6 (200), Q+Q 7 (288), Q+S 7 (684), and T+Q 7 (582).
+- The run is preserved in `experiments/results/two-terminal-interface-state-check.jsonl`.
+- This verifies the implementation of the compressed criterion on the five enumerated matching 2-edge cuts. It neither extends the proof to shared-endpoint cuts nor proves the proposed one-unit-deficit bound for all 2-edge-cut graphs.

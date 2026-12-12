@@ -467,3 +467,41 @@ this triangle-free census.
 
 The per-order aggregate is stored in
 results/adjacent-terminal-census-summary.json.
+
+
+## Case-C matching-orientation diagnostic
+
+The script case_c_matching_orientation_audit.py tests a structured construction
+for triangle-free adjacent-terminal graphs in which all 4-cycles avoid both
+terminals.
+
+Let s,t be the adjacent degree-2 vertices, and let a,b be their respective
+other neighbours. If the core H-{s,t} has a perfect matching M, the script
+tries to select a,b and one endpoint from each edge of M. It formulates the
+remaining signature-collision restrictions as a 2-SAT instance:
+- forbid endpoint orientations that make two matched outside vertices collide
+  on a 4-cycle whose opposite edges belong to M;
+- require the matching mate of a (respectively b) to have another selected
+  neighbour, preventing it from sharing the terminal singleton signature.
+
+Every satisfying assignment is materialized and checked directly as an
+LD-set of size n/2-1. The script also checks whether the core with a,b deleted
+has a perfect matching, which may support a different construction later.
+A failure to find an orientation among sampled matchings is diagnostic only,
+not a counterexample.
+
+Run the diagnostic:
+
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py \
+      --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 \
+              /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 \
+              /tmp/two-terminal-18.g6 \
+      --matching-trials 4 \
+      > /tmp/case-c-matching-orientation.jsonl
+
+    tail -n 1 /tmp/case-c-matching-orientation.jsonl \
+      | .venv/bin/python -m json.tool
+
+The diagnostic does not replace the exact exhaustive LD-set census. Its goal
+is to test whether the remaining Case-C instances admit a uniform matching
+construction.

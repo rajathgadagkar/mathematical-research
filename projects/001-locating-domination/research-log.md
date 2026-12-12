@@ -426,3 +426,5 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Replaced the 2-SAT solver with exhaustive enumeration of all endpoint orientations for each sampled perfect matching, forcing both terminal-neighbours a,b to be selected and checking each candidate with is_ld_set. At most 2^(n/2-3) orientations remain per matching.
 - Positive witnesses from the old run remain valid because every reported positive assignment was directly checked. The count 13,922 is not an accurate estimate of the construction's success rate, and the 203 sampled failures must be retested.
 - The new run should be reported as an exact orientation search per sampled matching, not an exhaustive search over all perfect matchings. A failure after the configured matching trials still does not rule out another perfect matching or another construction.
+
+- Added test_case_c_matching_orientation.py. It checks graph6 I?b@f@WF? and verifies that the formerly rejected matching has the directly validated witness {1,3,4,7}.

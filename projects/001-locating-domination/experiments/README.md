@@ -507,6 +507,12 @@ Run the diagnostic:
 
 At order n, forcing both a,b leaves at most n/2-3 free matching-edge
 orientations, so the direct search checks at most 2^(n/2-3) candidates per
-matching. The diagnostic does not replace the full exact LD-set census.
+matching. A regression test protects the previously misclassified order-10 graph:
+
+    .venv/bin/python -m unittest discover \\
+      -s projects/001-locating-domination/experiments \\
+      -p 'test_case_c_matching_orientation.py'
+
+The diagnostic does not replace the full exact LD-set census.
 Its goal is to test whether the remaining Case-C instances admit a uniform
 matching construction.

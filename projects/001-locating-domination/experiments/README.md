@@ -478,7 +478,7 @@ terminals.
 Let s,t be the adjacent degree-2 vertices, and let a,b be their respective
 other neighbours. If the core H-{s,t} has a perfect matching M, the script
 tries to select a,b and one endpoint from each edge of M. For each sampled
-perfect matching, it now exhaustively checks every endpoint orientation
+perfect matching, it exhaustively checks every endpoint orientation
 consistent with selecting a,b and tests each candidate directly with the
 locating-dominating predicate.
 
@@ -495,23 +495,16 @@ find a set among sampled matchings is diagnostic only, not a counterexample.
 
 Run the diagnostic:
 
-    .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py \\
-      --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 \\
-              /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 \\
-              /tmp/two-terminal-18.g6 \\
-      --matching-trials 4 \\
-      > /tmp/case-c-matching-orientation-exact.jsonl
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 --matching-trials 4 > /tmp/case-c-matching-orientation-exact.jsonl
 
-    tail -n 1 /tmp/case-c-matching-orientation-exact.jsonl \\
-      | .venv/bin/python -m json.tool
+    tail -n 1 /tmp/case-c-matching-orientation-exact.jsonl | .venv/bin/python -m json.tool
 
 At order n, forcing both a,b leaves at most n/2-3 free matching-edge
 orientations, so the direct search checks at most 2^(n/2-3) candidates per
-matching. A regression test protects the previously misclassified order-10 graph:
+matching. A regression test protects the previously misclassified order-10
+graph:
 
-    .venv/bin/python -m unittest discover \\
-      -s projects/001-locating-domination/experiments \\
-      -p 'test_case_c_matching_orientation.py'
+    .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments -p 'test_case_c_matching_orientation.py'
 
 The diagnostic does not replace the full exact LD-set census.
 Its goal is to test whether the remaining Case-C instances admit a uniform

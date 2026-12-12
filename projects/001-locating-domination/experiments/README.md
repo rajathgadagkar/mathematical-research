@@ -471,34 +471,28 @@ results/adjacent-terminal-census-summary.json.
 
 ## Case-C matching-orientation diagnostic
 
-The script case_c_matching_orientation_audit.py tests a structured construction
-for triangle-free adjacent-terminal graphs in which all 4-cycles avoid both
-terminals.
+The script case_c_matching_orientation_audit.py studies a structured
+construction for triangle-free adjacent-terminal graphs in which all
+4-cycles avoid both terminals.
 
 Let s,t be the adjacent degree-2 vertices, and let a,b be their respective
-other neighbours. If the core K=H-{s,t} has a perfect matching M, the script
-tries to select a,b and one endpoint from each edge of M. For each tested
-perfect matching, it exhaustively checks every endpoint orientation consistent
-with selecting a,b and tests each candidate directly with the locating-dominating
+other neighbours. If the core K=H-{s,t} has a perfect matching M, choose
+a,b and exactly one endpoint of every edge of M. This gives a set of size
+n/2-1. Every candidate is checked directly using the locating-dominating
 predicate.
 
-An earlier 2-SAT encoding was too restrictive and was replaced with exact
-orientation enumeration. The diagnostic also checks whether the core with a,b
-deleted has a perfect matching.
+The 2-SAT attempt was replaced after discovering that its 4-cycle clauses
+were too restrictive. The current program exhaustively checks every
+orientation of each tested matching. With --exhaustive-matchings, it searches
+additional core perfect matchings for any graph where the initial sample
+fails, stopping at the first witness.
 
-By default, the program tries a deterministic maximum matching and up to three
-randomized maximum matchings. With --exhaustive-matchings, a graph for which
-those sampled matchings all fail triggers enumeration of further perfect
-matchings of its core, stopping as soon as a verified orientation is found.
+### Corrected finite census
 
-### Corrected finite census with exhaustive fallback
+On complete nauty streams for orders 10,12,14,16,18, the corrected program
+found a suitable matching and orientation for all 14,125 Case-C graphs:
 
-The user ran the corrected program on complete nauty streams for orders
-10,12,14,16,18. All 14,125 Case-C graphs have a core perfect matching.
-The matching construction found a directly verified LD-set of size n/2-1
-in all 14,125 graphs:
-
-| Order | Case-C graphs | Matching construction witnesses |
+| Order | Case-C graphs | Verified construction witnesses |
 |---:|---:|---:|
 | 10 | 3 | 3 |
 | 12 | 17 | 17 |
@@ -507,25 +501,36 @@ in all 14,125 graphs:
 | 18 | 12,857 | 12,857 |
 | **Total** | **14,125** | **14,125** |
 
-The first four sampled matchings found witnesses in 14,119 graphs.
-The remaining six order-18 graphs were resolved by the exhaustive-matching
-fallback, which found a witness in each after examining additional perfect
-matchings. No graph remained unresolved. The core with a,b deleted has a
-perfect matching in 14,122 of the 14,125 graphs.
+All 14,125 cores have a perfect matching. The core with a,b deleted has
+a perfect matching in 14,122 graphs. The first four matching candidates
+found witnesses in 14,119 graphs; the other six order-18 graphs were solved
+by searching additional perfect matchings. The fallback stops when it finds
+a witness, so it does not enumerate every perfect matching of graphs already
+solved.
 
-This is a complete finite verification for the listed graph orders, not
-a proof for arbitrary order. It supports the following candidate statement:
+This is a complete finite verification at the listed orders, not a proof for
+arbitrary order. The result supports the **Case-C matching-orientation
+conjecture**: every graph in Case C has a perfect matching M and a choice of
+one endpoint from each M-edge, including a,b, that is an LD-set.
 
-> **Case-C matching-orientation conjecture.** For every connected, twin-free,
-> triangle-free two-terminal graph H in Case C, the core K=H-{s,t} has a
-> perfect matching M and there is a choice of exactly one endpoint from each
-> edge of M, including both a and b, such that the selected set is a
-> locating-dominating set of H.
+### Exact criterion for a fixed matching
 
-The conjecture is stronger and more structured than merely asserting the
-existence of an LD-set of size n/2-1. A proof would settle Case C by this
-construction. The per-order aggregate is stored in
-results/case-c-matching-orientation-summary.json.
+The proof file
+proofs/case-c-matching-transversal-criterion.md gives a
+necessary-and-sufficient condition for a matching transversal D to be an
+LD-set. It proves that the only possible signature collisions are:
+
+- A terminal collision: the matching mate of a (or b) has both of its
+  other neighbours outside D, duplicating the terminal signature {a} (or
+  {b}).
+- An ordinary-vertex collision: two outside vertices are opposite vertices
+  of a 4-cycle whose other two edges belong to M. Their signatures coincide
+  precisely when both of their third neighbours are outside D.
+
+For fixed M, this gives a Boolean constraint problem with terminal clauses
+of length at most two and alternating-4-cycle clauses of length at most four.
+It is not generally 2-SAT. The remaining theorem problem is to show that some
+perfect matching has a satisfying orientation for every graph in Case C.
 
 Run the corrected diagnostic on the complete streams:
 
@@ -537,24 +542,5 @@ Regression tests:
 
     .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments -p 'test_case_c_matching_orientation.py'
 
-The fallback is invoked only for graphs with no successful orientation among
-
-### Exact criterion for a fixed matching
-
-The proof file proofs/case-c-matching-transversal-criterion.md gives a
-necessary-and-sufficient condition for a matching transversal D (one selected
-endpoint per edge of M, with a,b selected) to be an LD-set. It shows that the
-only possible collisions are:
-- the two terminal singleton signatures, caused by the matching mates of a
-  or b having no other selected neighbour;
-- equal signatures of two ordinary outside vertices, which force an
-  alternating 4-cycle with opposite edges in M and both third neighbours
-  outside D.
-
-For a fixed M, these conditions give an exact CNF orientation problem with
-clauses of size at most four. It is not in general a 2-SAT formulation. The
-remaining conjecture is the existence of some perfect matching M for which
-this CNF is satisfiable in every Case-C graph.
-
-the initial sampled matchings. It stops at the first witness, so it does not
-enumerate every perfect matching of graphs already solved.
+The aggregate counts are stored in
+experiments/results/case-c-matching-orientation-summary.json.

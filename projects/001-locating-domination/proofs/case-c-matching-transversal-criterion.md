@@ -19,9 +19,9 @@ A matching transversal is a set D contained in V(K) that contains exactly one en
 
 For a vertex v outside D, its matching mate m(v) belongs to D. Hence every vertex of K outside D is dominated. The two terminals have signatures
 
-\\[
+\[
 N(s)\cap D=\{a\},\qquad N(t)\cap D=\{b\}.
-\\]
+\]
 
 The only possible collisions are the following.
 
@@ -35,9 +35,9 @@ The same condition applies to b'=m(b).
 
 Suppose x,y are distinct vertices of K outside D and their signatures are equal. Their distinct matching mates m(x),m(y) both belong to this common signature. Consequently,
 
-\\[
+\[
 xm(x),quad m(x)y,quad ym(y),quad m(y)x
-\\]
+\]
 
 are the four edges of a 4-cycle. The two matching edges are opposite.
 
@@ -63,20 +63,20 @@ For a fixed M, introduce one Boolean variable per matching edge, with its two va
 
 The terminal conditions are clauses of length at most two: for the two neighbours p,q of m(a) other than a, require
 
-\\[
+\[
 [p\in D]\lor[q\in D],
-\\]
+\]
 
 and impose the analogous condition at b.
 
 For each alternating 4-cycle and each of its two possible opposite pairs x,y that can be outside D, let p_x,p_y be their third neighbours. Avoiding the corresponding collision is the clause
 
-\\[
+\[
 \neg\big(
 [m(x)\in D]\land[m(y)\in D]\land
 [m(p_x)\in D]\land[m(p_y)\in D]
 \big).
-\\]
+\]
 
 Equivalently, at least one of those four specified matching endpoints must not be selected. If two listed vertices are mates, the conjunction is automatically impossible under a matching transversal; if a listed vertex is a or b, the same expression correctly reflects that its mate cannot also be selected.
 

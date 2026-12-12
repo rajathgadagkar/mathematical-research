@@ -436,3 +436,34 @@ is proved by the matching-number theorem plus a perfect-matching construction.
 The common-terminal 4-cycle case reduces to order n-2, with the order-8 base
 already audited. The remaining unresolved case has at least one 4-cycle and
 all 4-cycles avoid the two terminals.
+
+
+### Adjacent-terminal census results through order 18
+
+The exact script adjacent_terminal_census.py was run on the complete
+geng -cq -d2 -D3 n streams for n=8,10,12,14,16,18.
+
+Among the 864,735 twin-free graphs in this two-terminal degree class across
+those orders, 67,188 have adjacent degree-2 terminals. Of those, 50,264
+contain a triangle and are outside the triangle-free theorem being tested.
+The remaining 16,924 are triangle-free and split as follows:
+
+| Triangle-free adjacent-terminal class | Order 8 | 10 | 12 | 14 | 16 | 18 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No 4-cycle | 0 | 0 | 1 | 9 | 95 | 1,145 | 1,250 |
+| A 4-cycle contains both terminals | 0 | 0 | 3 | 21 | 152 | 1,373 | 1,549 |
+| 4-cycles avoid both terminals | 0 | 3 | 17 | 122 | 1,126 | 12,857 | 14,125 |
+| **Triangle-free adjacent-terminal total** | **0** | **3** | **21** | **152** | **1,373** | **15,375** | **16,924** |
+
+The script found an LD-set of size n/2-1 in every one of the 16,924 graphs.
+It emitted no tight examples. In particular, all 14,125 order-10-through-18
+examples in the remaining Case C (at least one 4-cycle, all 4-cycles avoid
+both terminals) passed the exact search.
+
+This is a complete finite census for the listed nauty orders, not a proof
+for arbitrary order. Case C remains the structural theorem target. The
+50,264 adjacent-terminal graphs containing triangles are not covered by
+this triangle-free census.
+
+The per-order aggregate is stored in
+results/adjacent-terminal-census-summary.json.

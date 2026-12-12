@@ -428,3 +428,15 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The new run should be reported as an exact orientation search per sampled matching, not an exhaustive search over all perfect matchings. A failure after the configured matching trials still does not rule out another perfect matching or another construction.
 
 - Added test_case_c_matching_orientation.py. It checks graph6 I?b@f@WF? and verifies that the formerly rejected matching has the directly validated witness {1,3,4,7}.
+
+
+## 2026-12-12 — Corrected Case-C matching-orientation census through order 18
+
+- User reran the orientation diagnostic after replacing the overly restrictive 2-SAT clauses with exhaustive orientation enumeration for each sampled perfect matching. The regression test passed.
+- All 14,125 Case-C graphs (orders 10,12,14,16,18) have a perfect matching in the core H-{s,t}. The core with the two terminal-neighbours a,b deleted has a perfect matching in 14,122 of them.
+- The matching construction directly found an LD-set of size n/2-1 in 14,119 of the 14,125 graphs (99.9575%). Per-order results: order 10: 3/3; order 12: 17/17; order 14: 122/122; order 16: 1,126/1,126; order 18: 12,851/12,857.
+- The six unresolved cases are all order 18. In each of the reported residual examples, all 64 possible orientations were checked for each of two or three distinct sampled core perfect matchings, with no success. The script's examples-per-class limit means the uploaded terminal summary displays five representative graph6 examples, while the count records six residual graphs.
+- A negative result for sampled matchings does not show that the graph has no LD-set of size n/2-1, nor that another core perfect matching will fail. The earlier exact LD-set census found such a set in every Case-C graph through order 18; this new test is narrower, restricted to the matching-orientation construction.
+- Added an optional --exhaustive-matchings fallback. When a Case-C graph has no successful orientation among the sampled matchings, this mode enumerates every remaining perfect matching of its core and checks all endpoint orientations. A negative outcome in that mode rules out only the specific construction that selects a,b and exactly one endpoint of each perfect-matching edge.
+- Added a unit test for the perfect-matching enumerator on C4, alongside the regression test protecting the prior order-10 false-negative example.
+- The exhaustive all-perfect-matchings fallback has been added but the user has not run it yet; no outcome is claimed for the six residual graphs.

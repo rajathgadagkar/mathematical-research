@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
-"""Test a matching-orientation 2-SAT construction on adjacent-terminal Case C.
+"""Exhaustively test endpoint orientations of sampled core perfect matchings.
 
 Case C consists of connected, twin-free, triangle-free two-terminal graphs
 with adjacent degree-2 terminals s,t, at least one 4-cycle, and no 4-cycle
 containing s or t.
 
 Let a be the other neighbour of s and b the other neighbour of t. If the
-core H-{s,t} has a perfect matching M, we try to select a,b and exactly one
-endpoint of each edge of M. The resulting set has size n/2-1.
+core H-{s,t} has a perfect matching M, select a,b and exactly one endpoint
+of each edge of M. The resulting set has size n/2-1.
 
-For a fixed perfect matching:
-- a 4-cycle whose two opposite cycle-edges lie in M creates a collision
-  exactly when the selected endpoints are opposite on that cycle. These
-  forbidden endpoint choices become 2-SAT clauses.
-- The terminal s has signature {a}; to prevent its matching mate from
-  having the same signature, at least one of that mate's other two
-  neighbours must be selected. The same condition is imposed at b.
+For each sampled perfect matching, this script exhaustively enumerates every
+endpoint orientation consistent with selecting both a and b, and checks the
+locating-dominating property directly. This avoids an earlier, overly strong
+2-SAT encoding which incorrectly rejected some valid orientations: a 4-cycle
+with two opposite matching edges does not automatically create a signature
+collision, because the third neighbours can distinguish the two signatures.
 
-A satisfying 2-SAT assignment is materialized as a vertex set and checked
-directly by the locating-dominating predicate. This is a construction
-diagnostic, not an all-orders theorem. A failure to find a satisfying
-orientation for sampled matchings is not a counterexample to the desired
-bound; other matchings or other constructions may work.
+A failed search over sampled perfect matchings is not a counterexample to the
+bound or to the existence of another suitable matching.
 """
 
 from __future__ import annotations
@@ -86,163 +82,52 @@ def is_ld_set(G: nx.Graph, D: set[int]) -> bool:
     return True
 
 
-def literal_node(lit: tuple[int, int]) -> int:
-    var, value = lit
-    return 2 * var + value
-
-
-def solve_2sat(num_vars: int, clauses: list[tuple[tuple[int, int], tuple[int, int]]]):
-    """Return one satisfying Boolean assignment, or None if unsatisfiable.
-
-    A literal (i, 1) means variable i is true; (i, 0) means it is false.
-    """
-    size = 2 * num_vars
-    graph = [[] for _ in range(size)]
-    reverse = [[] for _ in range(size)]
-
-    def add_implication(u: int, v: int) -> None:
-        graph[u].append(v)
-        reverse[v].append(u)
-
-    for left, right in clauses:
-        nl = literal_node((left[0], 1 - left[1]))
-        nr = literal_node((right[0], 1 - right[1]))
-        lnode = literal_node(left)
-        rnode = literal_node(right)
-        add_implication(nl, rnode)
-        add_implication(nr, lnode)
-
-    seen = [False] * size
-    order: list[int] = []
-
-    def dfs1(v: int) -> None:
-        seen[v] = True
-        for w in graph[v]:
-            if not seen[w]:
-                dfs1(w)
-        order.append(v)
-
-    for v in range(size):
-        if not seen[v]:
-            dfs1(v)
-
-    component = [-1] * size
-
-    def dfs2(v: int, comp_id: int) -> None:
-        component[v] = comp_id
-        for w in reverse[v]:
-            if component[w] == -1:
-                dfs2(w, comp_id)
-
-    comp_id = 0
-    for v in reversed(order):
-        if component[v] == -1:
-            dfs2(v, comp_id)
-            comp_id += 1
-
-    assignment = []
-    for var in range(num_vars):
-        false_node = 2 * var
-        true_node = false_node + 1
-        if component[false_node] == component[true_node]:
-            return None
-        assignment.append(component[true_node] > component[false_node])
-    return assignment
-
-
 def matching_key(matching: Iterable[tuple[int, int]]) -> tuple[tuple[int, int], ...]:
     return tuple(sorted(tuple(sorted(edge)) for edge in matching))
 
 
-def make_orientation_formula(
-    core: nx.Graph,
-    matching: tuple[tuple[int, int], ...],
-    terminals: tuple[int, int],
-    terminal_neighbours: tuple[int, int],
-    cycles: list[tuple[int, int, int, int]],
-):
-    """Build a 2-SAT formula for a locating-dominating orientation."""
-    edges = tuple(sorted(tuple(sorted(edge)) for edge in matching))
-    edge_id = {edge: i for i, edge in enumerate(edges)}
-    vertex_edge: dict[int, int] = {}
-    for i, (u, v) in enumerate(edges):
-        vertex_edge[u] = i
-        vertex_edge[v] = i
-
-    def selected_literal(vertex: int) -> tuple[int, int]:
-        var = vertex_edge[vertex]
-        # Boolean 0 selects the smaller endpoint; Boolean 1 selects larger.
-        return (var, 0 if edges[var][0] == vertex else 1)
-
-    clauses: list[tuple[tuple[int, int], tuple[int, int]]] = []
-
-    def add_clause(left: tuple[int, int], right: tuple[int, int]) -> None:
-        clauses.append((left, right))
-
-    # Both non-terminal neighbours of s and t must be selected, so the
-    # terminal signatures are the distinct singletons {a} and {b}.
-    a, b = terminal_neighbours
-    add_clause(selected_literal(a), selected_literal(a))
-    add_clause(selected_literal(b), selected_literal(b))
-
-    # If a is selected, its matching mate x is outside. To avoid x having
-    # signature {a}, at least one of x's other two neighbours must be selected.
-    for terminal_neighbour in (a, b):
-        mate_edge = edges[vertex_edge[terminal_neighbour]]
-        mate = mate_edge[1] if mate_edge[0] == terminal_neighbour else mate_edge[0]
-        other = sorted(set(core.neighbors(mate)) - {terminal_neighbour})
-        if len(other) != 2:
-            raise AssertionError("The matching mate must have two other core neighbours")
-        add_clause(selected_literal(other[0]), selected_literal(other[1]))
-
-    # Every duplicate signature among ordinary matched-outside vertices
-    # would produce a C4 whose two opposite cycle edges are matching edges.
-    c4_constraints = 0
-    for cycle in cycles:
-        cycle_edges = {
-            tuple(sorted((cycle[i], cycle[(i + 1) % 4])))
-            for i in range(4)
-        }
-        matching_edges_on_cycle = sorted(edge_id[e] for e in cycle_edges if e in edge_id)
-        if len(matching_edges_on_cycle) != 2:
-            continue
-        i, j = matching_edges_on_cycle
-        e1, e2 = edges[i], edges[j]
-        for value1, value2 in itertools.product((0, 1), repeat=2):
-            p = e1[0] if value1 == 0 else e1[1]
-            q = e2[0] if value2 == 0 else e2[1]
-            positions = {v: k for k, v in enumerate(cycle)}
-            distance = (positions[p] - positions[q]) % 4
-            if distance == 2:
-                # Forbid x_i=value1 and x_j=value2.
-                add_clause((i, 1 - value1), (j, 1 - value2))
-                c4_constraints += 1
-
-    return edges, clauses, c4_constraints
-
-
 def try_orientation(
     H: nx.Graph,
-    core: nx.Graph,
     matching: tuple[tuple[int, int], ...],
-    terminals: tuple[int, int],
     terminal_neighbours: tuple[int, int],
-    cycles: list[tuple[int, int, int, int]],
 ):
-    edges, clauses, c4_constraints = make_orientation_formula(
-        core, matching, terminals, terminal_neighbours, cycles
-    )
-    assignment = solve_2sat(len(edges), clauses)
-    if assignment is None:
-        return False, None, len(clauses), c4_constraints
+    """Exhaustively search all orientations of one matching.
 
-    selected = set()
+    Exactly one endpoint of each matching edge is selected. The two
+    terminal-neighbours a,b are forced into the set, so their two matching
+    variables are fixed and only the remaining variables are enumerated.
+    Every candidate is checked using the exact LD predicate.
+    """
+    edges = tuple(sorted(tuple(sorted(edge)) for edge in matching))
+    edge_id: dict[int, int] = {}
     for i, (u, v) in enumerate(edges):
-        selected.add(u if not assignment[i] else v)
-    valid = len(selected) == H.number_of_nodes() // 2 - 1 and is_ld_set(H, selected)
-    if not valid:
-        return False, sorted(selected), len(clauses), c4_constraints
-    return True, sorted(selected), len(clauses), c4_constraints
+        edge_id[u] = i
+        edge_id[v] = i
+
+    forced: dict[int, int] = {}
+    for vertex in terminal_neighbours:
+        var = edge_id[vertex]
+        value = 0 if edges[var][0] == vertex else 1
+        if var in forced and forced[var] != value:
+            return False, None, 0
+        forced[var] = value
+
+    free_vars = [i for i in range(len(edges)) if i not in forced]
+    checked = 0
+    for choices in itertools.product((0, 1), repeat=len(free_vars)):
+        assignment = dict(forced)
+        assignment.update(zip(free_vars, choices))
+        selected = {
+            edges[i][assignment[i]]
+            for i in range(len(edges))
+        }
+        checked += 1
+        if (
+            len(selected) == H.number_of_nodes() // 2 - 1
+            and is_ld_set(H, selected)
+        ):
+            return True, sorted(selected), checked
+    return False, None, checked
 
 
 def random_perfect_matching(
@@ -302,8 +187,7 @@ def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
         "core_pm_matching_trials": 0,
         "orientation_satisfiable": False,
         "direct_ld_verification": False,
-        "orientation_clause_count": None,
-        "c4_orientation_constraints": None,
+        "orientation_assignments_checked": 0,
         "matching_examples_tried": [],
     }
 
@@ -322,21 +206,19 @@ def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
 
     result["core_pm_matching_trials"] = len(matching_candidates)
     for matching in matching_candidates:
-        sat, selected, clause_count, c4_constraints = try_orientation(
-            H, core, matching, terminals, (a, b), cycles
+        sat, selected, orientations_checked = try_orientation(
+            H, matching, (a, b)
         )
+        result["orientation_assignments_checked"] += orientations_checked
         result["matching_examples_tried"].append({
             "matching": [list(edge) for edge in matching],
             "satisfiable": sat,
             "selected_set": selected if sat else None,
-            "clause_count": clause_count,
-            "c4_orientation_constraints": c4_constraints,
+            "orientations_checked": orientations_checked,
         })
         if sat:
             result["orientation_satisfiable"] = True
             result["direct_ld_verification"] = True
-            result["orientation_clause_count"] = clause_count
-            result["c4_orientation_constraints"] = c4_constraints
             return result
     return result
 
@@ -444,11 +326,13 @@ def main() -> int:
         },
         "matching_trials_per_graph_max": args.matching_trials,
         "examples": examples,
+        "orientation_method": "exhaustive endpoint orientations for each sampled perfect matching",
         "interpretation": (
             "An orientation_satisfiable result is accompanied by a directly verified "
-            "locating-dominating set of size n/2-1. Failure within the sampled "
-            "perfect matchings is not a counterexample to the bound or to the existence "
-            "of another suitable matching."
+            "locating-dominating set of size n/2-1. All orientations consistent with "
+            "selecting the two terminal-neighbours are checked for each sampled matching. "
+            "Failure within the sampled perfect matchings is not a counterexample to the "
+            "bound or to the existence of another suitable matching."
         ),
     }, sort_keys=True))
     return 0

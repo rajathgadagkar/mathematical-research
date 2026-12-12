@@ -477,35 +477,38 @@ terminals.
 
 Let s,t be the adjacent degree-2 vertices, and let a,b be their respective
 other neighbours. If the core H-{s,t} has a perfect matching M, the script
-tries to select a,b and one endpoint from each edge of M. For each sampled
-perfect matching, it exhaustively checks every endpoint orientation
-consistent with selecting a,b and tests each candidate directly with the
-locating-dominating predicate.
+tries to select a,b and one endpoint from each edge of M. For each tested
+perfect matching, it exhaustively checks every endpoint orientation consistent
+with selecting a,b and tests each candidate directly with the locating-dominating
+predicate.
 
-An earlier 2-SAT encoding was found to be too restrictive. On a 4-cycle
-x-p-y-q-x whose opposite edges xp and yq lie in M, choosing p and q does
-not automatically create equal signatures for x and y: their third
-neighbours may distinguish them. The old encoding incorrectly forbade
-some valid choices. It has been replaced by exact orientation enumeration
-for each sampled matching.
+An earlier 2-SAT encoding was too restrictive and was replaced with exact
+orientation enumeration. The diagnostic also checks whether the core with a,b
+deleted has a perfect matching.
 
-The diagnostic also checks whether the core with a,b deleted has a perfect
-matching, which may support a different construction later. A failure to
-find a set among sampled matchings is diagnostic only, not a counterexample.
+By default, the program tries a deterministic maximum matching and up to three
+randomized maximum matchings. With --exhaustive-matchings, a graph for which
+those sampled matchings all fail triggers enumeration of every remaining
+perfect matching of its core. For that graph, a negative result then certifies
+that no orientation of any core perfect matching works for this particular
+construction. It is still not a counterexample to the locating-domination
+bound, since other forms of LD-set may exist.
 
-Run the diagnostic:
+Run the sampled diagnostic:
 
     .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 --matching-trials 4 > /tmp/case-c-matching-orientation-exact.jsonl
 
-    tail -n 1 /tmp/case-c-matching-orientation-exact.jsonl | .venv/bin/python -m json.tool
+Run the exhaustive fallback on the same complete graph streams:
 
-At order n, forcing both a,b leaves at most n/2-3 free matching-edge
-orientations, so the direct search checks at most 2^(n/2-3) candidates per
-matching. A regression test protects the previously misclassified order-10
-graph:
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 --matching-trials 4 --exhaustive-matchings --examples-per-class 10 > /tmp/case-c-matching-orientation-all-matchings.jsonl
+
+    tail -n 1 /tmp/case-c-matching-orientation-all-matchings.jsonl | .venv/bin/python -m json.tool
+
+Regression tests:
 
     .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments -p 'test_case_c_matching_orientation.py'
 
-The diagnostic does not replace the full exact LD-set census.
-Its goal is to test whether the remaining Case-C instances admit a uniform
-matching construction.
+The all-matchings fallback is designed to be economical: it is invoked only
+when the initial sampled matchings have no successful orientation. It checks
+all remaining matchings for those residual graphs and stops as soon as it
+finds a directly verified LD-set.

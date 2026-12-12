@@ -271,6 +271,10 @@ def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
     b = next(v for v in H.neighbors(t) if v != s)
     if a == b:
         return None
+    # If a-b is an edge, s-t-a-b-s is a 4-cycle containing both terminals,
+    # which belongs to Case B, not the terminal-avoiding Case C.
+    if H.has_edge(a, b):
+        return None
 
     core = H.copy()
     core.remove_nodes_from(terminals)

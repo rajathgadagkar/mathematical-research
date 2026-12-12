@@ -391,3 +391,18 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Created experiments/adjacent_terminal_census.py to classify every supplied connected twin-free triangle-free adjacent-terminal graph into Cases A, B and C and search exactly for an LD-set of size n/2-1. It includes the order-8 base and emits any tight counterexamples.
 - Created proofs/adjacent-terminal-triangle-free-case-split.md to record the partition, the proven branches and the remaining obstruction.
 - The adjacent-terminal census has not yet been run by the user. No new computational counts are claimed for this subfamily.
+
+
+## 2026-12-12 — Exact adjacent-terminal triangle-free census through order 18
+
+- User ran adjacent_terminal_census.py on complete nauty streams for orders 8,10,12,14,16,18. The streams contain 15,453,526 connected graph records; 1,149,180 graphs have exact degree sequence (2,2,3,...,3), 284,445 have twins, and 864,735 are twin-free.
+- Among the twin-free two-terminal graphs, 67,188 have adjacent degree-2 terminals and 797,547 have nonadjacent terminals. Of the adjacent-terminal graphs, 50,264 contain triangles and are not included in the triangle-free theorem search.
+- Exactly 16,924 graphs are connected, twin-free, triangle-free and have adjacent degree-2 terminals. The three structural cases partition them:
+  - no 4-cycle: 1,250 graphs (orders 12,14,16,18 counts 1,9,95,1,145);
+  - a 4-cycle containing both terminals: 1,549 graphs (order 12,14,16,18 counts 3,21,152,1,373);
+  - 4-cycles avoiding both terminals: 14,125 graphs (orders 10,12,14,16,18 counts 3,17,122,1,126,12,857).
+- Exact search found an LD-set of size n/2-1 in every one of the 16,924 triangle-free adjacent-terminal graphs. No tight example was emitted. The order-8 base has no triangle-free adjacent-terminal graphs; its two twin-free adjacent-terminal graphs both contain triangles and were separately audited with gamma_LD=3.
+- In particular, all 14,125 finite examples in Case C (4-cycles exist, and every 4-cycle avoids both terminals) satisfy the strict bound at orders 10 through 18. This is strong finite evidence, not a proof for arbitrary order.
+- The no-4-cycle case is covered by the theorem based on Proposition 6.6 of Garijo, González and Márquez (2014), plus the perfect-matching construction. The common-terminal 4-cycle case has the one-step reduction gamma_LD(H)<=gamma_LD(H'), but the reduced graph need not itself have a common-terminal 4-cycle. Thus the only unproved triangle-free adjacent-terminal structural case remains Case C.
+- The aggregate and per-order counts are stored in experiments/results/adjacent-terminal-census-summary.json; the README and case-split proof now report the finite result.
+- The 50,264 adjacent-terminal graphs containing triangles are not covered by this triangle-free theorem/census. The 797,547 nonadjacent-terminal graphs are also outside this particular adjacent-terminal subproblem.

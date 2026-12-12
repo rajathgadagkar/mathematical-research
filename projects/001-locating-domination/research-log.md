@@ -416,3 +416,13 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Since the terminal signatures are {a} and {b}, it adds clauses requiring the matching mate of each selected terminal-neighbour to have another selected neighbour, preventing a terminal/internal singleton-signature collision.
 - Every satisfying assignment is checked directly against the original graph's locating-dominating predicate before being counted. It also records whether the core with a,b removed has a perfect matching, for a possible second construction branch.
 - This is a diagnostic experiment. The user has not run it yet; a failed orientation among sampled maximum matchings is not a mathematical counterexample.
+
+
+## 2026-12-12 — Correction to the Case-C matching-orientation diagnostic
+
+- The user's first run of case_c_matching_orientation_audit.py reported 14,125 Case-C graphs with core perfect matchings and 13,922 graphs with a successful orientation among up to four sampled matchings. This output was produced by an over-restrictive 2-SAT encoding and must not be used as a count of graphs lacking the proposed construction.
+- The error was in the 4-cycle constraints. If x-p-y-q-x is a 4-cycle whose opposite edges xp and yq belong to the matching and p,q are selected, equality of the signatures of x and y is not automatic. Their third neighbours may provide different selected neighbours. The correct collision condition depends on those third neighbours; simply forbidding p,q from being selected excludes valid LD-sets.
+- Independently decoded the first reported failure, graph6 I?b@f@WF? (order 10). Its core has five perfect matchings. For one matching that the old script classified as unsatisfiable, the set {1,3,4,7} is a directly verified LD-set of size 4=n/2-1. Thus the prior negative result was a false negative of the encoding.
+- Replaced the 2-SAT solver with exhaustive enumeration of all endpoint orientations for each sampled perfect matching, forcing both terminal-neighbours a,b to be selected and checking each candidate with is_ld_set. At most 2^(n/2-3) orientations remain per matching.
+- Positive witnesses from the old run remain valid because every reported positive assignment was directly checked. The count 13,922 is not an accurate estimate of the construction's success rate, and the 203 sampled failures must be retested.
+- The new run should be reported as an exact orientation search per sampled matching, not an exhaustive search over all perfect matchings. A failure after the configured matching trials still does not rule out another perfect matching or another construction.

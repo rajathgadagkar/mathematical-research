@@ -451,3 +451,11 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The core with a,b deleted has a perfect matching in 14,122 graphs; this is not required for the successful construction, which only uses a perfect matching of K and an orientation selecting a,b.
 - This finite result supports the Case-C matching-orientation conjecture: every graph in this class has a core perfect matching whose endpoint transversal, constrained to contain a,b, is an LD-set. It is not yet a proof for arbitrary order.
 - Added experiments/results/case-c-matching-orientation-summary.json and updated the experiment README. The next mathematical task is to prove the existence of such a matching-orientation structurally, or find a broader characterization of the oriented perfect matchings that work.
+
+
+## 2026-12-12 — Exact fixed-matching collision criterion
+
+- Added proofs/case-c-matching-transversal-criterion.md. For a fixed perfect matching M of K=H-{s,t} and a transversal D selecting one endpoint per M-edge with a,b selected, it proves a necessary-and-sufficient condition for D to be an LD-set.
+- The lemma identifies all possible collisions. Terminal collisions occur only if the matching mate of a or b has both other neighbours outside D. Collisions between ordinary outside vertices force an alternating 4-cycle whose two opposite matching edges are in M; the collision occurs precisely when both third neighbours are outside D.
+- This produces an exact Boolean constraint formulation: two terminal clauses and 4-cycle clauses of size at most four. The earlier 2-SAT attempt was invalid because it omitted the third-neighbour distinction; the exact fixed-matching formula is generally not 2-SAT.
+- The structural challenge is now sharply stated: prove that every Case-C graph has a perfect matching M whose endpoint-orientation constraints are satisfiable. The finite census through order 18 supports this statement but is not a proof.

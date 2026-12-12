@@ -538,5 +538,23 @@ Regression tests:
     .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments -p 'test_case_c_matching_orientation.py'
 
 The fallback is invoked only for graphs with no successful orientation among
+
+### Exact criterion for a fixed matching
+
+The proof file proofs/case-c-matching-transversal-criterion.md gives a
+necessary-and-sufficient condition for a matching transversal D (one selected
+endpoint per edge of M, with a,b selected) to be an LD-set. It shows that the
+only possible collisions are:
+- the two terminal singleton signatures, caused by the matching mates of a
+  or b having no other selected neighbour;
+- equal signatures of two ordinary outside vertices, which force an
+  alternating 4-cycle with opposite edges in M and both third neighbours
+  outside D.
+
+For a fixed M, these conditions give an exact CNF orientation problem with
+clauses of size at most four. It is not in general a 2-SAT formulation. The
+remaining conjecture is the existence of some perfect matching M for which
+this CNF is satisfiable in every Case-C graph.
+
 the initial sampled matchings. It stops at the first witness, so it does not
 enumerate every perfect matching of graphs already solved.

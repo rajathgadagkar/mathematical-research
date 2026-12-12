@@ -4,10 +4,22 @@ import unittest
 
 import networkx as nx
 
-from case_c_matching_orientation_audit import is_ld_set, try_orientation
+from case_c_matching_orientation_audit import all_perfect_matchings, is_ld_set, try_orientation
 
 
 class CaseCOrientationRegressionTest(unittest.TestCase):
+    def test_perfect_matching_enumerator_is_complete_on_cycle(self):
+        cycle = nx.cycle_graph(4)
+        matchings = list(all_perfect_matchings(cycle))
+        self.assertEqual(len(matchings), 2)
+        self.assertEqual(
+            {frozenset(matching) for matching in matchings},
+            {
+                frozenset({(0, 1), (2, 3)}),
+                frozenset({(0, 3), (1, 2)}),
+            },
+        )
+
     def test_previous_false_negative_has_a_verified_orientation(self):
         graph6 = "I?b@f@WF?"
         graph = nx.from_graph6_bytes(graph6.encode("ascii"))

@@ -476,7 +476,7 @@ for triangle-free adjacent-terminal graphs in which all 4-cycles avoid both
 terminals.
 
 Let s,t be the adjacent degree-2 vertices, and let a,b be their respective
-other neighbours. If the core H-{s,t} has a perfect matching M, the script
+other neighbours. If the core K=H-{s,t} has a perfect matching M, the script
 tries to select a,b and one endpoint from each edge of M. For each tested
 perfect matching, it exhaustively checks every endpoint orientation consistent
 with selecting a,b and tests each candidate directly with the locating-dominating
@@ -488,17 +488,46 @@ deleted has a perfect matching.
 
 By default, the program tries a deterministic maximum matching and up to three
 randomized maximum matchings. With --exhaustive-matchings, a graph for which
-those sampled matchings all fail triggers enumeration of every remaining
-perfect matching of its core. For that graph, a negative result then certifies
-that no orientation of any core perfect matching works for this particular
-construction. It is still not a counterexample to the locating-domination
-bound, since other forms of LD-set may exist.
+those sampled matchings all fail triggers enumeration of further perfect
+matchings of its core, stopping as soon as a verified orientation is found.
 
-Run the sampled diagnostic:
+### Corrected finite census with exhaustive fallback
 
-    .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 --matching-trials 4 > /tmp/case-c-matching-orientation-exact.jsonl
+The user ran the corrected program on complete nauty streams for orders
+10,12,14,16,18. All 14,125 Case-C graphs have a core perfect matching.
+The matching construction found a directly verified LD-set of size n/2-1
+in all 14,125 graphs:
 
-Run the exhaustive fallback on the same complete graph streams:
+| Order | Case-C graphs | Matching construction witnesses |
+|---:|---:|---:|
+| 10 | 3 | 3 |
+| 12 | 17 | 17 |
+| 14 | 122 | 122 |
+| 16 | 1,126 | 1,126 |
+| 18 | 12,857 | 12,857 |
+| **Total** | **14,125** | **14,125** |
+
+The first four sampled matchings found witnesses in 14,119 graphs.
+The remaining six order-18 graphs were resolved by the exhaustive-matching
+fallback, which found a witness in each after examining additional perfect
+matchings. No graph remained unresolved. The core with a,b deleted has a
+perfect matching in 14,122 of the 14,125 graphs.
+
+This is a complete finite verification for the listed graph orders, not
+a proof for arbitrary order. It supports the following candidate statement:
+
+> **Case-C matching-orientation conjecture.** For every connected, twin-free,
+> triangle-free two-terminal graph H in Case C, the core K=H-{s,t} has a
+> perfect matching M and there is a choice of exactly one endpoint from each
+> edge of M, including both a and b, such that the selected set is a
+> locating-dominating set of H.
+
+The conjecture is stronger and more structured than merely asserting the
+existence of an LD-set of size n/2-1. A proof would settle Case C by this
+construction. The per-order aggregate is stored in
+results/case-c-matching-orientation-summary.json.
+
+Run the corrected diagnostic on the complete streams:
 
     .venv/bin/python projects/001-locating-domination/experiments/case_c_matching_orientation_audit.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 --matching-trials 4 --exhaustive-matchings --examples-per-class 10 > /tmp/case-c-matching-orientation-all-matchings.jsonl
 
@@ -508,7 +537,6 @@ Regression tests:
 
     .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments -p 'test_case_c_matching_orientation.py'
 
-The all-matchings fallback is designed to be economical: it is invoked only
-when the initial sampled matchings have no successful orientation. It checks
-all remaining matchings for those residual graphs and stops as soon as it
-finds a directly verified LD-set.
+The fallback is invoked only for graphs with no successful orientation among
+the initial sampled matchings. It stops at the first witness, so it does not
+enumerate every perfect matching of graphs already solved.

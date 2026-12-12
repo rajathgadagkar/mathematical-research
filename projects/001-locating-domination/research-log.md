@@ -440,3 +440,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Added an optional --exhaustive-matchings fallback. When a Case-C graph has no successful orientation among the sampled matchings, this mode enumerates every remaining perfect matching of its core and checks all endpoint orientations. A negative outcome in that mode rules out only the specific construction that selects a,b and exactly one endpoint of each perfect-matching edge.
 - Added a unit test for the perfect-matching enumerator on C4, alongside the regression test protecting the prior order-10 false-negative example.
 - The exhaustive all-perfect-matchings fallback has been added but the user has not run it yet; no outcome is claimed for the six residual graphs.
+
+
+## 2026-12-12 — Case-C matching-orientation construction succeeds on the full finite census
+
+- User ran the corrected case_c_matching_orientation_audit.py with --exhaustive-matchings on the complete nauty graph streams at orders 10,12,14,16,18. The two regression tests passed.
+- All 14,125 Case-C graphs have a perfect matching in the core K=H-{s,t}; all 14,125 admit a choice of exactly one endpoint per matching edge, with both terminal-neighbours a,b selected, yielding a directly verified LD-set of size n/2-1.
+- Per-order construction results: order 10: 3/3; order 12: 17/17; order 14: 122/122; order 16: 1,126/1,126; order 18: 12,857/12,857.
+- The initial four matching candidates found witnesses for 14,119 graphs. The other six (all order 18) were resolved when the exhaustive-matching fallback enumerated additional perfect matchings and found an orientation. The algorithm stops at the first witness; it does not enumerate every perfect matching for graphs already solved by the initial sample.
+- The core with a,b deleted has a perfect matching in 14,122 graphs; this is not required for the successful construction, which only uses a perfect matching of K and an orientation selecting a,b.
+- This finite result supports the Case-C matching-orientation conjecture: every graph in this class has a core perfect matching whose endpoint transversal, constrained to contain a,b, is an LD-set. It is not yet a proof for arbitrary order.
+- Added experiments/results/case-c-matching-orientation-summary.json and updated the experiment README. The next mathematical task is to prove the existence of such a matching-orientation structurally, or find a broader characterization of the oriented perfect matchings that work.

@@ -1,0 +1,63 @@
+{
+  "record_type": "case_c_matching_orientation_census",
+  "date": "2026-12-12",
+  "graph_scope": {
+    "graph_class": "connected, twin-free, triangle-free two-terminal graphs of even order, with adjacent degree-2 terminals, at least one 4-cycle, and no 4-cycle containing either terminal",
+    "orders": [
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "source": "complete nauty geng -cq -d2 -D3 streams supplied by the user"
+  },
+  "matching_construction": {
+    "core": "K = H - {s,t}",
+    "terminal_neighbours": [
+      "a",
+      "b"
+    ],
+    "construction": "Choose a perfect matching M of K; select a,b and exactly one endpoint of every edge of M.",
+    "target_size": "|D| = |V(H)|/2 - 1",
+    "verification": "Every candidate set was checked directly against the locating-dominating predicate.",
+    "matching_search": "Four initial matching candidates at most; when all sampled candidates failed, the optional exhaustive perfect-matching fallback enumerated further core perfect matchings until a witness was found."
+  },
+  "totals": {
+    "case_c_graphs": 14125,
+    "core_has_perfect_matching": 14125,
+    "core_minus_terminal_neighbours_has_perfect_matching": 14122,
+    "construction_witness_found": 14125,
+    "initial_sample_successes": 14119,
+    "additional_witnesses_found_by_exhaustive_fallback": 6,
+    "unsuccessful_graphs": 0
+  },
+  "per_order": {
+    "10": {
+      "case_c_graphs": 3,
+      "construction_witness_found": 3
+    },
+    "12": {
+      "case_c_graphs": 17,
+      "construction_witness_found": 17
+    },
+    "14": {
+      "case_c_graphs": 122,
+      "construction_witness_found": 122
+    },
+    "16": {
+      "case_c_graphs": 1126,
+      "construction_witness_found": 1126
+    },
+    "18": {
+      "case_c_graphs": 12857,
+      "construction_witness_found": 12857
+    }
+  },
+  "interpretation": {
+    "verified_finite_statement": "Every Case C graph in the complete census at orders 10,12,14,16,18 admits a core perfect matching and an orientation yielding an LD-set of size n/2-1.",
+    "not_proved": "The matching-orientation statement for arbitrary order.",
+    "not_implied": "The universal bound gamma_LD(H) <= n/2-1 for all graphs in the class.",
+    "limitation": "The search did not exhaust every perfect matching for every graph: it stopped as soon as it found a witness. For the six graphs not solved by the initial sample, the fallback searched additional perfect matchings until it found one."
+  }
+}

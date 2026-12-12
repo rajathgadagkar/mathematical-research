@@ -145,7 +145,35 @@ def random_perfect_matching(
     return matching_key(matching)
 
 
-def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
+def all_perfect_matchings(G: nx.Graph):
+    """Yield every perfect matching of G exactly once.
+
+    The recursion always pairs the least remaining vertex with one of its
+    remaining neighbours. A maximum-cardinality matching check prunes a
+    remainder as soon as it is known to have no perfect matching.
+    """
+    initial = frozenset(G.nodes())
+
+    def recurse(remaining: frozenset[int]):
+        if not remaining:
+            yield ()
+            return
+        v = min(remaining)
+        neighbours = sorted(set(G.neighbors(v)) & remaining)
+        for w in neighbours:
+            next_remaining = remaining - {v, w}
+            if next_remaining:
+                subgraph = G.subgraph(next_remaining)
+                bound = nx.max_weight_matching(subgraph, maxcardinality=True)
+                if 2 * len(bound) != len(next_remaining):
+                    continue
+            for rest in recurse(next_remaining):
+                yield matching_key(((v, w),) + rest)
+
+    yield from recurse(initial)
+
+
+def analyse_case_c(H: nx.Graph, graph6: str, trials: int, exhaustive_matchings: bool = False):
     n = H.number_of_nodes()
     degrees = dict(H.degree())
     terminals = tuple(sorted(v for v, d in degrees.items() if d == 2))
@@ -185,6 +213,7 @@ def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
         "core_has_perfect_matching": core_has_pm,
         "core_minus_terminal_neighbours_has_perfect_matching": core_minus_ab_has_pm,
         "core_pm_matching_trials": 0,
+        "all_perfect_matchings_exhausted": False,
         "orientation_satisfiable": False,
         "direct_ld_verification": False,
         "orientation_assignments_checked": 0,
@@ -204,22 +233,40 @@ def analyse_case_c(H: nx.Graph, graph6: str, trials: int):
             seen.add(candidate)
             matching_candidates.append(candidate)
 
-    result["core_pm_matching_trials"] = len(matching_candidates)
-    for matching in matching_candidates:
+    def test_matching(matching):
+        result["core_pm_matching_trials"] += 1
         sat, selected, orientations_checked = try_orientation(
             H, matching, (a, b)
         )
         result["orientation_assignments_checked"] += orientations_checked
-        result["matching_examples_tried"].append({
-            "matching": [list(edge) for edge in matching],
-            "satisfiable": sat,
-            "selected_set": selected if sat else None,
-            "orientations_checked": orientations_checked,
-        })
+        if len(result["matching_examples_tried"]) < 5:
+            result["matching_examples_tried"].append({
+                "matching": [list(edge) for edge in matching],
+                "satisfiable": sat,
+                "selected_set": selected if sat else None,
+                "orientations_checked": orientations_checked,
+            })
         if sat:
             result["orientation_satisfiable"] = True
             result["direct_ld_verification"] = True
+            return True
+        return False
+
+    for matching in matching_candidates:
+        if test_matching(matching):
             return result
+
+    if exhaustive_matchings:
+        # Enumerate all perfect matchings, skipping those already tested.
+        # This fallback is reached only when the sampled matchings failed.
+        for matching in all_perfect_matchings(core):
+            if matching in seen:
+                continue
+            seen.add(matching)
+            if test_matching(matching):
+                return result
+        result["all_perfect_matchings_exhausted"] = True
+
     return result
 
 
@@ -227,6 +274,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--files", nargs="+", required=True, type=Path)
     parser.add_argument("--matching-trials", type=int, default=4)
+    parser.add_argument(
+        "--exhaustive-matchings",
+        action="store_true",
+        help="after sampled matchings fail, enumerate every remaining core perfect matching",
+    )
     parser.add_argument("--examples-per-class", type=int, default=5)
     args = parser.parse_args()
     if args.matching_trials < 1:
@@ -283,7 +335,9 @@ def main() -> int:
                     continue
                 totals["adjacent_terminals"] += 1
                 oc["adjacent_terminals"] += 1
-                result = analyse_case_c(H, graph6, args.matching_trials)
+                result = analyse_case_c(
+                    H, graph6, args.matching_trials, args.exhaustive_matchings
+                )
                 if result is None:
                     continue
                 totals["case_c_graphs"] += 1
@@ -325,14 +379,18 @@ def main() -> int:
             for order, counter in sorted(per_order.items(), key=lambda item: int(item[0]))
         },
         "matching_trials_per_graph_max": args.matching_trials,
+        "exhaustive_matching_fallback": args.exhaustive_matchings,
         "examples": examples,
-        "orientation_method": "exhaustive endpoint orientations for each sampled perfect matching",
+        "orientation_method": (
+            "exhaustive endpoint orientations for each tested perfect matching; "
+            "optionally exhaust all perfect matchings after sampled failures"
+        ),
         "interpretation": (
             "An orientation_satisfiable result is accompanied by a directly verified "
             "locating-dominating set of size n/2-1. All orientations consistent with "
-            "selecting the two terminal-neighbours are checked for each sampled matching. "
-            "Failure within the sampled perfect matchings is not a counterexample to the "
-            "bound or to the existence of another suitable matching."
+            "selecting the two terminal-neighbours are checked for each tested matching. "
+            "When exhaustive_matching_fallback is enabled, a negative result means every "
+            "core perfect matching was tested for this particular construction."
         ),
     }, sort_keys=True))
     return 0

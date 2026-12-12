@@ -406,3 +406,13 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The no-4-cycle case is covered by the theorem based on Proposition 6.6 of Garijo, González and Márquez (2014), plus the perfect-matching construction. The common-terminal 4-cycle case has the one-step reduction gamma_LD(H)<=gamma_LD(H'), but the reduced graph need not itself have a common-terminal 4-cycle. Thus the only unproved triangle-free adjacent-terminal structural case remains Case C.
 - The aggregate and per-order counts are stored in experiments/results/adjacent-terminal-census-summary.json; the README and case-split proof now report the finite result.
 - The 50,264 adjacent-terminal graphs containing triangles are not covered by this triangle-free theorem/census. The 797,547 nonadjacent-terminal graphs are also outside this particular adjacent-terminal subproblem.
+
+
+## 2026-12-12 — Matching-orientation construction prepared for Case C
+
+- Added case_c_matching_orientation_audit.py for the remaining triangle-free adjacent-terminal Case C (all 4-cycles avoid both degree-2 terminals).
+- If the core H-{s,t} has a perfect matching M, the candidate set selects the two non-terminal neighbours a,b of s,t and exactly one endpoint of each edge of M, giving the target cardinality n/2-1.
+- For a fixed matching, duplicate signatures among ordinary matched-outside vertices can only arise from a 4-cycle whose two opposite cycle edges are matching edges. The script encodes the forbidden endpoint orientations as 2-SAT clauses.
+- Since the terminal signatures are {a} and {b}, it adds clauses requiring the matching mate of each selected terminal-neighbour to have another selected neighbour, preventing a terminal/internal singleton-signature collision.
+- Every satisfying assignment is checked directly against the original graph's locating-dominating predicate before being counted. It also records whether the core with a,b removed has a perfect matching, for a possible second construction branch.
+- This is a diagnostic experiment. The user has not run it yet; a failed orientation among sampled maximum matchings is not a mathematical counterexample.

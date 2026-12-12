@@ -55,3 +55,18 @@ The script **experiments/adjacent_terminal_census.py** filters each supplied nau
 For each triangle-free adjacent-terminal graph it performs an exact search for an LD-set of size \(n/2-1\). For orders \(n\geq10\), if no such set exists, the published subcubic \(n/2\) bound forces \(\gamma_{LD}(H)=n/2\). Order 8 is included as an explicit base audit.
 
 This census is finite computational evidence. Case C remains the structural proof target.
+
+
+## Finite census through order 18
+
+The exact adjacent-terminal audit was run on the complete connected nauty
+streams for orders 8,10,12,14,16,18. It found 16,924 triangle-free
+twin-free adjacent-terminal graphs, partitioned into:
+- 1,250 with no 4-cycle;
+- 1,549 with a 4-cycle containing both terminals;
+- 14,125 with 4-cycles avoiding both terminals.
+
+The exact search found an LD-set of size n/2-1 in every one of these
+16,924 graphs, including every graph in Case C. No tight example was
+emitted. This is strong finite evidence for Case C through order 18, not
+a general proof.

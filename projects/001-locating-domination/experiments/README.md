@@ -770,3 +770,34 @@ complete finite verification at the listed orders, not an all-orders proof.
 The `exhausted_without_transversal=0` count means no initial failure remained
 without a witness; because all 160 were recovered early, the program did not
 need to exhaust every matching of those graphs.
+
+### Alternating-cycle analysis of successful matching repairs
+
+The all-matching audit now records the symmetric difference between the
+initial deterministic matching and the first successful alternate matching.
+Because both are perfect matchings, the symmetric difference is a disjoint
+union of even alternating cycles. For every recovered graph, the output
+contains the cycle vertices, initial/alternate edge labels, matching
+distance, and rank of the first successful alternate matching.
+
+It also enumerates every subset of the alternating cycles in that particular
+symmetric difference. Each subset defines a valid hybrid perfect matching
+obtained by switching only those cycles. The script checks all anchored
+orientations of these hybrid matchings and records the smallest successful
+partial switch, minimizing the number of replaced matching edges. This is a
+local minimum within the symmetric difference of the first successful
+alternate matching; it is not a global minimum over every perfect matching
+of the core.
+
+Rerun the same all-matching command above. Inspect
+`recovery_analysis.histograms` for the distribution of:
+- matching distance and alternating cycle count;
+- individual alternating cycle lengths;
+- rank of the first successful alternate matching;
+- minimum number of matching edges that need to be replaced in a successful
+  partial cycle switch.
+
+The `recovery_records` array retains each graph6 encoding, both matchings,
+the alternating cycles, and a directly verified LD witness for the smallest
+partial switch. These data are intended to reveal whether a bounded local
+matching-switch lemma can explain all 160 repairs.

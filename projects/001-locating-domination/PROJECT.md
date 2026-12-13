@@ -211,3 +211,21 @@ All 764 inclusion-minimal unsatisfiable cores contain both terminal clauses: 700
 The input's 1,039 tied shortest-repair certificates all change the matching support of the corresponding obstruction. For the 700 terminal-blocker cases, every shortest repair switches at least one of (aa',bb',xy). For the terminal-rooted-square class, all shortest repairs meet a C4 clause vertex, and all 31 length-four repairs are the exact square in the MUS.
 
 This suggests a **candidate obstruction-classification lemma**: every unsatisfiable anchored matching-transversal formula for a Case-C graph has one of these three MUS forms. It is not proved. The evidence covers only the 756 failures among the 2,410 matchings of the 160 recovery graphs; it does not cover other matchings in the remaining 13,965 Case-C graphs or arbitrary order. See `experiments/case-c-terminal-obstruction-classification.md` and `experiments/results/case-c-terminal-obstruction-summary.json`.
+
+
+## Case-C MUS-support exchange lemma (13 December 2026)
+
+A further general necessary condition has been proved in
+`proofs/case-c-mus-support-exchange-lemma.md`. If (mathcal U) is an
+unsatisfiable subfamily of the exact terminal/C4 clauses for a matching
+(M), define its support to be the matching edges incident with the anchors
+and with every raw vertex in the clauses of (mathcal U). Any other perfect
+matching preserving all these support edges retains the same unsatisfiable
+clauses. Therefore a successful one-cycle repair must flip at least one
+support edge.
+
+For the three obstruction forms observed in the 756 finite failures, the
+support sets reduce to ({aa',bb',xy}),
+({aa',bb',xx',yy'}), and ({aa',bb',e,f}), respectively. This
+lemma narrows the exchange problem but does not prove that a suitable
+support-intersecting cycle exists or repairs the full formula.

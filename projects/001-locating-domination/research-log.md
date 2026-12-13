@@ -585,3 +585,12 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 
 
 - GitHub Actions Research checks run 222 passed all 25 Project 001 Python tests, including the three new obstruction-classification fixtures.
+
+
+## 2026-12-13 — MUS-support invariance and necessary exchange condition
+
+- Proved `proofs/case-c-mus-support-exchange-lemma.md`: if a new perfect matching preserves every matching edge incident with the anchors and with all raw vertices in an unsatisfiable clause subfamily (mathcal U), then every clause in (mathcal U) persists with the same Boolean meaning. Thus the new anchored-transversal formula remains unsatisfiable.
+- Corollary: a successful one-cycle repair must flip at least one matching edge in the MUS support. This gives a necessary condition and a pruning rule; it does not guarantee that any support-intersecting cycle repairs the formula.
+- The Type-I/II/III support sets in the observed census are ({aa',bb',xy}), ({aa',bb',xx',yy'}), and ({aa',bb',e,f}), respectively.
+- Enhanced the obstruction classifier to reconstruct these support edges directly from raw MUS clauses, check every stored shortest-repair certificate against them, and output semantic support-edge switch patterns. Added regression assertions for all three obstruction fixtures.
+- Next proof target: for each obstruction configuration, construct a support-intersecting alternating cycle whose flip makes the full formula satisfiable. The obstruction trichotomy and this exchange-existence claim remain conjectural beyond the finite sample.

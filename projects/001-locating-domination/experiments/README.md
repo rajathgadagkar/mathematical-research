@@ -852,3 +852,10 @@ The shortest successful cycle-length distribution is:
 Thus every tested repair replaces at most six matching edges, and 145 of 160 graphs have a repair replacing at most four matching edges (cycle length at most 8). The full aggregate, including per-order and all-successful-cycle histograms, is stored in `results/case-c-one-cycle-exchange-summary.json`.
 
 These results concern the stored deterministic starting matching for the 160 initial failures in the order-10-through-18 census. They do not establish a one-cycle repair theorem for arbitrary starting perfect matchings or arbitrary graph order.
+
+
+### Case-C all-starting-matchings / one-cycle audit
+
+The new `case_c_all_starting_matchings_audit.py` experiment enumerates every core perfect matching in each of the 160 recovery graphs. It checks every anchored orientation directly in the original graph. For each matching that fails at baseline, it exhausts every simple alternating-cycle switch and checks every orientation of every switched matching; the search does not stop after finding a repair.
+
+See [case-c-all-starting-matchings-audit.md](case-c-all-starting-matchings-audit.md) for the exact run commands, output interpretation, regression fixture, and scope limitations. The exceptional order-18 regression fixture has 13 core perfect matchings; its expected audit result is five baseline successes and eight one-cycle-repaired failures.

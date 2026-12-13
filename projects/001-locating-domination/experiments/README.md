@@ -510,9 +510,13 @@ Run the bridge and cubic-completion profile:
     .venv/bin/python -m json.tool < ~/graph-census-data/case-c-bridge-profile.json
 
 The bridge-only aggregate is stored in
-experiments/results/case-c-bridge-profile-summary.json. The new completion
-twin/triangle counts are not yet known; the user should rerun the enhanced
-script to obtain them.
+experiments/results/case-c-bridge-profile-summary.json. Regression tests for
+the cubic-completion profile are in experiments/tests/test_case_c_bridge_profile.py:
+
+    .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments/tests -p 'test_*.py' -v
+
+The completion twin/triangle census remains to be run after this script
+enhancement.
 ## Case-C structural reductions
 
 The file proofs/case-c-double-subdivision-and-core-matching.md records two
@@ -543,11 +547,11 @@ streams into bridgeless, bridge-other-than-st, st-bridge-with-other-bridges,
 and unique-st-bridge classes. It also checks the one-leaf degree sequences
 after deleting st.
 
-Run it on the existing streams:
+Run the bridge and cubic-completion profile on the persistent streams:
 
-    .venv/bin/python projects/001-locating-domination/experiments/case_c_bridge_profile.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 > /tmp/case-c-bridge-profile.json
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_bridge_profile.py --files ~/graph-census-data/two-terminal-10.g6 ~/graph-census-data/two-terminal-12.g6 ~/graph-census-data/two-terminal-14.g6 ~/graph-census-data/two-terminal-16.g6 ~/graph-census-data/two-terminal-18.g6 > ~/graph-census-data/case-c-bridge-profile.json
 
-    .venv/bin/python -m json.tool < /tmp/case-c-bridge-profile.json
+    .venv/bin/python -m json.tool < ~/graph-census-data/case-c-bridge-profile.json
 
 The one-leaf statement is not proved in this project. The bridge profile is
 intended to determine how many finite Case-C examples fall into each

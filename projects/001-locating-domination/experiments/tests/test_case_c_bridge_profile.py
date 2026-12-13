@@ -26,6 +26,8 @@ class CaseCBridgeProfileTests(unittest.TestCase):
         self.assertEqual(completion["order"], 8)
         self.assertTrue(completion["connected"])
         self.assertTrue(completion["cubic"])
+        self.assertTrue(completion["core_twin_free"])
+        self.assertEqual(completion["core_twin_pairs"], [])
         self.assertTrue(completion["twin_free"])
         self.assertTrue(completion["triangle_free"])
         self.assertEqual(completion["twin_pairs"], [])

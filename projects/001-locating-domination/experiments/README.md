@@ -906,3 +906,19 @@ now checks the full matching-edge support against every stored shortest
 repair and reports the exact support-edge switch patterns. This is a
 necessary condition only; it does not assert that every cycle hitting the
 support succeeds.
+
+
+### Dual terminal-rooted-square obstruction regression
+
+The regression fixture \`tests/test_case_c_adjacent_anchor_mate_counterexample.py\`
+records a 14-vertex Case-C graph in which the anchor mates are adjacent and
+the two terminal clauses are compatible, but two terminal-rooted alternating
+squares jointly force opposite endpoints of a third matching edge. The
+corresponding four-clause MUS is a counterexample to the proposed
+single-square adjacent-anchor-mate lemma.
+
+The example is a fixed-matching obstruction, not a graph-level counterexample:
+nine of the core's ten perfect matchings admit a terminal-clean anchored
+locating-dominating transversal. See
+\`../proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\`
+for the graph6 encoding, matching, exact clauses, direct checks and scope.

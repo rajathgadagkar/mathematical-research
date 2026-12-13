@@ -471,6 +471,50 @@ results/adjacent-terminal-census-summary.json.
 
 ## Case-C structural reductions
 
+The file proofs/case-c-double-subdivision-and-core-matching.md records the
+cubic completion and bridge lemmas.
+
+For a Case-C graph H, remove s,t to get K and add the missing edge ab to
+obtain a cubic graph G=K+ab. Thus H is obtained by replacing ab with the
+path a-s-t-b. The graph G can acquire twins when the edge ab is added, so
+the twin-free hypothesis of the 2016 cubic matching theorem must be checked
+rather than assumed.
+
+The bridge census on the complete Case-C streams at orders 10,12,14,16,18
+found:
+
+| Case-C class | Count |
+|---|---:|
+| Bridgeless | 14,116 |
+| Has a bridge other than st | 9 |
+| st is a bridge (with or without other bridges) | 0 |
+| **Total** | **14,125** |
+
+All nine bridge-containing examples occur at order 18 and each has exactly
+one bridge, distinct from st. The strict bridge reduction proves
+gamma_LD(H) <= n/2-1 for all nine. Thus the one-leaf fragment branch does not
+occur in this finite census (but its absence here is not a general theorem).
+
+For every bridgeless Case-C graph, K=H-{s,t} has a perfect matching by the
+Tutte argument in proofs/case-c-double-subdivision-and-core-matching.md.
+The next diagnostic has been added to case_c_bridge_profile.py: it profiles
+whether the cubic completion G is twin-free and triangle-free, in addition
+to the bridge structure. This will tell us how much of the bridgeless census
+falls directly under the hypotheses of Foucaud and Henning's 2016 cubic
+matching theorem.
+
+Run the bridge and cubic-completion profile:
+
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_bridge_profile.py --files ~/graph-census-data/two-terminal-10.g6 ~/graph-census-data/two-terminal-12.g6 ~/graph-census-data/two-terminal-14.g6 ~/graph-census-data/two-terminal-16.g6 ~/graph-census-data/two-terminal-18.g6 > ~/graph-census-data/case-c-bridge-profile.json
+
+    .venv/bin/python -m json.tool < ~/graph-census-data/case-c-bridge-profile.json
+
+The bridge-only aggregate is stored in
+experiments/results/case-c-bridge-profile-summary.json. The new completion
+twin/triangle counts are not yet known; the user should rerun the enhanced
+script to obtain them.
+## Case-C structural reductions
+
 The file proofs/case-c-double-subdivision-and-core-matching.md records two
 additional structural reductions.
 

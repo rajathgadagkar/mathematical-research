@@ -469,3 +469,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Consequently, the only bridge-containing branch not settled by this reduction is when st is the unique bridge. Deleting st gives two even-order connected twin-free fragments, each with exactly one leaf and all other vertices cubic. A strict half-order bound for such one-leaf fragments would settle this branch, but it is not yet proved.
 - Added experiments/case_c_bridge_profile.py to classify all Case-C census graphs by bridge structure and verify the degree-sequence form of the two components after deleting st. The user has not run this new diagnostic yet.
 - The structural proof cites Proposition 10 of Chakraborty, Hakanen and Lehtilä, "The n/2-bound for locating-dominating sets in subcubic graphs" (2026), DOI 10.1007/s00373-026-03067-z.
+
+
+## 2026-12-13 — Case-C bridge census through order 18
+
+- User regenerated complete nauty streams for orders 10,12,14,16,18. The line counts were 458, 4,566, 56,973, 848,895 and 14,542,574, totaling 15,453,466, matching the previously recorded complete generator streams.
+- The bridge profiler identified 14,116 bridgeless Case-C graphs and 9 graphs with a bridge other than st. All 9 bridge-containing examples occur at order 18; each has exactly one bridge, and that bridge is not st.
+- No graph in the finite census has st as a bridge, either as its unique bridge or alongside another bridge. This does not exclude such graphs at larger orders.
+- The strict bridge reduction therefore settles all 9 bridge-containing graphs in the census. For all 14,116 bridgeless graphs, the Tutte proof guarantees a perfect matching of K=H-{s,t}.
+- Added experiments/results/case-c-bridge-profile-summary.json. It records the exact per-order bridge-class counts and consequences.
+- Enhanced case_c_bridge_profile.py to profile the cubic completion G=K+ab: connectedness, cubicity, twin-freeness, triangles and the pairs of twins if present. This is important because the 2016 Foucaud-Henning matching proof assumes that its cubic input graph is twin-free; the completion may acquire twins when ab is added.
+- The user has not yet run the enhanced completion-profile version. No twin-freeness count for the completed graphs is claimed yet.

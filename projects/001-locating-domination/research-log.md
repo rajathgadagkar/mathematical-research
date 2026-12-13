@@ -548,3 +548,12 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The successful-cycle length histogram across all cycles (not just the shortest per graph) is 4:10, 6:79, 8:164, 10:298, 12:352, 14:245, 16:98. There are 470 examined one-cycle switches with no terminal-clean orientation (1,716 examined minus 1,246 successful).
 - The per-order breakdown and complete aggregate counts are stored in `experiments/results/case-c-one-cycle-exchange-summary.json`.
 - This is exhaustive for the specified 160 graphs and their one stored initial matching each. It does not prove that arbitrary failed perfect matchings have one-cycle repairs, nor does it establish an arbitrary-order bound. The observed maximum shortest repair length 12 is a finite-order pattern and motivates a bounded-exchange conjecture, not a theorem.
+
+
+## 2026-12-13 — All-starting-matchings one-cycle audit implemented
+
+- Added `experiments/case_c_all_starting_matchings_audit.py`. Unlike the preceding one-cycle audit, it enumerates every core perfect matching for each of the 160 previously recovered Case-C graphs.
+- Every matching is checked against all anchored orientations by direct LD verification in the original graph H. For each baseline-failing matching, every simple alternating cycle is enumerated and individually switched; every anchored orientation of every switched matching is checked. The audit does not stop after the first successful switch.
+- The exceptional order-18 regression graph is exhaustively checked across all 13 core perfect matchings: five baseline successes and eight baseline failures, all eight repaired by a one-cycle switch. The fixture checks 66 alternating cycles, 30 successful switches, and shortest repair lengths 10 (six matchings) and 12 (two matchings).
+- Added three tests, a reproducible run guide, and a README entry. GitHub Actions Research checks run 214 passed, including the full Project 001 Python regression suite.
+- **Full-census status:** the 160-graph all-starting-matchings run has not yet been performed. No aggregate census conclusion is claimed. The next step is to run the command in `experiments/case-c-all-starting-matchings-audit.md` on the persistent audit JSON.

@@ -158,19 +158,25 @@ The exact Boolean formula and direct LD predicate agree on all 16 anchored orien
 
 The core \(K\) has ten perfect matchings. Exhaustive enumeration and direct LD verification show that nine of the ten admit a terminal-clean anchored matching transversal.
 
-For example, the alternative matching
+In fact, the failed matching is repaired by flipping a **single other alternating 4-cycle**:
 
 \[
-M'=\{06,15,2\,10,39,48,7\,11\}
+C=2-10-7-11-2.
 \]
 
-has the directly verified locating-dominating transversal
+The flip removes \(2\,11,7\,10\) and adds \(2\,10,7\,11\), giving
 
 \[
-D'=\{0,2,4,5,9,11\}.
+M'=\{06,18,2\,10,39,45,7\,11\}.
 \]
 
-Both anchors are selected, exactly one endpoint of every edge of \(M'\) is selected, and \(|D'|=6=|V(H)|/2-1\).
+The resulting matching has the directly verified locating-dominating transversal
+
+\[
+D'=\{0,1,2,3,4,11\}.
+\]
+
+Both anchors are selected, exactly one endpoint of every edge of \(M'\) is selected, and \(|D'|=6=|V(H)|/2-1\). This is a length-four one-cycle repair of the displayed failing matching. It switches the support edge \(2\,11\) of the four-clause MUS, as required by the MUS-support invariance lemma.
 
 The failed matching \(M\) is the only one of the ten that has no terminal-clean anchored orientation.
 

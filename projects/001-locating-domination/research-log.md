@@ -528,3 +528,12 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - It additionally enumerates every subset of the alternating cycles in that symmetric difference. Each subset defines a hybrid perfect matching. Every anchored orientation of those hybrid matchings is checked directly in H, and the smallest successful partial switch is recorded, minimizing the number of replaced matching edges. This is a local minimum within the symmetric difference of the first successful alternate matching, not a global minimum over all perfect matchings.
 - Added regression tests for alternating-cycle decomposition, matching reconstruction, and direct LD verification of a partial cycle-switch witness. GitHub Actions run 207 completed successfully.
 - Next run the updated all-matching audit on the complete persistent graph6 streams and inspect recovery_analysis.histograms and recovery_analysis.recovery_records. The main theorem opportunity is to determine whether a single short alternating-cycle switch always suffices, or whether multi-cycle repairs reveal a more general bounded exchange principle.
+
+
+## 2026-12-13 — One-cycle exchange-neighbourhood audit added
+
+- Added `experiments/case_c_one_cycle_exchange_audit.py` to test the one-cycle repair conjecture on the 160 graphs whose first deterministic core perfect matching failed in the previous all-matchings census.
+- For each stored initial matching, the new audit enumerates every simple alternating cycle of the core, with undirected cycles deduplicated modulo rotation and reversal. It flips each cycle individually and exhaustively checks every anchored endpoint orientation by direct locating-dominating verification in the original graph H.
+- The output records the number of alternating cycles examined, successful single-cycle switches, shortest successful cycle length, matching-edge changes, and per-order histograms. It also preserves witnesses for successful switches.
+- Added regression tests for a single alternating 4-cycle, disjoint alternating cycles, and the two documented order-18 recovery graphs.
+- **Run status:** the new exhaustive census has not yet been run on the user's persistent graph6/audit data. No one-cycle census conclusion is claimed here. A negative result for a graph would rule out only the one-cycle exchange neighbourhood of its stored initial matching.

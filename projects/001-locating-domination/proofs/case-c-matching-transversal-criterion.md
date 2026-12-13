@@ -13,74 +13,87 @@ Because H is twin-free, a != b. Because H is in Case C, ab is not an edge: other
 
 Let K=H-{s,t}. Then a,b have degree 2 in K and every other vertex of K has degree 3. Suppose K has a perfect matching M. For each vertex v of K, write m(v) for its unique M-mate.
 
-A matching transversal is a set D contained in V(K) that contains exactly one endpoint of every edge of M. We only consider transversals with a,b in D. Thus |D|=|M|=(n-2)/2=n/2-1.
+A matching transversal is a set D contained in V(K) that contains exactly one endpoint of every edge of M. We only consider transversals with a,b in D. Thus
+
+\[
+|D|=|M|=(n-2)/2=n/2-1.
+\]
 
 ## 2. The exact collision criterion
 
-For a vertex v outside D, its matching mate m(v) belongs to D. Hence every vertex of K outside D is dominated. The two terminals have signatures
+For a vertex v in K outside D, its matching mate m(v) belongs to D. Hence every outside core vertex is dominated. The two terminals have signatures
 
 \[
-N(s)\cap D=\{a\},\qquad N(t)\cap D=\{b\}.
+N(s)\\cap D=\\{a\\},\\qquad N(t)\\cap D=\\{b\\}.
 \]
 
-The only possible collisions are the following.
+The only possible collisions are terminal collisions and collisions between two outside core vertices.
 
 ### Terminal collisions
 
-Let a'=m(a). Since a' is outside D, its signature contains a. It has signature exactly {a} if and only if both its other neighbours are outside D. Thus s and a' have different signatures precisely when at least one of those two other neighbours belongs to D.
+Let a'=m(a). Since a' is outside D, its signature contains a. It has signature exactly {a} if and only if neither of its two other neighbours belongs to D. Thus s and a' have different signatures precisely when at least one of those two other neighbours belongs to D.
 
-The same condition applies to b'=m(b).
+The same condition applies to b'=m(b) and t.
 
-### Collisions between two ordinary outside vertices
+No other outside core vertex can have signature {a}: every core vertex x outside D has its matching mate m(x) in D, and if its signature were {a}, then necessarily m(x)=a, so x=m(a). The analogous statement holds for {b}.
 
-Suppose x,y are distinct vertices of K outside D and their signatures are equal. Their distinct matching mates m(x),m(y) both belong to this common signature. Consequently,
+### Collisions between two outside core vertices
+
+Suppose x,y are distinct vertices of K outside D and have equal signatures. Their distinct matching mates m(x),m(y) both belong to this common signature. Hence x,m(x),y,m(y) form an alternating 4-cycle
 
 \[
-xm(x),quad m(x)y,quad ym(y),quad m(y)x
+x-m(x)-y-m(y)-x.
 \]
 
-are the four edges of a 4-cycle. The two matching edges are opposite.
+Conversely, consider any 4-cycle of this form, with opposite matching edges xm(x) and ym(y), and suppose x,y are both outside D. Let p_x and p_y be their respective third neighbours outside the cycle. These vertices exist because x,y are not a,b, and they are distinct: if p_x=p_y, then x and y would be open twins.
 
-Let p_x be the third neighbour of x outside this 4-cycle, and let p_y be the third neighbour of y outside the cycle. These vertices exist because x,y are not a,b, and therefore have degree 3 in H. They are distinct: if p_x=p_y, then x and y have the same three neighbours, contradicting twin-freeness.
+The signatures are
 
-The signatures of x and y are therefore equal if and only if both p_x and p_y are outside D. If either is selected, it appears in exactly one of the two signatures and separates them.
+\[
+N(x)\\cap D=\\{m(x),m(y)\\}\\cup (\\{p_x\\}\\cap D),
+\]
+\[
+N(y)\\cap D=\\{m(x),m(y)\\}\\cup (\\{p_y\\}\\cap D).
+\]
+
+They are equal if and only if both p_x and p_y are outside D. If either x or y is selected, there is no outside pair to distinguish. Consequently, for each possible outside pair x,y on an alternating 4-cycle, the exact condition preventing a collision is
+
+\[
+x\\in D\\quad\\lor\\quad y\\in D\\quad\\lor\\quad
+p_x\\in D\\quad\\lor\\quad p_y\\in D.
+\]
 
 We have proved the following.
 
 **Lemma 2.1 (matching-transversal criterion).**  
-Let M be a perfect matching of K and let D be a matching transversal containing a,b. Then D is a locating-dominating set of H if and only if both of the following conditions hold:
+Let M be a perfect matching of K and let D be a matching transversal containing a,b. Then D is a locating-dominating set of H if and only if both of the following hold:
 
 1. At least one of the two neighbours of m(a) other than a belongs to D, and at least one of the two neighbours of m(b) other than b belongs to D.
-2. For every 4-cycle (x-m(x)-y-m(y)-x) whose opposite matching edges belong to M and whose outside vertices x,y are not in {a,b}, at least one of the two third neighbours p_x,p_y belongs to D.
+2. For every alternating 4-cycle x-m(x)-y-m(y)-x whose possible outside pair x,y is disjoint from {a,b}, at least one of x,y,p_x,p_y belongs to D, where p_x,p_y are their third neighbours outside the cycle.
 
-In particular, the criterion lists every possible signature collision; there are no other obstructions for such a transversal.
+**Proof.** Every outside core vertex is dominated by its matching mate. The terminal signatures are the distinct singletons {a} and {b}. Condition 1 is exactly what prevents the matching mates of a and b from having those same singleton signatures. If two other outside core vertices have equal signatures, the argument above forces them to be opposite vertices of a 4-cycle alternating with M, and equality occurs exactly when both their third neighbours are outside D. This is exactly the failure of Condition 2. Conversely, failure of either condition gives the corresponding equal-signature pair. This proves necessity and sufficiency. ∎
 
-**Proof.** Every outside core vertex is dominated by its matching mate. The terminal signatures are the distinct singletons {a} and {b}. The first condition is exactly what prevents the matching mates of a and b from having those same singleton signatures. If two other outside vertices have equal signatures, the argument above forces them to be opposite vertices of a 4-cycle alternating with M, and equality occurs exactly when both third neighbours are outside D. Conversely, either stated failure produces the corresponding equal signatures. This proves necessity and sufficiency. ∎
-
-## 3. A Boolean constraint formulation for a fixed matching
+## 3. The exact Boolean formulation for a fixed matching
 
 For a fixed M, introduce one Boolean variable per matching edge, with its two values representing the two possible selected endpoints.
 
-The terminal conditions are clauses of length at most two: for the two neighbours p,q of m(a) other than a, require
+The terminal conditions are clauses of length at most two. For the two neighbours p,q of m(a) other than a, require
 
 \[
-[p\in D]\lor[q\in D],
+[p\\in D]\\lor[q\\in D],
 \]
 
 and impose the analogous condition at b.
 
-For each alternating 4-cycle and each of its two possible opposite pairs x,y that can be outside D, let p_x,p_y be their third neighbours. Avoiding the corresponding collision is the clause
+For each alternating 4-cycle, consider each of its two opposite vertex pairs x,y as a possible pair of outside vertices. Let p_x,p_y be the third neighbours of x,y outside the cycle. The exact collision-avoidance clause is
 
 \[
-\neg\big(
-[m(x)\in D]\land[m(y)\in D]\land
-[m(p_x)\in D]\land[m(p_y)\in D]
-\big).
+[x\\in D]\\lor[y\\in D]\\lor[p_x\\in D]\\lor[p_y\\in D].
 \]
 
-Equivalently, at least one of those four specified matching endpoints must not be selected. If two listed vertices are mates, the conjunction is automatically impossible under a matching transversal; if a listed vertex is a or b, the same expression correctly reflects that its mate cannot also be selected.
+The x and y literals are essential: selecting either vertex prevents x,y from being an outside pair in the first place. Omitting them would impose a stronger, non-equivalent condition. Thus the fixed-matching orientation problem is a Boolean satisfiability problem with clauses of length at most four; it is not generally 2-SAT.
 
-Thus, for a fixed perfect matching, the orientation question is an exact CNF satisfiability problem with terminal clauses of length at most two and 4-cycle clauses of length at most four. This formulation is not generally 2-SAT.
+Every literal is determined by the matching edge containing the corresponding vertex. If a literal is a forced selected vertex a or b, its clause is automatically satisfied; if a literal is s or t, it is false because the terminals are not in D.
 
 ## 4. The remaining existence problem
 
@@ -89,6 +102,6 @@ The finite census through order 18 found, for every Case-C graph tested, a perfe
 **Case-C matching-orientation conjecture.**  
 Every connected, twin-free, triangle-free Case-C graph H has a perfect matching M of K=H-{s,t} and a matching transversal D containing a,b that satisfies the two conditions of Lemma 2.1.
 
-A proof of this conjecture would give γ_LD(H) <= n/2-1 in Case C immediately.
+A proof of this conjecture would give gamma_LD(H) <= n/2-1 in Case C immediately.
 
 The existence of a suitable perfect matching and orientation for arbitrary order remains open in this project. The exhaustive finite census is evidence, not a substitute for that proof.

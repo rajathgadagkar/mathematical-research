@@ -61,6 +61,14 @@ The finite data motivates the working hypothesis below for the full class. Its b
 
 This remains unproved for the full class, although the bridge-containing subcase is established. These four finite censuses do not resolve Open Problem 22 or establish an asymptotic theorem for Open Problem 23.
 
+## Case-C status update (13 December 2026)
+
+The complete two-terminal census through order 18 contains 14,125 triangle-free adjacent-terminal Case-C graphs. The bridge profile splits them into 14,116 bridgeless graphs and nine graphs with a single bridge different from st. The strict bridge reduction settles the nine bridge-containing examples. No graph in this finite census has st as a bridge; this is not a general exclusion theorem.
+
+For the bridgeless branch, the core K=H-{s,t} has a perfect matching by the Tutte argument in `proofs/case-c-double-subdivision-and-core-matching.md`. The matching-orientation construction has been verified on all 14,125 finite Case-C graphs through order 18, but its arbitrary-order existence statement remains conjectural.
+
+The cubic completion G=K+ab is the next route to investigate. The matching theorem of Foucaud and Henning (2016) assumes a twin-free cubic graph. The completion may create twins even when H is twin-free, so its twin-freeness must be audited. Even when the completion is twin-free, an anchored version of the matching argument is needed to force both a,b into the locating-dominating set.
+
 ## Next research objectives
 
 1. Analyze bridgeless extremal graphs, especially those with 2-edge cuts or 2-vertex cuts.

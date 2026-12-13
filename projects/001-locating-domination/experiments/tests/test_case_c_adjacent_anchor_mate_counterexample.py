@@ -55,7 +55,7 @@ class CaseCAdjacentAnchorMateCounterexampleTests(unittest.TestCase):
         cycles = (
             (0, 6, 3, 9),
             (4, 5, 1, 8),
-            (2, 7, 10, 11),
+            (2, 10, 7, 11),
         )
         for cycle in cycles:
             for u, v in zip(cycle, cycle[1:] + cycle[:1]):

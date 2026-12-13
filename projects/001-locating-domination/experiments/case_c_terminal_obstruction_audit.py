@@ -465,6 +465,7 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
         "terminal_clauses_jointly_satisfiable": terminal_sat,
         "c4_clauses_satisfiable_without_terminal_clauses": True,
         "muses": muses_out,
+        "mus_support_matching_edges": [list(e) for e in sorted(support_edges)],
         "structural_certificate": structural,
         "shortest_repair_certificates": repairs,
     }

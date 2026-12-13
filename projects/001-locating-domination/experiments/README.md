@@ -703,3 +703,33 @@ Regression tests:
 
 The aggregate counts are stored in
 experiments/results/case-c-matching-orientation-summary.json.
+
+### Exhaustive alternate perfect-matching search for terminal-clean sets
+
+The follow-up script `case_c_terminal_clean_all_matchings.py` addresses the
+limitation above. For every Case-C graph whose first deterministic matching
+has no terminal-clean orientation, it enumerates every other perfect matching
+of the core and all anchored endpoint orientations for each one. It stops at
+the first directly verified LD-set of the original graph, or reports that
+the entire matching-transversal family was exhausted.
+
+Run it on the persistent streams:
+
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_terminal_clean_all_matchings.py \
+      --files ~/graph-census-data/two-terminal-10.g6 \
+              ~/graph-census-data/two-terminal-12.g6 \
+              ~/graph-census-data/two-terminal-14.g6 \
+              ~/graph-census-data/two-terminal-16.g6 \
+              ~/graph-census-data/two-terminal-18.g6 \
+      > ~/graph-census-data/case-c-terminal-clean-all-matchings.json
+
+    .venv/bin/python -m json.tool \
+      < ~/graph-census-data/case-c-terminal-clean-all-matchings.json
+
+The key totals are `initial_matching_failures`,
+`recovered_by_alternate_matching`, and
+`exhausted_without_transversal`. A fully exhausted graph is an obstruction
+only to this particular anchored matching-transversal construction; it is
+not a counterexample to the general locating-domination bound. Regression
+tests use two order-18 examples where the first matching fails but an
+alternative perfect matching succeeds.

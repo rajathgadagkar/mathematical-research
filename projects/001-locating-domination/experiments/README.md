@@ -801,3 +801,36 @@ The `recovery_records` array retains each graph6 encoding, both matchings,
 the alternating cycles, and a directly verified LD witness for the smallest
 partial switch. These data are intended to reveal whether a bounded local
 matching-switch lemma can explain all 160 repairs.
+
+
+## Exhaustive one-cycle exchange neighbourhood for failed Case-C matchings
+
+The script `case_c_one_cycle_exchange_audit.py` studies the 160 graphs whose first deterministic core perfect matching failed in the preceding all-matchings audit. It enumerates every simple alternating cycle relative to that stored initial matching, flips each cycle individually, and checks every anchored endpoint orientation directly in the original graph H.
+
+The input is the aggregate JSON created by `case_c_terminal_clean_all_matchings.py`:
+
+```bash
+.venv/bin/python projects/001-locating-domination/experiments/case_c_one_cycle_exchange_audit.py \
+  --input ~/graph-census-data/case-c-terminal-clean-all-matchings.json \
+  > ~/graph-census-data/case-c-one-cycle-exchange.jsonl
+```
+
+Inspect the final aggregate:
+
+```bash
+tail -n 1 ~/graph-census-data/case-c-one-cycle-exchange.jsonl \
+  | .venv/bin/python -m json.tool
+```
+
+Important fields include:
+- `graphs_with_one_cycle_repair` and `graphs_without_one_cycle_repair`;
+- `total_alternating_cycles_examined`;
+- `successful_single_cycle_switches`;
+- `shortest_successful_cycle_length_histogram`;
+- `shortest_successful_matching_edges_replaced_histogram`;
+- `successful_cycle_length_histogram`;
+- the corresponding per-order summaries.
+
+The cycle enumerator identifies undirected cycles modulo rotation and reversal, so each simple alternating cycle is checked once. A successful cycle switch replaces exactly the matching edges on that cycle with its nonmatching edges and yields another perfect matching.
+
+A positive result establishes a one-cycle repair relative to the stored initial matching. A negative result rules out only that matching's one-cycle exchange neighbourhood; it does not rule out multi-cycle switches, other perfect matchings, or other locating-dominating constructions. Do not promote finite census evidence to an arbitrary-order theorem.

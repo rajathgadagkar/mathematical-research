@@ -459,3 +459,13 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The lemma identifies all possible collisions. Terminal collisions occur only if the matching mate of a or b has both other neighbours outside D. Collisions between ordinary outside vertices force an alternating 4-cycle whose two opposite matching edges are in M; the collision occurs precisely when both third neighbours are outside D.
 - This produces an exact Boolean constraint formulation: two terminal clauses and 4-cycle clauses of size at most four. The earlier 2-SAT attempt was invalid because it omitted the third-neighbour distinction; the exact fixed-matching formula is generally not 2-SAT.
 - The structural challenge is now sharply stated: prove that every Case-C graph has a perfect matching M whose endpoint-orientation constraints are satisfiable. The finite census through order 18 supports this statement but is not a proof.
+
+
+## 2026-12-13 — Case-C bridge reduction and cubic completion
+
+- Added proofs/case-c-double-subdivision-and-core-matching.md. The cubic completion is G=K+ab, where K=H-{s,t}; H is obtained by replacing edge ab of G with the path a-s-t-b. This yields an edge-anchored formulation of the locating-dominating problem.
+- Proved by Tutte's theorem that if H is bridgeless, then K has a perfect matching. The proof uses the parity identity 2|E(C)|+|delta(C)|=3|C|-q(C) for odd components C of K-S, where q(C) counts a,b in C. A boundary of size one would be a bridge of H when q(C) is 0 or 2; otherwise parity forces boundary at least two. Summing gives Tutte's condition.
+- Proved that if H has any bridge e other than st, then gamma_LD(H)<=n/2-1. The two components of H-e have odd order, are twin-free by the Case-C no-terminal-4-cycle condition, and satisfy Proposition 10's n/2 bound. Their locating-dominating sets glue across the bridge, with the new cross-signature token unique to the bridge endpoint.
+- Consequently, the only bridge-containing branch not settled by this reduction is when st is the unique bridge. Deleting st gives two even-order connected twin-free fragments, each with exactly one leaf and all other vertices cubic. A strict half-order bound for such one-leaf fragments would settle this branch, but it is not yet proved.
+- Added experiments/case_c_bridge_profile.py to classify all Case-C census graphs by bridge structure and verify the degree-sequence form of the two components after deleting st. The user has not run this new diagnostic yet.
+- The structural proof cites Proposition 10 of Chakraborty, Hakanen and Lehtilä, "The n/2-bound for locating-dominating sets in subcubic graphs" (2026), DOI 10.1007/s00373-026-03067-z.

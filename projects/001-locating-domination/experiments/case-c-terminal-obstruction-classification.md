@@ -146,3 +146,32 @@ The next proof target is to derive these obstruction forms from the Case-C
 degree and cycle restrictions, then prove that each obstruction admits a
 one-cycle exchange that restores satisfiability. The observed repair-length
 maximum of 12 is finite evidence only, not part of a theorem.
+
+
+## MUS-support invariance: a proved necessary exchange condition
+
+A separate general lemma is now recorded in
+`proofs/case-c-mus-support-exchange-lemma.md`. For any unsatisfiable
+subfamily (mathcal U) of the exact matching-transversal clauses, preserve
+all matching edges incident with the anchors and with every raw vertex in
+(mathcal U). Then the same terminal clauses and alternating-C4 clauses
+remain present with identical Boolean meaning. Thus (mathcal U) remains
+unsatisfiable.
+
+Consequently, every successful matching change must alter at least one
+matching edge in the MUS support; in particular, every successful
+one-alternating-cycle repair must flip a support edge. This is a proved
+necessary condition, not an existence theorem.
+
+The classifier now reconstructs the exact matching-edge support from the
+raw MUS clauses, checks every stored shortest-repair certificate against
+that support, and outputs semantic support-edge switch patterns and
+cardinality histograms. The support sets are:
+- Type I: ({aa',bb',xy}).
+- Type II: ({aa',bb',xx',yy'}).
+- Type III: ({aa',bb',e,f}), where (e,f) are the two terminal-clause
+  variable edges.
+
+The proof does not depend on the finite census. The observed three MUS forms
+and the existence of a support-intersecting successful exchange remain
+unproved in general.

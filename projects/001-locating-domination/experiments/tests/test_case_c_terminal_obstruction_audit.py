@@ -26,6 +26,10 @@ class CaseCTerminalObstructionAuditTests(unittest.TestCase):
             result["structural_certificate"]["terminal_conflict_matching_edge"],
             [0, 5],
         )
+        self.assertEqual(
+            set(map(tuple, result["mus_support_matching_edges"])),
+            {(0, 5), (1, 7), (2, 9)},
+        )
 
     def test_adjacent_anchor_mates_have_terminal_rooted_square_obstruction(self):
         graph = nx.from_graph6_bytes(b"O???C@_EAgW_g_J??[?U?")
@@ -43,6 +47,7 @@ class CaseCTerminalObstructionAuditTests(unittest.TestCase):
             result["structural_certificate"]["terminal_rooted_square_sides"],
             ["a-side"],
         )
+        self.assertEqual(len(result["mus_support_matching_edges"]), 4)
 
     def test_nonadjacent_anchor_mates_have_four_clause_two_variable_core(self):
         graph = nx.from_graph6_bytes(b"Q??????o@oE_I_F??wCB?OWAA_?")
@@ -61,6 +66,7 @@ class CaseCTerminalObstructionAuditTests(unittest.TestCase):
                 "four_binary_clause_sign_patterns_cover_all_assignments"
             ]
         )
+        self.assertEqual(len(result["mus_support_matching_edges"]), 4)
 
 
 if __name__ == "__main__":

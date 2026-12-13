@@ -1,0 +1,74 @@
+{
+  "record_type": "case_c_terminal_clean_all_matchings_census_summary",
+  "date": "2026-12-13",
+  "input_orders": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "counts": {
+    "case_c_graphs": 14125,
+    "initial_matching_successes": 13965,
+    "initial_matching_failures": 160,
+    "graphs_searched_over_alternate_matchings": 160,
+    "recovered_by_alternate_matching": 160,
+    "exhausted_without_transversal": 0,
+    "perfect_matchings_tested_including_initial": 14335,
+    "additional_orientation_assignments_checked": 12604
+  },
+  "per_order_counts": {
+    "10": {
+      "case_c_graphs": 3,
+      "initial_matching_successes": 2,
+      "initial_matching_failures": 1,
+      "recovered_by_alternate_matching": 1,
+      "exhausted_without_transversal": 0,
+      "perfect_matchings_tested_including_initial": 4,
+      "additional_orientation_assignments_checked": 4
+    },
+    "12": {
+      "case_c_graphs": 17,
+      "initial_matching_successes": 16,
+      "initial_matching_failures": 1,
+      "recovered_by_alternate_matching": 1,
+      "exhausted_without_transversal": 0,
+      "perfect_matchings_tested_including_initial": 20,
+      "additional_orientation_assignments_checked": 24
+    },
+    "14": {
+      "case_c_graphs": 122,
+      "initial_matching_successes": 120,
+      "initial_matching_failures": 2,
+      "recovered_by_alternate_matching": 2,
+      "exhausted_without_transversal": 0,
+      "perfect_matchings_tested_including_initial": 124,
+      "additional_orientation_assignments_checked": 32
+    },
+    "16": {
+      "case_c_graphs": 1126,
+      "initial_matching_successes": 1112,
+      "initial_matching_failures": 14,
+      "recovered_by_alternate_matching": 14,
+      "exhausted_without_transversal": 0,
+      "perfect_matchings_tested_including_initial": 1142,
+      "additional_orientation_assignments_checked": 512
+    },
+    "18": {
+      "case_c_graphs": 12857,
+      "initial_matching_successes": 12715,
+      "initial_matching_failures": 142,
+      "recovered_by_alternate_matching": 142,
+      "exhausted_without_transversal": 0,
+      "perfect_matchings_tested_including_initial": 13045,
+      "additional_orientation_assignments_checked": 12032
+    }
+  },
+  "interpretation": {
+    "finite_conclusion": "Every one of the 14,125 Case-C graphs in the complete order-10-through-18 census has a perfect matching of the core and an anchored endpoint orientation selecting a,b that is directly verified as a locating-dominating set of the original two-terminal graph H, of size |V(H)|/2-1.",
+    "search_method": "For all graphs, test one deterministic core perfect matching and every anchored orientation of it. If that matching has no terminal-clean orientation, enumerate further core perfect matchings and all anchored orientations until the first directly verified H-LD set is found or all matchings are exhausted.",
+    "limitation": "This is finite computational evidence, not an all-orders proof. In the 160 initial failures, an alternative matching was found before the search exhausted all core perfect matchings. A zero exhausted_without_transversal count therefore means no negative outcome was reached, not that every perfect matching was enumerated for every graph.",
+    "scope": "The direct H verification does not require the cubic completion K+ab to be twin-free. Consequently, the finite statement includes bridgeless cases whose completions are twinful as well as twin-free completions."
+  }
+}

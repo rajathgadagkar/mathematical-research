@@ -733,3 +733,40 @@ only to this particular anchored matching-transversal construction; it is
 not a counterexample to the general locating-domination bound. Regression
 tests use two order-18 examples where the first matching fails but an
 alternative perfect matching succeeds.
+
+### Completed all-matching terminal-clean census through order 18
+
+The full run on the persistent order-10,12,14,16,18 graph6 streams produced
+the following aggregate:
+
+| Order | Case-C graphs | Initial matching failures | Recovered by another matching | Exhausted without a transversal |
+|---:|---:|---:|---:|---:|
+| 10 | 3 | 1 | 1 | 0 |
+| 12 | 17 | 1 | 1 | 0 |
+| 14 | 122 | 2 | 2 | 0 |
+| 16 | 1,126 | 14 | 14 | 0 |
+| 18 | 12,857 | 142 | 142 | 0 |
+| **Total** | **14,125** | **160** | **160** | **0** |
+
+The first deterministic matching already works for 13,965 graphs. For each
+of the remaining 160 graphs, the script found a terminal-clean orientation
+of a different perfect matching. Across the run, 14,335 perfect matchings
+were tested (including the initial matching for every graph), and 12,604
+additional anchored orientation assignments were checked after an initial
+failure. The script stopped on the first witness for each recovered graph;
+it did not enumerate every matching once a witness was found.
+
+For every graph in this finite census, the resulting set was directly checked
+in the original two-terminal graph H, not inferred only from its cubic
+completion. Thus all 14,125 graphs have a verified locating-dominating set
+of size |V(H)|/2-1 of this anchored matching-transversal form. This direct
+verification also includes the finite examples whose cubic completions have
+twins; the twin-free hypothesis of the separate cubic completion theorem is
+not needed by the exhaustive checker.
+
+The machine-readable aggregate is stored in
+`results/case-c-terminal-clean-all-matchings-summary.json`. This is a
+complete finite verification at the listed orders, not an all-orders proof.
+The `exhausted_without_transversal=0` count means no initial failure remained
+without a witness; because all 160 were recovered early, the program did not
+need to exhaust every matching of those graphs.

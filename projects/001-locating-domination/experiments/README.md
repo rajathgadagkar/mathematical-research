@@ -469,6 +469,46 @@ The per-order aggregate is stored in
 results/adjacent-terminal-census-summary.json.
 
 
+## Case-C structural reductions
+
+The file proofs/case-c-double-subdivision-and-core-matching.md records two
+additional structural reductions.
+
+First, adding the edge ab to K=H-{s,t} gives a connected cubic completion G.
+The original H is obtained by replacing the edge ab with the path a-s-t-b.
+An LD-set D of H contained in K and containing a,b corresponds to an
+edge-anchored LD-set of G, with the additional requirement that no outside
+core vertex has signature {a} or {b}.
+
+Second, the bridge structure is now separated:
+
+- If H is bridgeless, K has a perfect matching by Tutte's theorem. The proof
+  uses the degree-sum parity of odd components and the fact that a
+  one-edge boundary with a,b on the same side would be a bridge of H.
+- If H has any bridge e other than st, deleting e gives two odd-order
+  twin-free subcubic components. Proposition 10 of Chakraborty, Hakanen and
+  Lehtilä gives an LD-set of size at most (m-1)/2 in each; their union remains
+  locating-dominating across the bridge. Therefore gamma_LD(H) <= n/2-1.
+- If st is the unique bridge, deleting it gives two even-order fragments,
+  each with exactly one leaf and all other vertices of degree 3. The
+  one-leaf fragment bound gamma_LD(F) <= |V(F)|/2-1 would settle this branch,
+  but it remains a separate conjectural lemma.
+
+The experiment case_c_bridge_profile.py classifies the complete Case-C graph
+streams into bridgeless, bridge-other-than-st, st-bridge-with-other-bridges,
+and unique-st-bridge classes. It also checks the one-leaf degree sequences
+after deleting st.
+
+Run it on the existing streams:
+
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_bridge_profile.py --files /tmp/two-terminal-10.g6 /tmp/two-terminal-12.g6 /tmp/two-terminal-14.g6 /tmp/two-terminal-16.g6 /tmp/two-terminal-18.g6 > /tmp/case-c-bridge-profile.json
+
+    .venv/bin/python -m json.tool < /tmp/case-c-bridge-profile.json
+
+The one-leaf statement is not proved in this project. The bridge profile is
+intended to determine how many finite Case-C examples fall into each
+structural branch, not to replace the general proof.
+
 ## Case-C matching-orientation diagnostic
 
 The script case_c_matching_orientation_audit.py studies a structured

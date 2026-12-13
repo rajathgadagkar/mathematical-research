@@ -596,3 +596,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Next proof target: for each obstruction configuration, construct a support-intersecting alternating cycle whose flip makes the full formula satisfiable. The obstruction trichotomy and this exchange-existence claim remain conjectural beyond the finite sample.
 
 - GitHub Actions Research checks run 229 passed all 25 Project 001 Python tests after adding exact MUS-support reconstruction and support-set regression assertions. An earlier CI failure was caused by an incorrect expected support edge in the Type-I fixture; the fixture was corrected to the actual set {(0,5),(2,9),(4,8)}.
+
+## 2026-12-13 — MUS-support switch-pattern audit finalized
+
+- Regenerated the tracked obstruction summary from the enhanced classifier output. The complete regression suite passed all 25 tests.
+- All 1,039 stored shortest-repair certificates intersect the matching-edge support of their corresponding MUS.
+- Type I (957 certificates): 452 switch only xy, 153 switch aa' and bb', 130 switch aa' and xy, 216 switch bb' and xy, and six switch all three support edges.
+- Type II (65 certificates): 12 switch one support edge, 31 switch two, and 22 switch three. The semantic patterns are recorded in the machine-readable summary.
+- Type III (17 certificates): 12 switch one support edge and five switch all four support edges.
+- Support-edge cardinality histograms: Type I (452, 499, 6) for one, two, three edges; Type II (12, 31, 22); Type III (12, 0, 0, 5) for one through four edges.
+- These counts concern stored shortest certificates only. They are not a classification of every possible successful exchange.
+- The Type III variable labels are canonical Boolean-variable indices, not invariant graph-theoretic labels.

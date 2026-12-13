@@ -557,6 +557,38 @@ The one-leaf statement is not proved in this project. The bridge profile is
 intended to determine how many finite Case-C examples fall into each
 structural branch, not to replace the general proof.
 
+### Cubic-completion twin profile
+
+The enhanced bridge profile records both the core K and cubic completion
+G=K+ab. Across all 14,125 Case-C graphs, 13,653 completions are twin-free
+and 472 have twins. Restricting to the 14,116 bridgeless graphs gives
+13,647 twin-free completions and 469 completions with twins. The remaining
+nine graphs are exactly the bridge-containing examples settled by the
+bridge reduction.
+
+The 2016 Foucaud-Henning cubic theorem requires a twin-free cubic graph but
+does not require triangle-freeness. Thus its graph hypotheses hold for
+13,647 of the 14,116 bridgeless Case-C completions, including those that
+contain triangles. There are 11,079 completions that are both twin-free and
+triangle-free, but this smaller number is not the theorem-applicability
+count.
+
+The anchored matching-transversal adaptation is recorded in
+proofs/anchored-perfect-matching-transversal.md. It asserts that for a
+twin-free cubic graph G, any perfect matching M avoiding a distinguished
+edge ab has a locating-dominating matching transversal containing a,b.
+The proof adapts the bad-pair minimization and dependency-tree argument of
+Foucaud-Henning. Exhaustive regression checks on the cube, triangular prism
+and Petersen graph are in
+experiments/tests/test_anchored_matching_transversal.py.
+
+For H, this anchored LD-set of G is not automatically an LD-set: the
+matching mates of a,b must each have at least one additional selected
+neighbour, so neither terminal signature {a} nor {b} is duplicated.
+This terminal-clean anchored transversal is the remaining obstacle for
+the 13,647 twin-free bridgeless completions. The other 469 bridgeless
+completions are twinful and need a separate argument.
+
 ## Case-C matching-orientation diagnostic
 
 The script case_c_matching_orientation_audit.py studies a structured

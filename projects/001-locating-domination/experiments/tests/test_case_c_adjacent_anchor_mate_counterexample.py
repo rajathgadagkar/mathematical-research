@@ -122,6 +122,42 @@ class CaseCAdjacentAnchorMateCounterexampleTests(unittest.TestCase):
                 direct_assignments.append(bits)
         self.assertEqual(direct_assignments, [])
 
+    def test_one_alternating_four_cycle_repairs_the_failing_matching(self):
+        graph = self.graph
+        repaired_matching = (
+            (0, 6), (1, 8), (2, 10),
+            (3, 9), (4, 5), (7, 11),
+        )
+        witness = {0, 1, 2, 3, 4, 11}
+
+        # The switch is exactly the alternating square 2-10-7-11-2:
+        # remove (2,11),(7,10), add (2,10),(7,11).
+        original_edges = {tuple(sorted(e)) for e in MATCHING}
+        repaired_edges = {tuple(sorted(e)) for e in repaired_matching}
+        self.assertEqual(
+            original_edges - repaired_edges,
+            {(2, 11), (7, 10)},
+        )
+        self.assertEqual(
+            repaired_edges - original_edges,
+            {(2, 10), (7, 11)},
+        )
+
+        self.assertEqual(len(witness), 6)
+        self.assertTrue(set(ANCHORS).issubset(witness))
+        self.assertTrue(all(
+            (u in witness) != (v in witness)
+            for u, v in repaired_matching
+        ))
+        self.assertTrue(is_ld_set(graph, witness))
+
+        _, model, clauses = build_clauses(
+            graph, TERMINALS, ANCHORS, repaired_matching
+        )
+        assignments = satisfying_assignments(clauses, len(model.variable_edges))
+        self.assertEqual(len(assignments), 1)
+        self.assertEqual(model.selected_set(assignments[0]), witness)
+
     def test_other_core_matching_repairs_the_graph_level_construction(self):
         graph = self.graph
         alternative = (

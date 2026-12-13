@@ -859,3 +859,21 @@ These results concern the stored deterministic starting matching for the 160 ini
 The new `case_c_all_starting_matchings_audit.py` experiment enumerates every core perfect matching in each of the 160 recovery graphs. It checks every anchored orientation directly in the original graph. For each matching that fails at baseline, it exhausts every simple alternating-cycle switch and checks every orientation of every switched matching; the search does not stop after finding a repair.
 
 See [case-c-all-starting-matchings-audit.md](case-c-all-starting-matchings-audit.md) for the exact run commands, output interpretation, regression fixture, and scope limitations. The exceptional order-18 regression fixture has 13 core perfect matchings; its expected audit result is five baseline successes and eight one-cycle-repaired failures.
+
+
+### Completed Case-C all-starting-matchings / one-cycle audit (13 December 2026)
+
+The full audit processed all 160 recovery graphs from the preceding Case-C census and enumerated every core perfect matching in each graph. It enumerated 2,410 perfect matchings in total. Of these, 1,654 already admitted an anchored locating-dominating transversal of the original graph H; 756 failed at baseline.
+
+For every one of those 756 baseline-failing matchings, the program enumerated every simple alternating cycle relative to that matching, flipped each cycle individually, and checked every anchored orientation directly in H. **All 756 failures were repaired by at least one single-cycle switch; zero baseline-failing matchings remained unrepaired.** Across the failing matchings, 7,519 alternating cycles were examined, 4,903 switches were successful, and 464,392 anchored orientations were checked after cycle switches. The baseline orientation checks totalled 147,520.
+
+The shortest successful repair-cycle length histogram across the 756 failing matchings is:
+- length 4: 116;
+- length 6: 338;
+- length 8: 240;
+- length 10: 60;
+- length 12: 2.
+
+Thus the shortest repair in this finite sample always replaces at most six matching edges. The aggregate and per-order counts and histograms are stored in `results/case-c-all-starting-matchings-summary.json`; the full per-graph/per-matching JSONL remains at `~/graph-census-data/case-c-all-starting-matchings.jsonl` on the machine that ran the experiment.
+
+The audit is exhaustive for every core perfect matching of the **160 recovery graphs**. It does not test all perfect matchings of the other 13,965 Case-C graphs whose first deterministic matching already worked, and it is not an arbitrary-order theorem. See `case-c-all-starting-matchings-audit.md` for the reproducer and full scope statement.

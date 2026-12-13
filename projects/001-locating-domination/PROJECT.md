@@ -89,12 +89,60 @@ a locating-dominating matching transversal containing both a,b. Small
 exhaustive regression tests cover the cube, triangular prism and Petersen
 graph.
 
-The anchored set in G may still fail to locate the two subdividing vertices
-s,t when transferred back to H. The remaining constraints require the
-matching mates of a,b to have at least two selected neighbours. Proving a
-terminal-clean anchored transversal for all 13,647 eligible completions is
-the next target. The 469 twinful completions require a distinct argument.
-The finite order-18 evidence is not an arbitrary-order theorem.
+A completion-LD transversal need not automatically be LD in H: the two
+matching mates of a,b must avoid the singleton signatures {a} and {b}.
+However, the follow-up all-matching audit directly checked the original H
+and found a terminal-clean anchored matching transversal for every one of
+the 14,125 Case-C graphs in the finite census, including the 469 bridgeless
+graphs whose cubic completions have twins. The finite search therefore
+handles both twin-free and twinful completions without invoking the
+twin-free cubic theorem for each individual witness. The arbitrary-order
+existence statement remains unproved.
+
+
+
+## Case-C terminal-clean all-matching census (13 December 2026)
+
+The one-matching diagnostic initially found a terminal-clean transversal
+for 13,965 of the 14,125 Case-C graphs. The deterministic matching failed
+for 160 graphs, distributed by order as 1, 1, 2, 14 and 142 at orders
+10, 12, 14, 16 and 18 respectively.
+
+The alternate-matching search then enumerated further perfect matchings of
+the core for each of those 160 graphs and checked every anchored endpoint
+orientation for each matching. It recovered all 160:
+
+| Order | Case-C graphs | First matching succeeds | Recovered by another matching | No transversal after full search |
+|---:|---:|---:|---:|---:|
+| 10 | 3 | 2 | 1 | 0 |
+| 12 | 17 | 16 | 1 | 0 |
+| 14 | 122 | 120 | 2 | 0 |
+| 16 | 1,126 | 1,112 | 14 | 0 |
+| 18 | 12,857 | 12,715 | 142 | 0 |
+| **Total** | **14,125** | **13,965** | **160** | **0** |
+
+The run tested 14,335 perfect matchings in total and checked 12,604 additional
+anchored orientations after initial-matching failures. It stopped at the
+first witness for each recovered graph. Thus `exhausted_without_transversal=0`
+means every initial failure was repaired; it does not mean that every
+perfect matching of every graph was enumerated.
+
+For each of the 14,125 graphs, the witness has the form
+`D = {a,b}` together with exactly one endpoint of every edge of a core
+perfect matching, and it was directly verified as an LD-set in the original
+two-terminal graph H. Consequently,
+`gamma_LD(H) <= |V(H)|/2 - 1` is computationally verified for every
+Case-C graph in this finite census. The nine bridge-containing examples
+are also covered by the independent strict bridge reduction.
+
+The machine-readable aggregate is
+`experiments/results/case-c-terminal-clean-all-matchings-summary.json`;
+the reproducer is
+`experiments/case_c_terminal_clean_all_matchings.py`. This is strong
+finite evidence for the **terminal-clean Case-C matching-transversal
+conjecture**, not a proof for arbitrary order. In particular, it does not
+yet establish that every graph in Case C, at every even order, admits such
+a matching and orientation.
 
 ## Next research objectives
 

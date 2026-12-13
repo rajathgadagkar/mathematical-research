@@ -1,0 +1,178 @@
+{
+  "baseline_failures": 756,
+  "baseline_successes": 1654,
+  "date": "2026-12-13",
+  "exact_criterion_validation": {
+    "every_anchored_orientation_checked_directly": true,
+    "formula_satisfying_assignments_equal_direct_H_LD_assignments": true,
+    "matching_results_checked": 2410
+  },
+  "graphs_analysed": 160,
+  "interpretation": {
+    "class_1": "The two terminal clauses alone force opposite endpoints of a single matching edge: a'=m(a), b'=m(b) are adjacent, and their third neighbours are paired by M.",
+    "class_2": "The terminal clauses force selected vertices x,y. A terminal-rooted alternating square on the a-side or b-side contributes the complementary clause, so the three-clause core is X, Y, not-X-or-not-Y.",
+    "class_3": "The unique minimal core consists of two binary terminal clauses and two binary C4 clauses; these are all four sign patterns on two Boolean variables.",
+    "scope": "The classification is exhaustive for the 756 baseline-failing matchings among the 2,410 matchings of the 160 recovery graphs. It is finite evidence, not an arbitrary-order theorem."
+  },
+  "minimal_unsatisfiable_cores": {
+    "minimal_core_count_by_constraint_pattern": {
+      "c4x1+terminal_ax1+terminal_bx1": 53,
+      "c4x2+terminal_ax1+terminal_bx1": 11,
+      "terminal_ax1+terminal_bx1": 700
+    },
+    "minimal_core_count_by_size": {
+      "2": 700,
+      "3": 53,
+      "4": 11
+    },
+    "number_of_minimal_cores_per_failing_matching": {
+      "1": 748,
+      "2": 8
+    }
+  },
+  "obstruction_classes": {
+    "adjacent_anchor_mates_third_neighbours_matched": 700,
+    "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": 45,
+    "nonadjacent_anchor_mates_two_c4_clause_obstruction": 11
+  },
+  "per_order": {
+    "10": {
+      "baseline_failures": 2,
+      "baseline_successes": 2,
+      "graphs": 1,
+      "obstruction_classes": {
+        "adjacent_anchor_mates_third_neighbours_matched": 2
+      },
+      "perfect_matchings_analysed": 4
+    },
+    "12": {
+      "baseline_failures": 4,
+      "baseline_successes": 4,
+      "graphs": 1,
+      "obstruction_classes": {
+        "adjacent_anchor_mates_third_neighbours_matched": 4
+      },
+      "perfect_matchings_analysed": 8
+    },
+    "14": {
+      "baseline_failures": 8,
+      "baseline_successes": 13,
+      "graphs": 2,
+      "obstruction_classes": {
+        "adjacent_anchor_mates_third_neighbours_matched": 8
+      },
+      "perfect_matchings_analysed": 21
+    },
+    "16": {
+      "baseline_failures": 48,
+      "baseline_successes": 109,
+      "graphs": 14,
+      "obstruction_classes": {
+        "adjacent_anchor_mates_third_neighbours_matched": 46,
+        "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": 2
+      },
+      "perfect_matchings_analysed": 157
+    },
+    "18": {
+      "baseline_failures": 694,
+      "baseline_successes": 1526,
+      "graphs": 142,
+      "obstruction_classes": {
+        "adjacent_anchor_mates_third_neighbours_matched": 640,
+        "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": 43,
+        "nonadjacent_anchor_mates_two_c4_clause_obstruction": 11
+      },
+      "perfect_matchings_analysed": 2220
+    }
+  },
+  "perfect_matchings_analysed": 2410,
+  "record_type": "case_c_terminal_obstruction_summary",
+  "shortest_repair_certificates": {
+    "all_certificates_touch_the_classified_obstruction_support": true,
+    "by_obstruction_class": {
+      "adjacent_anchor_mates_third_neighbours_matched": 957,
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": 65,
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction": 17
+    },
+    "certificates_in_input": 1039,
+    "cycle_length_histograms_by_class": {
+      "adjacent_anchor_mates_third_neighbours_matched": {
+        "10": 146,
+        "12": 6,
+        "4": 93,
+        "6": 352,
+        "8": 360
+      },
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": {
+        "4": 31,
+        "6": 34
+      },
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction": {
+        "6": 6,
+        "8": 11
+      }
+    },
+    "support_edge_switch_cardinality_histograms_by_class": {
+      "adjacent_anchor_mates_third_neighbours_matched": {
+        "1": 452,
+        "2": 499,
+        "3": 6
+      },
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": {
+        "1": 12,
+        "2": 31,
+        "3": 22
+      },
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction": {
+        "1": 12,
+        "4": 5
+      }
+    },
+    "support_edge_switch_pattern_histograms_by_class": {
+      "adjacent_anchor_mates_third_neighbours_matched": {
+        "anchor_a+anchor_b": 153,
+        "anchor_a+anchor_b+terminal_conflict": 6,
+        "anchor_a+terminal_conflict": 130,
+        "anchor_b+terminal_conflict": 216,
+        "terminal_conflict": 452
+      },
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction": {
+        "anchor_a+terminal_a_variable": 21,
+        "anchor_a+terminal_a_variable+terminal_b_variable": 11,
+        "anchor_b+terminal_a_variable+terminal_b_variable": 11,
+        "anchor_b+terminal_b_variable": 10,
+        "terminal_a_variable": 6,
+        "terminal_b_variable": 6
+      },
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction": {
+        "anchor_a+anchor_b+terminal_variable_1+terminal_variable_2": 5,
+        "terminal_variable_1": 12
+      }
+    },
+    "support_intersections_by_class": {
+      "adjacent_anchor_mates_third_neighbours_matched:intersects_mus_c4_vertices": 0,
+      "adjacent_anchor_mates_third_neighbours_matched:switches_anchor_a_matching_edge": 289,
+      "adjacent_anchor_mates_third_neighbours_matched:switches_anchor_b_matching_edge": 375,
+      "adjacent_anchor_mates_third_neighbours_matched:switches_terminal_conflict_edge": 804,
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction:intersects_mus_c4_vertices": 65,
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction:switches_anchor_a_matching_edge": 32,
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction:switches_anchor_b_matching_edge": 21,
+      "adjacent_anchor_mates_third_neighbours_not_matched_c4_obstruction:switches_terminal_conflict_edge": 0,
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction:intersects_mus_c4_vertices": 17,
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction:switches_anchor_a_matching_edge": 5,
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction:switches_anchor_b_matching_edge": 5,
+      "nonadjacent_anchor_mates_two_c4_clause_obstruction:switches_terminal_conflict_edge": 0
+    }
+  },
+  "terminal_rooted_square_obstructions": {
+    "failing_matching_count_by_square_side_pattern": {
+      "a-side": 24,
+      "a-side+b-side": 8,
+      "b-side": 13
+    },
+    "square_mus_count_by_side": {
+      "a-side": 32,
+      "b-side": 21
+    }
+  }
+}

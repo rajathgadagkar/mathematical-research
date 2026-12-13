@@ -852,3 +852,128 @@ The shortest successful cycle-length distribution is:
 Thus every tested repair replaces at most six matching edges, and 145 of 160 graphs have a repair replacing at most four matching edges (cycle length at most 8). The full aggregate, including per-order and all-successful-cycle histograms, is stored in `results/case-c-one-cycle-exchange-summary.json`.
 
 These results concern the stored deterministic starting matching for the 160 initial failures in the order-10-through-18 census. They do not establish a one-cycle repair theorem for arbitrary starting perfect matchings or arbitrary graph order.
+
+
+### Case-C all-starting-matchings / one-cycle audit
+
+The new `case_c_all_starting_matchings_audit.py` experiment enumerates every core perfect matching in each of the 160 recovery graphs. It checks every anchored orientation directly in the original graph. For each matching that fails at baseline, it exhausts every simple alternating-cycle switch and checks every orientation of every switched matching; the search does not stop after finding a repair.
+
+See [case-c-all-starting-matchings-audit.md](case-c-all-starting-matchings-audit.md) for the exact run commands, output interpretation, regression fixture, and scope limitations. The exceptional order-18 regression fixture has 13 core perfect matchings; its expected audit result is five baseline successes and eight one-cycle-repaired failures.
+
+
+### Completed Case-C all-starting-matchings / one-cycle audit (13 December 2026)
+
+The full audit processed all 160 recovery graphs from the preceding Case-C census and enumerated every core perfect matching in each graph. It enumerated 2,410 perfect matchings in total. Of these, 1,654 already admitted an anchored locating-dominating transversal of the original graph H; 756 failed at baseline.
+
+For every one of those 756 baseline-failing matchings, the program enumerated every simple alternating cycle relative to that matching, flipped each cycle individually, and checked every anchored orientation directly in H. **All 756 failures were repaired by at least one single-cycle switch; zero baseline-failing matchings remained unrepaired.** Across the failing matchings, 7,519 alternating cycles were examined, 4,903 switches were successful, and 464,392 anchored orientations were checked after cycle switches. The baseline orientation checks totalled 147,520.
+
+The shortest successful repair-cycle length histogram across the 756 failing matchings is:
+- length 4: 116;
+- length 6: 338;
+- length 8: 240;
+- length 10: 60;
+- length 12: 2.
+
+Thus the shortest repair in this finite sample always replaces at most six matching edges. The aggregate and per-order counts and histograms are stored in `results/case-c-all-starting-matchings-summary.json`; the full per-graph/per-matching JSONL remains at `~/graph-census-data/case-c-all-starting-matchings.jsonl` on the machine that ran the experiment.
+
+The audit is exhaustive for every core perfect matching of the **160 recovery graphs**. It does not test all perfect matchings of the other 13,965 Case-C graphs whose first deterministic matching already worked, and it is not an arbitrary-order theorem. See `case-c-all-starting-matchings-audit.md` for the reproducer and full scope statement.
+
+
+### Case-C terminal-obstruction and MUS audit (13 December 2026)
+
+The new `case_c_terminal_obstruction_audit.py` reconstructs all terminal and alternating-4-cycle clauses from the exact matching-transversal criterion. It checked every anchored orientation for all 2,410 matchings against direct LD verification in H; the Boolean and direct predicates agreed in every case.
+
+For the 756 baseline-failing matchings, it enumerated every inclusion-minimal unsatisfiable subset (MUS). The 756 failures split into three forms:
+
+- **700 terminal-blocker cases:** the matching mates (a'=m(a)), (b'=m(b)) are adjacent, and their third neighbours (x,y) are matched to each other. The terminal clauses alone force both endpoints of (xy\in M).
+- **45 terminal-rooted-square cases:** (a'b'\in E), but (xy\notin M). The terminal clauses force (x,y); one or both sides contain an alternating square whose C4 clause is the complement of those two terminal unit clauses. There are 24 a-side-only, 13 b-side-only and eight with both squares.
+- **11 two-square cases:** (a'b'\notin E). The MUS contains two binary terminal clauses and two C4 clauses, which are all four sign patterns on the same two variables.
+
+The MUS census is: 700 cores of size 2, 53 of size 3 and 11 of size 4. There are 748 failing matchings with one MUS and eight with two. Every MUS contains both terminal clauses; the C4 clauses alone are satisfiable in all 756 cases.
+
+The input JSONL stores only the tied shortest successful switches. Among its 1,039 shortest-repair certificates, all touch the classified obstruction support. In the 700 terminal-blocker cases, every shortest repair switches at least one of (aa',bb',xy). In the 45 terminal-rooted-square cases, all shortest repairs meet a C4 clause vertex, and all 31 length-four repairs are exactly the obstructing square. The 17 certificates in the two-square class also meet a C4 clause vertex.
+
+The aggregate and per-order results are stored in `results/case-c-terminal-obstruction-summary.json`; the full obstruction classification and scope caveats are in [case-c-terminal-obstruction-classification.md](case-c-terminal-obstruction-classification.md). These are finite observations on the 756 failing matchings among the 160 recovery graphs, not an arbitrary-order theorem.
+
+
+### MUS-support exchange lemma
+
+The proof note [case-c-mus-support-exchange-lemma.md](../proofs/case-c-mus-support-exchange-lemma.md)
+proves a necessary condition for repairing an unsatisfiable matching:
+a new matching must change at least one matching edge incident with an
+anchor or with a raw vertex in the MUS clauses. The obstruction classifier
+now checks the full matching-edge support against every stored shortest
+repair and reports the exact support-edge switch patterns. This is a
+necessary condition only; it does not assert that every cycle hitting the
+support succeeds.
+
+
+### Dual terminal-rooted-square obstruction regression
+
+The regression fixture \`tests/test_case_c_adjacent_anchor_mate_counterexample.py\`
+records a 14-vertex Case-C graph in which the anchor mates are adjacent and
+the two terminal clauses are compatible, but two terminal-rooted alternating
+squares jointly force opposite endpoints of a third matching edge. The
+corresponding four-clause MUS is a counterexample to the proposed
+single-square adjacent-anchor-mate lemma.
+
+The example is a fixed-matching obstruction, not a graph-level counterexample:
+nine of the core's ten perfect matchings admit a terminal-clean anchored
+locating-dominating transversal. The displayed failed matching is
+repaired by flipping the other alternating 4-cycle `2-10-7-11-2`, with
+unique witness `{0,1,2,3,4,11}`; this switch changes one edge in the MUS support. See
+\`../proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\`
+for the graph6 encoding, matching, exact clauses, direct checks and scope.
+
+
+## Generic all-perfect-matchings MUS census
+
+The original \`case_c_terminal_obstruction_audit.py\` recognises only the three
+obstruction forms found in its initial 756-failure sample. It is therefore
+not suitable for discovering new MUS structures. The generic
+\`case_c_all_matchings_mus_audit.py\` makes no obstruction-class assumptions.
+
+For every Case-C graph in the input graph6 stream, it:
+
+- enumerates every perfect matching of the core \(K=H-\{s,t\}\);
+- checks every anchored orientation against both the exact terminal/C4
+  formula and direct locating-domination in the original graph;
+- enumerates every inclusion-minimal unsatisfiable clause subfamily;
+- records the raw clause vertices, literal forms, MUS composition, and
+  matching-edge support of each MUS;
+- records terminal-clause satisfiability and which C4 clauses reject each
+  terminal-feasible assignment.
+
+Start with the complete order-14 stream:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_all_matchings_mus_audit.py \\
+  --files ~/graph-census-data/two-terminal-14.g6 \\
+  > ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl
+\`\`\`
+
+Inspect the summary record:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The summary must report \`complete_case_c_input_processed: true\` and
+122 Case-C graphs for a complete order-14 run. The output is JSONL: one
+record per graph followed by one aggregate summary. Use the per-graph records
+to identify every baseline-failing matching, and inspect the \`muses\` array
+for the exact MUSes and their support edges.
+
+For a quick smoke test, add \`--limit-graphs 2\`. Do not use the old
+three-class obstruction classifier as a post-processing step for this
+generic census: that classifier deliberately asserts the three forms from
+its original finite sample and rejects newly discovered forms.
+
+**MUS enumeration limit:** the current exact inclusion-minimal-core enumerator
+requires at most 20 clauses in a fixed-matching formula. If a formula exceeds
+that cap, the script stops with an explicit error rather than silently
+truncating the MUS list. Record the maximum clause count in the aggregate
+summary. This experiment is finite-order evidence, not an arbitrary-order
+classification theorem.

@@ -115,3 +115,10 @@ For Case-C graphs whose cubic completion has twins, Proposition 1.1 does not app
 ## References
 
 - F. Foucaud and M. A. Henning, “Location-domination and matching in cubic graphs,” Discrete Mathematics 339 (2016), 1221–1231. DOI: 10.1016/j.disc.2015.11.016. See the proof of Theorem 3, in particular Claim A.1(b), Claims A.3–A.4, and the associated dependency-tree argument.
+
+
+## Finite obstruction audit (13 December 2026)
+
+The sufficient obstruction above accounts for 700 of the 756 baseline-failing matchings in the all-starting-matchings audit: the mates (a',b') are adjacent and their third neighbours form a matching edge. The other 56 failures require the alternating-4-cycle clauses from the exact criterion. Of these, 45 have a terminal-rooted square whose C4 clause conflicts with the two terminal unit clauses, and 11 have a four-clause, two-variable MUS involving two C4 clauses.
+
+This is a finite classification of the 756 failures among all perfect matchings of 160 recovery graphs, not a proof that these are the only possible obstructions in arbitrary Case-C graphs. Full details and examples are in `experiments/case-c-terminal-obstruction-classification.md`.

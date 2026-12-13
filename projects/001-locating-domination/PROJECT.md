@@ -183,3 +183,49 @@ The 160 Case-C graphs whose first deterministic core perfect matching failed in 
 All 160 graphs admit a successful one-cycle repair. The audit examined 1,716 cycles and 104,532 anchored orientations; 1,246 single-cycle switches admitted at least one terminal-clean LD orientation. The shortest successful cycle has length at most 12 in every case, so at most six matching edges are replaced. The shortest-cycle histogram is 4:9 graphs, 6:66, 8:70, 10:14, and 12:1.
 
 The aggregate is stored in `experiments/results/case-c-one-cycle-exchange-summary.json`. This conclusion is limited to the 160 stored deterministic starting matchings in the complete order-10-through-18 Case-C census. It is not a theorem about arbitrary starting perfect matchings or arbitrary order.
+
+
+## Case-C all-starting-matchings one-cycle result (13 December 2026)
+
+The 160 Case-C graphs whose first deterministic matching failed were subjected to a stronger audit: every core perfect matching of every one of these 160 graphs was enumerated, not merely the stored first matching. In total, 2,410 perfect matchings were checked. A direct anchored LD transversal of H existed for 1,654 of them. The remaining 756 failed at baseline.
+
+For each baseline-failing matching, every simple alternating cycle was enumerated and flipped individually, and every anchored orientation of every switched matching was checked directly in H. **All 756 baseline failures had at least one successful one-cycle repair; none was unrepaired.** The run examined 7,519 alternating cycles, found 4,903 successful switches, and checked 464,392 anchored orientations after switching (plus 147,520 baseline orientation checks).
+
+The shortest successful repair cycle had length at most 12, corresponding to at most six replaced matching edges. The shortest-repair histogram over the 756 failing matchings is: length 4: 116; length 6: 338; length 8: 240; length 10: 60; length 12: 2.
+
+This gives exhaustive finite evidence for the one-cycle repair property for every core perfect matching of the 160 recovery graphs. It does not establish that property for every matching of the 13,965 other Case-C graphs whose deterministic matching already worked, nor does it establish an arbitrary-order theorem. Machine-readable totals and per-order histograms are in `experiments/results/case-c-all-starting-matchings-summary.json`; the per-graph/per-matching JSONL is retained in the local graph-census data directory.
+
+
+## Case-C terminal-obstruction classification (13 December 2026)
+
+The uploaded all-starting-matchings JSONL was analysed using the exact terminal and alternating-4-cycle criterion in `proofs/case-c-matching-transversal-criterion.md`. The Boolean formula was checked against direct locating-dominating verification for every anchored orientation of all 2,410 matchings; the two methods agreed exactly.
+
+The 756 baseline failures have three observed obstruction forms:
+
+1. **700 terminal-blocker cases.** The mates (a'=m(a)), (b'=m(b)) are adjacent, and their third neighbours (x,y) form an edge of M. The two terminal clauses force both endpoints of that matching edge.
+2. **45 terminal-rooted-square cases.** The anchor mates are adjacent but (xy\notin M). The terminal clauses force (x,y), while one or both alternating squares on the a/b sides yield a C4 clause complementary to those terminal requirements. The side pattern is 24 a-side only, 13 b-side only and eight both.
+3. **11 two-square cases.** The anchor mates are nonadjacent. Two binary terminal clauses and two C4 clauses form the four sign patterns on two Boolean variables, excluding all assignments.
+
+All 764 inclusion-minimal unsatisfiable cores contain both terminal clauses: 700 have size two, 53 have size three, and 11 have size four. Every failure has one MUS except eight, which have two.
+
+The input's 1,039 tied shortest-repair certificates all change the matching support of the corresponding obstruction. For the 700 terminal-blocker cases, every shortest repair switches at least one of (aa',bb',xy). For the terminal-rooted-square class, all shortest repairs meet a C4 clause vertex, and all 31 length-four repairs are the exact square in the MUS.
+
+This suggests a **candidate obstruction-classification lemma**: every unsatisfiable anchored matching-transversal formula for a Case-C graph has one of these three MUS forms. It is not proved. The evidence covers only the 756 failures among the 2,410 matchings of the 160 recovery graphs; it does not cover other matchings in the remaining 13,965 Case-C graphs or arbitrary order. See `experiments/case-c-terminal-obstruction-classification.md` and `experiments/results/case-c-terminal-obstruction-summary.json`.
+
+
+## Case-C MUS-support exchange lemma (13 December 2026)
+
+A further general necessary condition has been proved in
+`proofs/case-c-mus-support-exchange-lemma.md`. If (mathcal U) is an
+unsatisfiable subfamily of the exact terminal/C4 clauses for a matching
+(M), define its support to be the matching edges incident with the anchors
+and with every raw vertex in the clauses of (mathcal U). Any other perfect
+matching preserving all these support edges retains the same unsatisfiable
+clauses. Therefore a successful one-cycle repair must flip at least one
+support edge.
+
+For the three obstruction forms observed in the 756 finite failures, the
+support sets reduce to ({aa',bb',xy}),
+({aa',bb',xx',yy'}), and ({aa',bb',e,f}), respectively. This
+lemma narrows the exchange problem but does not prove that a suitable
+support-intersecting cycle exists or repairs the full formula.

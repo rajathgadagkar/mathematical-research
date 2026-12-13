@@ -1,0 +1,209 @@
+{
+  "record_type": "case_c_all_starting_matchings_summary",
+  "date": "2026-12-13",
+  "input_source": "case-c-terminal-clean-all-matchings.json",
+  "input_recovery_graphs": 160,
+  "graphs_processed": 160,
+  "complete_input_processed": true,
+  "scope": "All core perfect matchings were enumerated for each of the 160 Case-C graphs whose first deterministic matching failed in the preceding order-10-through-18 census. Every anchored orientation was checked directly in H. For each baseline-failing matching, every simple alternating cycle was enumerated, flipped individually, and every anchored orientation of each switched matching was checked.",
+  "counts": {
+    "graphs": 160,
+    "perfect_matchings_enumerated": 2410,
+    "matchings_with_baseline_ld_transversal": 1654,
+    "matchings_failing_at_baseline": 756,
+    "baseline_failures_repaired_by_one_cycle": 756,
+    "baseline_failures_without_one_cycle_repair": 0,
+    "graphs_with_at_least_one_unrepaired_matching": 0,
+    "graphs_where_every_starting_matching_works_or_is_repaired": 160,
+    "baseline_orientation_assignments_checked": 147520,
+    "alternating_cycles_examined": 7519,
+    "successful_single_cycle_switches": 4903,
+    "cycle_orientation_assignments_checked": 464392
+  },
+  "shortest_repair_cycle_length_histogram": {
+    "4": 116,
+    "6": 338,
+    "8": 240,
+    "10": 60,
+    "12": 2
+  },
+  "all_examined_cycle_length_histogram": {
+    "4": 1194,
+    "6": 1183,
+    "8": 1315,
+    "10": 1323,
+    "12": 1256,
+    "14": 910,
+    "16": 338
+  },
+  "successful_cycle_length_histogram": {
+    "4": 124,
+    "6": 417,
+    "8": 751,
+    "10": 1107,
+    "12": 1256,
+    "14": 910,
+    "16": 338
+  },
+  "per_order": {
+    "10": {
+      "graphs": 1,
+      "perfect_matchings_enumerated": 4,
+      "matchings_with_baseline_ld_transversal": 2,
+      "matchings_failing_at_baseline": 2,
+      "baseline_failures_repaired_by_one_cycle": 2,
+      "baseline_failures_without_one_cycle_repair": 0,
+      "alternating_cycles_examined": 6,
+      "successful_single_cycle_switches": 4,
+      "baseline_orientation_assignments_checked": 16,
+      "cycle_orientation_assignments_checked": 24,
+      "shortest_repair_cycle_length_histogram": {
+        "4": 2
+      },
+      "all_examined_cycle_length_histogram": {
+        "4": 2,
+        "6": 2,
+        "8": 2
+      },
+      "successful_cycle_length_histogram": {
+        "4": 2,
+        "8": 2
+      }
+    },
+    "12": {
+      "graphs": 1,
+      "perfect_matchings_enumerated": 8,
+      "matchings_with_baseline_ld_transversal": 4,
+      "matchings_failing_at_baseline": 4,
+      "baseline_failures_repaired_by_one_cycle": 4,
+      "baseline_failures_without_one_cycle_repair": 0,
+      "alternating_cycles_examined": 26,
+      "successful_single_cycle_switches": 14,
+      "baseline_orientation_assignments_checked": 64,
+      "cycle_orientation_assignments_checked": 208,
+      "shortest_repair_cycle_length_histogram": {
+        "4": 2,
+        "6": 2
+      },
+      "all_examined_cycle_length_histogram": {
+        "4": 6,
+        "6": 8,
+        "8": 8,
+        "10": 4
+      },
+      "successful_cycle_length_histogram": {
+        "4": 2,
+        "6": 6,
+        "8": 4,
+        "10": 2
+      }
+    },
+    "14": {
+      "graphs": 2,
+      "perfect_matchings_enumerated": 21,
+      "matchings_with_baseline_ld_transversal": 13,
+      "matchings_failing_at_baseline": 8,
+      "baseline_failures_repaired_by_one_cycle": 8,
+      "baseline_failures_without_one_cycle_repair": 0,
+      "alternating_cycles_examined": 60,
+      "successful_single_cycle_switches": 38,
+      "baseline_orientation_assignments_checked": 336,
+      "cycle_orientation_assignments_checked": 960,
+      "shortest_repair_cycle_length_histogram": {
+        "4": 4,
+        "6": 4
+      },
+      "all_examined_cycle_length_histogram": {
+        "4": 14,
+        "6": 12,
+        "8": 22,
+        "10": 10,
+        "12": 2
+      },
+      "successful_cycle_length_histogram": {
+        "4": 4,
+        "6": 6,
+        "8": 18,
+        "10": 8,
+        "12": 2
+      }
+    },
+    "16": {
+      "graphs": 14,
+      "perfect_matchings_enumerated": 157,
+      "matchings_with_baseline_ld_transversal": 109,
+      "matchings_failing_at_baseline": 48,
+      "baseline_failures_repaired_by_one_cycle": 48,
+      "baseline_failures_without_one_cycle_repair": 0,
+      "alternating_cycles_examined": 379,
+      "successful_single_cycle_switches": 255,
+      "baseline_orientation_assignments_checked": 5024,
+      "cycle_orientation_assignments_checked": 12128,
+      "shortest_repair_cycle_length_histogram": {
+        "4": 13,
+        "6": 23,
+        "8": 10,
+        "10": 2
+      },
+      "all_examined_cycle_length_histogram": {
+        "4": 73,
+        "6": 68,
+        "8": 75,
+        "10": 75,
+        "12": 59,
+        "14": 29
+      },
+      "successful_cycle_length_histogram": {
+        "4": 13,
+        "6": 30,
+        "8": 53,
+        "10": 71,
+        "12": 59,
+        "14": 29
+      }
+    },
+    "18": {
+      "graphs": 142,
+      "perfect_matchings_enumerated": 2220,
+      "matchings_with_baseline_ld_transversal": 1526,
+      "matchings_failing_at_baseline": 694,
+      "baseline_failures_repaired_by_one_cycle": 694,
+      "baseline_failures_without_one_cycle_repair": 0,
+      "alternating_cycles_examined": 7048,
+      "successful_single_cycle_switches": 4592,
+      "baseline_orientation_assignments_checked": 142080,
+      "cycle_orientation_assignments_checked": 451072,
+      "shortest_repair_cycle_length_histogram": {
+        "4": 95,
+        "6": 309,
+        "8": 230,
+        "10": 58,
+        "12": 2
+      },
+      "all_examined_cycle_length_histogram": {
+        "4": 1099,
+        "6": 1093,
+        "8": 1208,
+        "10": 1234,
+        "12": 1195,
+        "14": 881,
+        "16": 338
+      },
+      "successful_cycle_length_histogram": {
+        "4": 103,
+        "6": 375,
+        "8": 674,
+        "10": 1026,
+        "12": 1195,
+        "14": 881,
+        "16": 338
+      }
+    }
+  },
+  "interpretation": {
+    "positive_result": "For every one of the 2,410 core perfect matchings of the 160 recovery graphs, either the matching itself has an anchored transversal directly verified as an LD-set of H, or at least one simple alternating-cycle switch produces a perfect matching with such a transversal.",
+    "negative_result": "A baseline-failing matching without a successful one-cycle switch would refute this finite all-starting-matchings one-cycle property for that matching. No such matching occurred in this run.",
+    "scope_caveat": "The other 13,965 Case-C graphs from the order-10-through-18 census were not included because their first deterministic matching already worked. This audit does not enumerate all perfect matchings of those graphs, does not cover graphs outside the finite census, and does not prove an arbitrary-order theorem.",
+    "exchange_bound_observed": "Every baseline-failing matching has a successful one-cycle repair of length at most 12, replacing at most six matching edges, in this finite sample."
+  }
+}

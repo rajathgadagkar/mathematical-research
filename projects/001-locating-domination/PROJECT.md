@@ -174,3 +174,12 @@ Lean formalization is an independent proof check, not a replacement for checking
 ## Current status
 
 **Four exhaustive finite-order censuses (10, 12, 14 and 16) have been completed and independently cross-checked.** No tight connected twin-free cubic graph appears at these orders. The one-unit-deficit bound is attained at every tested order, with seven order-16 extremal graphs. In addition, the bridge-containing subcase of the one-unit-deficit bound is now proved. The unresolved target is the bridgeless subfamily. No resolution of Open Problem 22 or Open Problem 23 is claimed.
+
+
+## Case-C one-cycle exchange census update (13 December 2026)
+
+The 160 Case-C graphs whose first deterministic core perfect matching failed in the previous all-matchings audit were subjected to an exhaustive one-cycle neighbourhood audit. Every simple alternating cycle relative to the stored initial matching was enumerated once, each cycle was flipped individually, and every anchored endpoint orientation was checked directly in the original graph H.
+
+All 160 graphs admit a successful one-cycle repair. The audit examined 1,716 cycles and 104,532 anchored orientations; 1,246 single-cycle switches admitted at least one terminal-clean LD orientation. The shortest successful cycle has length at most 12 in every case, so at most six matching edges are replaced. The shortest-cycle histogram is 4:9 graphs, 6:66, 8:70, 10:14, and 12:1.
+
+The aggregate is stored in `experiments/results/case-c-one-cycle-exchange-summary.json`. This conclusion is limited to the 160 stored deterministic starting matchings in the complete order-10-through-18 Case-C census. It is not a theorem about arbitrary starting perfect matchings or arbitrary order.

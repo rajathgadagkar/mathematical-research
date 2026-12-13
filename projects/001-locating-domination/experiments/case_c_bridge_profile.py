@@ -41,6 +41,48 @@ def case_c_terminals(H: nx.Graph):
     return s, t, a, b
 
 
+def twin_pairs(G: nx.Graph):
+    """Return all open- or closed-twin pairs."""
+    pairs = []
+    vertices = sorted(G.nodes())
+    for i, u in enumerate(vertices):
+        Nu = set(G.neighbors(u))
+        for v in vertices[i + 1:]:
+            Nv = set(G.neighbors(v))
+            open_twins = Nu == Nv
+            closed_twins = Nu | {u} == Nv | {v}
+            if open_twins or closed_twins:
+                pairs.append({
+                    "vertices": [u, v],
+                    "open_twins": open_twins,
+                    "closed_twins": closed_twins,
+                })
+    return pairs
+
+
+def cubic_completion_profile(H: nx.Graph, s: int, t: int, a: int, b: int):
+    """Construct G=(H-{s,t})+ab and profile properties relevant to cubic matching."""
+    G = H.copy()
+    G.remove_nodes_from((s, t))
+    if G.has_edge(a, b):
+        raise AssertionError("Case-C completion edge ab is already present")
+    G.add_edge(a, b)
+    if set(dict(G.degree()).values()) != {3}:
+        raise AssertionError("Cubic completion does not have degree 3 everywhere")
+    pairs = twin_pairs(G)
+    common_ab = sorted(set(G.neighbors(a)) & set(G.neighbors(b)))
+    return {
+        "order": G.number_of_nodes(),
+        "connected": nx.is_connected(G),
+        "cubic": all(degree == 3 for _, degree in G.degree()),
+        "twin_free": not pairs,
+        "twin_pairs": pairs,
+        "triangle_count": len(common_ab),
+        "triangle_free": not common_ab,
+        "common_neighbours_of_a_b": common_ab,
+    }
+
+
 def one_leaf_component_profile(H: nx.Graph, s: int, t: int):
     """Check the structural form of components of H-st when st is a bridge."""
     cut = H.copy()
@@ -81,6 +123,7 @@ def profile_graph(H: nx.Graph, graph6: str):
     else:
         category = "other_bridge"
 
+    completion = cubic_completion_profile(H, s, t, a, b)
     result = {
         "order": H.number_of_nodes(),
         "graph6": graph6,
@@ -90,6 +133,7 @@ def profile_graph(H: nx.Graph, graph6: str):
         "bridges": [list(edge) for edge in bridges],
         "st_is_bridge": st_is_bridge,
         "category": category,
+        "cubic_completion": completion,
     }
     if st_is_bridge:
         result["components_after_deleting_st"] = one_leaf_component_profile(H, s, t)
@@ -134,6 +178,21 @@ def main() -> int:
                 oc = per_order.setdefault(order, Counter())
                 oc["case_c_graphs"] += 1
                 oc[category] += 1
+                completion = result["cubic_completion"]
+                totals["completion_twin_free"] += int(completion["twin_free"])
+                totals["completion_has_twins"] += int(bool(completion["twin_pairs"]))
+                totals["completion_triangle_free"] += int(completion["triangle_free"])
+                totals["completion_has_triangles"] += int(completion["triangle_count"] > 0)
+                totals["completion_twin_free_triangle_free"] += int(
+                    completion["twin_free"] and completion["triangle_free"]
+                )
+                oc["completion_twin_free"] += int(completion["twin_free"])
+                oc["completion_has_twins"] += int(bool(completion["twin_pairs"]))
+                oc["completion_triangle_free"] += int(completion["triangle_free"])
+                oc["completion_has_triangles"] += int(completion["triangle_count"] > 0)
+                oc["completion_twin_free_triangle_free"] += int(
+                    completion["twin_free"] and completion["triangle_free"]
+                )
                 if len(examples.setdefault(category, [])) < args.examples_per_class:
                     examples[category].append(result)
 
@@ -143,6 +202,11 @@ def main() -> int:
         "per_order_counts": {
             order: dict(sorted(counts.items()))
             for order, counts in sorted(per_order.items(), key=lambda item: int(item[0]))
+        },
+        "completion_interpretation": {
+            "completion_twin_free": "Cubic completions satisfying the twin-free hypothesis of Foucaud-Henning (2016).",
+            "completion_has_twins": "Cubic completions where that theorem's twin-free hypothesis is not met.",
+            "completion_triangle_count": "Triangles in the cubic completion; these can only use the new edge ab because H is triangle-free.",
         },
         "examples": examples,
         "interpretation": {

@@ -582,3 +582,6 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - In the 11 two-square cases, the four clauses in the unique MUS are all four sign patterns on the same two Boolean variables.
 - The uploaded JSONL contains 1,039 tied shortest-repair certificates. Every one touches the local support of its classified obstruction. In the 700 terminal-blocker cases the support is the three edges (aa',bb',xy); in both C4 classes every certificate meets a C4 clause vertex. All 31 length-four shortest repairs in the 45-case terminal-rooted-square class are exactly the square giving the MUS clause.
 - Added the machine-readable aggregate `experiments/results/case-c-terminal-obstruction-summary.json`, a detailed experiment note, and three graph6 regression fixtures. This finite classification suggests but does not prove the general obstruction-classification lemma. The 160 recovery graphs are a strict subset of the full 14,125-graph Case-C census, and other perfect matchings of the remaining 13,965 graphs were not enumerated.
+
+
+- GitHub Actions Research checks run 222 passed all 25 Project 001 Python tests, including the three new obstruction-classification fixtures.

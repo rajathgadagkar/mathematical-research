@@ -313,6 +313,11 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
             "terminal_a_forced_selected_vertex": aa[0],
             "terminal_b_forced_selected_vertex": bb[0],
         }
+        support_named = {
+            "anchor_a": tuple(sorted((a, a_prime))),
+            "anchor_b": tuple(sorted((b, b_prime))),
+            "terminal_conflict": tuple(blocker),
+        }
     elif adjacent:
         aa, bb = active_vertices(ta, model), active_vertices(tb, model)
         if len(aa) != 1 or len(bb) != 1 or tuple(sorted((aa[0], bb[0]))) in set(M):
@@ -349,6 +354,12 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
             "terminal_b_forced_selected_vertex": bb[0],
             "terminal_rooted_square_sides": sides,
         }
+        support_named = {
+            "anchor_a": tuple(sorted((a, a_prime))),
+            "anchor_b": tuple(sorted((b, b_prime))),
+            "terminal_a_variable": tuple(sorted((aa[0], mate[aa[0]]))),
+            "terminal_b_variable": tuple(sorted((bb[0], mate[bb[0]]))),
+        }
     else:
         if len(ta["literals"]) != 2 or len(tb["literals"]) != 2 or len(muses_out) != 1:
             raise AssertionError("nonadjacent-mates obstruction has unexpected terminal clauses/MUS count")
@@ -373,6 +384,24 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
             "two_free_variable_edges": [model.variable_edges[i] for i in variables],
             "four_binary_clause_sign_patterns_cover_all_assignments": True,
         }
+        support_named = {
+            "anchor_a": tuple(sorted((a, a_prime))),
+            "anchor_b": tuple(sorted((b, b_prime))),
+            "terminal_variable_1": tuple(sorted(model.variable_edges[variables[0]])),
+            "terminal_variable_2": tuple(sorted(model.variable_edges[variables[1]])),
+        }
+
+    # The support includes anchor matching edges and every matching edge
+    # containing a raw vertex of every clause in every MUS.
+    support_vertices = {a, b}
+    for mus in muses_out:
+        for clause_index in mus["clause_indices"]:
+            support_vertices.update(clauses[clause_index]["vertices"])
+    support_edges = {
+        tuple(sorted((v, mate[v]))) for v in support_vertices
+    }
+    if set(support_named.values()) != support_edges:
+        raise AssertionError("classified support edges disagree with raw MUS support")
 
     if not all(
         x["type_counts"].get("terminal_a") == 1 and x["type_counts"].get("terminal_b") == 1
@@ -402,27 +431,16 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
             raise AssertionError("repair witness fails reconstructed criterion")
         removed = {tuple(sorted(e)) for e in sw["matching_edges_removed"]}
         cycle_vertices = set(sw["cycle_vertices"])
-        if classification == "adjacent_anchor_mates_third_neighbours_matched":
-            support = {
-                tuple(sorted((a, a_prime))),
-                tuple(sorted((b, b_prime))),
-                tuple(blocker),
-            }
-            hit = bool(removed & support)
-            if not hit:
-                raise AssertionError("repair avoids all three terminal-blocker support edges")
-            hit_a = tuple(sorted((a, a_prime))) in removed
-            hit_b = tuple(sorted((b, b_prime))) in removed
-            hit_blocker = tuple(blocker) in removed
-            hit_c4 = False
-        else:
-            hit_c4 = bool(cycle_vertices & c4_mus_vertices)
-            if not hit_c4:
-                raise AssertionError("repair avoids every C4 vertex in the minimal obstruction")
-            hit = hit_c4
-            hit_a = tuple(sorted((a, a_prime))) in removed
-            hit_b = tuple(sorted((b, b_prime))) in removed
-            hit_blocker = False
+        support_removed = sorted(removed & support_edges)
+        if not support_removed:
+            raise AssertionError("successful repair avoids every matching edge in the MUS support")
+        support_pattern = [
+            name for name, edge in support_named.items() if edge in removed
+        ]
+        hit_a = support_named["anchor_a"] in removed
+        hit_b = support_named["anchor_b"] in removed
+        hit_blocker = support_named.get("terminal_conflict") in removed
+        hit_c4 = bool(cycle_vertices & c4_mus_vertices)
         repairs.append({
             "cycle_length": int(sw["cycle_length"]),
             "matching_edges_replaced": int(sw["matching_edges_replaced"]),
@@ -431,7 +449,10 @@ def analyse_matching(graph, terminals, anchors, matching, stored=None):
             "matching_edges_added": sw["nonmatching_edges_added"],
             "locating_dominating_witness": sorted(D),
             "witness_directly_verified": True,
-            "touches_obstruction_support": hit,
+            "touches_obstruction_support": True,
+            "mus_support_matching_edges": [list(e) for e in sorted(support_edges)],
+            "matching_edges_removed_from_mus_support": [list(e) for e in support_removed],
+            "support_edge_switch_pattern": support_pattern,
             "switches_anchor_a_matching_edge": hit_a,
             "switches_anchor_b_matching_edge": hit_b,
             "switches_terminal_conflict_edge": hit_blocker,
@@ -493,11 +514,16 @@ def build_summary(graph_results):
     repair_by_class = Counter()
     lengths = defaultdict(Counter)
     support_counts = Counter()
+    support_patterns = defaultdict(Counter)
+    support_cardinalities = defaultdict(Counter)
     for f in failures:
         kind = f["classification"]
         for r in f["shortest_repair_certificates"]:
             repair_by_class[kind] += 1
             lengths[kind][str(r["cycle_length"])] += 1
+            pattern = "+".join(r["support_edge_switch_pattern"])
+            support_patterns[kind][pattern] += 1
+            support_cardinalities[kind][str(len(r["support_edge_switch_pattern"]))] += 1
             for key in ("switches_anchor_a_matching_edge", "switches_anchor_b_matching_edge",
                         "switches_terminal_conflict_edge", "intersects_mus_c4_vertices"):
                 support_counts[(kind, key)] += int(r[key])
@@ -554,6 +580,13 @@ def build_summary(graph_results):
             ),
             "support_intersections_by_class": {
                 f"{kind}:{key}": count for (kind, key), count in support_counts.items()
+            },
+            "support_edge_switch_pattern_histograms_by_class": {
+                kind: dict(sorted(hist.items())) for kind, hist in support_patterns.items()
+            },
+            "support_edge_switch_cardinality_histograms_by_class": {
+                kind: dict(sorted(hist.items(), key=lambda item: int(item[0])))
+                for kind, hist in support_cardinalities.items()
             },
         },
         "per_order": per_order,

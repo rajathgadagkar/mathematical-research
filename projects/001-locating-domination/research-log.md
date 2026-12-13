@@ -594,3 +594,5 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The Type-I/II/III support sets in the observed census are ({aa',bb',xy}), ({aa',bb',xx',yy'}), and ({aa',bb',e,f}), respectively.
 - Enhanced the obstruction classifier to reconstruct these support edges directly from raw MUS clauses, check every stored shortest-repair certificate against them, and output semantic support-edge switch patterns. Added regression assertions for all three obstruction fixtures.
 - Next proof target: for each obstruction configuration, construct a support-intersecting alternating cycle whose flip makes the full formula satisfiable. The obstruction trichotomy and this exchange-existence claim remain conjectural beyond the finite sample.
+
+- GitHub Actions Research checks run 229 passed all 25 Project 001 Python tests after adding exact MUS-support reconstruction and support-set regression assertions. An earlier CI failure was caused by an incorrect expected support edge in the Type-I fixture; the fixture was corrected to the actual set {(0,5),(2,9),(4,8)}.

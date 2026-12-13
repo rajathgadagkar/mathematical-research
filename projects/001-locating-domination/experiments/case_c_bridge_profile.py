@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Classify bridges in the triangle-free adjacent-terminal Case-C census."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+import networkx as nx
+
+from case_c_matching_orientation_audit import four_cycles, has_triangle, has_twins
+
+
+def case_c_terminals(H: nx.Graph):
+    """Return (s,t,a,b) if H belongs to the audited Case-C class."""
+    n = H.number_of_nodes()
+    if n < 10 or n % 2 or not nx.is_connected(H):
+        return None
+    degrees = dict(H.degree())
+    if sorted(degrees.values()) != [2, 2] + [3] * (n - 2):
+        return None
+    if has_twins(H) or has_triangle(H):
+        return None
+
+    terminals = tuple(sorted(v for v, degree in degrees.items() if degree == 2))
+    s, t = terminals
+    if not H.has_edge(s, t):
+        return None
+
+    a = next(v for v in H.neighbors(s) if v != t)
+    b = next(v for v in H.neighbors(t) if v != s)
+    if a == b or H.has_edge(a, b):
+        return None
+
+    core = H.copy()
+    core.remove_nodes_from(terminals)
+    if not four_cycles(core):
+        return None
+    return s, t, a, b
+
+
+def one_leaf_component_profile(H: nx.Graph, s: int, t: int):
+    """Check the structural form of components of H-st when st is a bridge."""
+    cut = H.copy()
+    cut.remove_edge(s, t)
+    components = []
+    for vertices in nx.connected_components(cut):
+        F = cut.subgraph(vertices)
+        terminals = set(vertices) & {s, t}
+        degrees = sorted(dict(F.degree()).values())
+        expected = [1] + [3] * (len(vertices) - 1)
+        components.append({
+            "order": len(vertices),
+            "terminal": next(iter(terminals)) if len(terminals) == 1 else None,
+            "degree_sequence_valid": degrees == expected,
+        })
+    return sorted(components, key=lambda item: item["order"])
+
+
+def profile_graph(H: nx.Graph, graph6: str):
+    terminals = case_c_terminals(H)
+    if terminals is None:
+        return None
+    s, t, a, b = terminals
+
+    bridges = sorted(
+        tuple(sorted(edge))
+        for edge in nx.bridges(H)
+    )
+    st_edge = tuple(sorted((s, t)))
+    st_is_bridge = st_edge in bridges
+
+    if not bridges:
+        category = "bridgeless"
+    elif st_is_bridge and len(bridges) == 1:
+        category = "st_unique_bridge"
+    elif st_is_bridge:
+        category = "st_bridge_with_other_bridges"
+    else:
+        category = "other_bridge"
+
+    result = {
+        "order": H.number_of_nodes(),
+        "graph6": graph6,
+        "terminals": [s, t],
+        "terminal_neighbours": [a, b],
+        "bridge_count": len(bridges),
+        "bridges": [list(edge) for edge in bridges],
+        "st_is_bridge": st_is_bridge,
+        "category": category,
+    }
+    if st_is_bridge:
+        result["components_after_deleting_st"] = one_leaf_component_profile(H, s, t)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--files", nargs="+", required=True, type=Path)
+    parser.add_argument("--examples-per-class", type=int, default=10)
+    args = parser.parse_args()
+
+    totals: Counter[str] = Counter()
+    per_order: dict[str, Counter[str]] = {}
+    examples: dict[str, list[dict[str, object]]] = {}
+    seen_paths: set[Path] = set()
+
+    for path in args.files:
+        if not path.exists():
+            raise FileNotFoundError(path)
+        resolved = path.resolve()
+        if resolved in seen_paths:
+            raise ValueError(f"duplicate input path: {path}")
+        seen_paths.add(resolved)
+
+        with path.open("r", encoding="ascii") as stream:
+            for raw in stream:
+                graph6 = raw.strip()
+                if not graph6:
+                    continue
+                if graph6.startswith(">>graph6<<"):
+                    graph6 = graph6[len(">>graph6<<"):]
+                H = nx.from_graph6_bytes(graph6.encode("ascii"))
+                result = profile_graph(H, graph6)
+                if result is None:
+                    continue
+
+                category = str(result["category"])
+                order = str(result["order"])
+                totals["case_c_graphs"] += 1
+                totals[category] += 1
+                oc = per_order.setdefault(order, Counter())
+                oc["case_c_graphs"] += 1
+                oc[category] += 1
+                if len(examples.setdefault(category, [])) < args.examples_per_class:
+                    examples[category].append(result)
+
+    print(json.dumps({
+        "record_type": "summary",
+        "counts": dict(sorted(totals.items())),
+        "per_order_counts": {
+            order: dict(sorted(counts.items()))
+            for order, counts in sorted(per_order.items(), key=lambda item: int(item[0]))
+        },
+        "examples": examples,
+        "interpretation": {
+            "bridgeless": "The bridgeless-core perfect-matching lemma applies.",
+            "other_bridge": "The strict n/2-1 bound follows from the odd-component bridge reduction.",
+            "st_bridge_with_other_bridges": "The strict n/2-1 bound follows by applying the bridge reduction to a bridge other than st.",
+            "st_unique_bridge": "This is the residual case: deleting st gives two even-order one-leaf fragments, each with all other vertices cubic.",
+        },
+    }, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

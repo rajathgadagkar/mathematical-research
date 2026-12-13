@@ -570,3 +570,15 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Per-order PM counts and results: n=10: 4 PMs (2 baseline successes, 2 repaired failures); n=12: 8 (4, 4); n=14: 21 (13, 8); n=16: 157 (109, 48); n=18: 2,220 (1,526, 694). Every baseline failure in every order was repaired.
 - Added `experiments/results/case-c-all-starting-matchings-summary.json` with aggregate and per-order counts and cycle-length histograms. The full per-graph/per-matching JSONL remains in the user's local `~/graph-census-data/case-c-all-starting-matchings.jsonl`.
 - **Scope:** this is exhaustive for every core perfect matching of the 160 graphs that were recovered by switching away from their first deterministic matching. It does not enumerate all perfect matchings of the other 13,965 Case-C graphs whose first deterministic matching worked. It is finite evidence, not an arbitrary-order theorem.
+
+
+## 2026-12-13 — Exact Case-C terminal-obstruction and MUS classification
+
+- Added `experiments/case_c_terminal_obstruction_audit.py` to reconstruct the terminal and alternating-4-cycle clauses from Lemma 2.1 of `proofs/case-c-matching-transversal-criterion.md`.
+- The script checked the formula against direct LD verification for every anchored orientation of all 2,410 perfect matchings in the 160 uploaded recovery graphs. The satisfying assignments agreed exactly in all 2,410 matching profiles.
+- It enumerated all inclusion-minimal unsatisfiable subsets (MUSes) for the 756 baseline-failing matchings. The failures split into 700 terminal-blocker cases, 45 adjacent-anchor-mate terminal-rooted-square cases, and 11 nonadjacent-anchor-mate two-square cases.
+- MUS sizes: 700 size-two cores ({T_a,T_b}); 53 size-three cores ({T_a,T_b,C_4}); and 11 size-four cores ({T_a,T_b,C_4,C_4}). There are 748 failing matchings with one MUS and eight with two. Every MUS contains both terminal clauses; the C4 clauses alone are satisfiable in all 756 cases.
+- In the 45 terminal-rooted-square cases, 24 have an a-side square only, 13 a b-side square only, and eight have both. In every MUS, the square clause is the complement of the two forced terminal unit clauses.
+- In the 11 two-square cases, the four clauses in the unique MUS are all four sign patterns on the same two Boolean variables.
+- The uploaded JSONL contains 1,039 tied shortest-repair certificates. Every one touches the local support of its classified obstruction. In the 700 terminal-blocker cases the support is the three edges (aa',bb',xy); in both C4 classes every certificate meets a C4 clause vertex. All 31 length-four shortest repairs in the 45-case terminal-rooted-square class are exactly the square giving the MUS clause.
+- Added the machine-readable aggregate `experiments/results/case-c-terminal-obstruction-summary.json`, a detailed experiment note, and three graph6 regression fixtures. This finite classification suggests but does not prove the general obstruction-classification lemma. The 160 recovery graphs are a strict subset of the full 14,125-graph Case-C census, and other perfect matchings of the remaining 13,965 graphs were not enumerated.

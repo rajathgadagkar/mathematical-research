@@ -183,3 +183,14 @@ The 160 Case-C graphs whose first deterministic core perfect matching failed in 
 All 160 graphs admit a successful one-cycle repair. The audit examined 1,716 cycles and 104,532 anchored orientations; 1,246 single-cycle switches admitted at least one terminal-clean LD orientation. The shortest successful cycle has length at most 12 in every case, so at most six matching edges are replaced. The shortest-cycle histogram is 4:9 graphs, 6:66, 8:70, 10:14, and 12:1.
 
 The aggregate is stored in `experiments/results/case-c-one-cycle-exchange-summary.json`. This conclusion is limited to the 160 stored deterministic starting matchings in the complete order-10-through-18 Case-C census. It is not a theorem about arbitrary starting perfect matchings or arbitrary order.
+
+
+## Case-C all-starting-matchings one-cycle result (13 December 2026)
+
+The 160 Case-C graphs whose first deterministic matching failed were subjected to a stronger audit: every core perfect matching of every one of these 160 graphs was enumerated, not merely the stored first matching. In total, 2,410 perfect matchings were checked. A direct anchored LD transversal of H existed for 1,654 of them. The remaining 756 failed at baseline.
+
+For each baseline-failing matching, every simple alternating cycle was enumerated and flipped individually, and every anchored orientation of every switched matching was checked directly in H. **All 756 baseline failures had at least one successful one-cycle repair; none was unrepaired.** The run examined 7,519 alternating cycles, found 4,903 successful switches, and checked 464,392 anchored orientations after switching (plus 147,520 baseline orientation checks).
+
+The shortest successful repair cycle had length at most 12, corresponding to at most six replaced matching edges. The shortest-repair histogram over the 756 failing matchings is: length 4: 116; length 6: 338; length 8: 240; length 10: 60; length 12: 2.
+
+This gives exhaustive finite evidence for the one-cycle repair property for every core perfect matching of the 160 recovery graphs. It does not establish that property for every matching of the 13,965 other Case-C graphs whose deterministic matching already worked, nor does it establish an arbitrary-order theorem. Machine-readable totals and per-order histograms are in `experiments/results/case-c-all-starting-matchings-summary.json`; the per-graph/per-matching JSONL is retained in the local graph-census data directory.

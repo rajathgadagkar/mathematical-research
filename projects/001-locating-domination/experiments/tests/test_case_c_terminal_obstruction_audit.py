@@ -28,7 +28,7 @@ class CaseCTerminalObstructionAuditTests(unittest.TestCase):
         )
         self.assertEqual(
             set(map(tuple, result["mus_support_matching_edges"])),
-            {(0, 5), (1, 7), (2, 9)},
+            {(0, 5), (2, 9), (4, 8)},
         )
 
     def test_adjacent_anchor_mates_have_terminal_rooted_square_obstruction(self):

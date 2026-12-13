@@ -146,11 +146,11 @@ a matching and orientation.
 
 ## Next research objectives
 
-1. Analyze bridgeless extremal graphs, especially those with 2-edge cuts or 2-vertex cuts.
-2. Use the exact two-edge-cut interface criterion in `proofs/two-edge-cut-interface-criterion.md` to optimize over terminal-selection, terminal-signature-class and singleton-witness states; seek a one-unit-saving composition inequality.
-3. Look for a proof mechanism for the one-unit deficit in bridgeless graphs.
-4. Extend the census to order 18 if computation and validation remain feasible.
-5. Formalize the bridge-gluing lemma, bridge-deficit theorem and the two-edge-cut interface criterion in Lean 4.
+1. Prove the arbitrary-order terminal-clean Case-C matching-transversal conjecture: find a perfect matching of K and an anchored orientation satisfying the two terminal clauses and every alternating-4-cycle clause.
+2. Develop a matching-switch or potential-minimization argument that treats terminal failures and ordinary alternating-4-cycle collisions together, including cases where the cubic completion has twins.
+3. Integrate the Case-C result with the no-4-cycle and common-terminal-4-cycle reductions to obtain the full triangle-free adjacent-terminal two-terminal bound.
+4. Continue the bridgeless cubic investigation using the exact two-edge-cut interface criterion and other cut decompositions; the finite census through order 18 is complete, so larger censuses should be driven by a concrete structural question.
+5. Formalize the bridge-gluing lemma, bridge-deficit theorem, and the strongest completed finite/structural criteria in Lean 4.
 
 ## Computation policy
 

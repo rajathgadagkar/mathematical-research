@@ -589,6 +589,35 @@ This terminal-clean anchored transversal is the remaining obstacle for
 the 13,647 twin-free bridgeless completions. The other 469 bridgeless
 completions are twinful and need a separate argument.
 
+
+### Measuring the terminal-clean gap
+
+The script case_c_terminal_clean_audit.py fixes the deterministic maximum
+matching returned for each core K and enumerates every endpoint orientation
+containing a,b. It checks each transversal independently in the cubic
+completion G=K+ab and in the original Case-C graph H.
+
+It counts:
+- orientations that are locating-dominating in G;
+- among them, orientations that remain locating-dominating in H;
+- failures caused by the terminal singleton signature {a}, {b}, or both.
+
+This separates the anchored cubic locating problem from the two additional
+terminal conditions. The script examines one perfect matching per graph, so
+a graph with no terminal-clean orientation for that matching may still have
+one for a different perfect matching.
+
+Run it on the persistent graph streams:
+
+    .venv/bin/python projects/001-locating-domination/experiments/case_c_terminal_clean_audit.py --files ~/graph-census-data/two-terminal-10.g6 ~/graph-census-data/two-terminal-12.g6 ~/graph-census-data/two-terminal-14.g6 ~/graph-census-data/two-terminal-16.g6 ~/graph-census-data/two-terminal-18.g6 > ~/graph-census-data/case-c-terminal-clean-audit.json
+
+    .venv/bin/python -m json.tool < ~/graph-census-data/case-c-terminal-clean-audit.json
+
+A regression test uses the order-10 graph6 example I?b@f@WF? to check that
+three of its four anchored transversals locate-dominate the completion, while
+two also satisfy the terminal conditions in H. It is in
+experiments/tests/test_case_c_terminal_clean_audit.py.
+
 ## Case-C matching-orientation diagnostic
 
 The script case_c_matching_orientation_audit.py studies a structured

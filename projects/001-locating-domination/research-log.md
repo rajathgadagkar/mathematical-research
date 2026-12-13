@@ -607,3 +607,14 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Support-edge cardinality histograms: Type I (452, 499, 6) for one, two, three edges; Type II (12, 31, 22); Type III (12, 0, 0, 5) for one through four edges.
 - These counts concern stored shortest certificates only. They are not a classification of every possible successful exchange.
 - The Type III variable labels are canonical Boolean-variable indices, not invariant graph-theoretic labels.
+
+
+## 2026-12-13 — Dual terminal-rooted-square obstruction discovered
+
+- Found an explicit 14-vertex Case-C graph (graph6 \`M?@Ki@gc@aCI_?A?_\`) and a core perfect matching with adjacent anchor mates, compatible terminal clauses, and no terminal-clean anchored LD orientation.
+- The terminal clauses force vertices 3 and 1. The a-side square \`0-6-3-9-0\` then forces 11, while the b-side square \`4-5-1-8-4\` forces 2. Since 2-11 is a matching edge, the formula is unsatisfiable.
+- Neither C4 clause alone is complementary to the terminal unit clauses. Together they form an inclusion-minimal four-clause MUS consisting of both terminal clauses and both terminal-rooted-square clauses.
+- All 16 anchored orientations were checked directly; none is an LD-set for this matching. The core has ten perfect matchings, nine of which admit a terminal-clean anchored LD transversal. Thus this is a fixed-matching obstruction, not a graph-level counterexample to the Case-C matching-transversal conjecture.
+- This refutes the proposed single-square adjacent-anchor-mate lemma and shows that the three observed MUS types are not an exhaustive classification for arbitrary Case-C fixed matchings. The previous classification remains valid on its stated 756-matching sample.
+- Added \`proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\` and regression fixture \`experiments/tests/test_case_c_adjacent_anchor_mate_counterexample.py\`. The new regression has been added but its full local suite run is pending.
+- Revised proof target: classify the residual C4 formula after substituting the two adjacent-case terminal units, including possible multi-square chains that force both endpoints of a matching edge. No new universal classification theorem is claimed.

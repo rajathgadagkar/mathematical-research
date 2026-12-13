@@ -924,3 +924,56 @@ repaired by flipping the other alternating 4-cycle `2-10-7-11-2`, with
 unique witness `{0,1,2,3,4,11}`; this switch changes one edge in the MUS support. See
 \`../proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\`
 for the graph6 encoding, matching, exact clauses, direct checks and scope.
+
+
+## Generic all-perfect-matchings MUS census
+
+The original \`case_c_terminal_obstruction_audit.py\` recognises only the three
+obstruction forms found in its initial 756-failure sample. It is therefore
+not suitable for discovering new MUS structures. The generic
+\`case_c_all_matchings_mus_audit.py\` makes no obstruction-class assumptions.
+
+For every Case-C graph in the input graph6 stream, it:
+
+- enumerates every perfect matching of the core \(K=H-\{s,t\}\);
+- checks every anchored orientation against both the exact terminal/C4
+  formula and direct locating-domination in the original graph;
+- enumerates every inclusion-minimal unsatisfiable clause subfamily;
+- records the raw clause vertices, literal forms, MUS composition, and
+  matching-edge support of each MUS;
+- records terminal-clause satisfiability and which C4 clauses reject each
+  terminal-feasible assignment.
+
+Start with the complete order-14 stream:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_all_matchings_mus_audit.py \\
+  --files ~/graph-census-data/two-terminal-14.g6 \\
+  > ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl
+\`\`\`
+
+Inspect the summary record:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The summary must report \`complete_case_c_input_processed: true\` and
+122 Case-C graphs for a complete order-14 run. The output is JSONL: one
+record per graph followed by one aggregate summary. Use the per-graph records
+to identify every baseline-failing matching, and inspect the \`muses\` array
+for the exact MUSes and their support edges.
+
+For a quick smoke test, add \`--limit-graphs 2\`. Do not use the old
+three-class obstruction classifier as a post-processing step for this
+generic census: that classifier deliberately asserts the three forms from
+its original finite sample and rejects newly discovered forms.
+
+**MUS enumeration limit:** the current exact inclusion-minimal-core enumerator
+requires at most 20 clauses in a fixed-matching formula. If a formula exceeds
+that cap, the script stops with an explicit error rather than silently
+truncating the MUS list. Record the maximum clause count in the aggregate
+summary. This experiment is finite-order evidence, not an arbitrary-order
+classification theorem.

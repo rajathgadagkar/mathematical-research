@@ -69,12 +69,15 @@ def cubic_completion_profile(H: nx.Graph, s: int, t: int, a: int, b: int):
     G.add_edge(a, b)
     if set(dict(G.degree()).values()) != {3}:
         raise AssertionError("Cubic completion does not have degree 3 everywhere")
+    core_pairs = twin_pairs(H.subgraph(set(H.nodes()) - {s, t}).copy())
     pairs = twin_pairs(G)
     common_ab = sorted(set(G.neighbors(a)) & set(G.neighbors(b)))
     return {
         "order": G.number_of_nodes(),
         "connected": nx.is_connected(G),
         "cubic": all(degree == 3 for _, degree in G.degree()),
+        "core_twin_free": not core_pairs,
+        "core_twin_pairs": core_pairs,
         "twin_free": not pairs,
         "twin_pairs": pairs,
         "triangle_count": len(common_ab),
@@ -179,6 +182,8 @@ def main() -> int:
                 oc["case_c_graphs"] += 1
                 oc[category] += 1
                 completion = result["cubic_completion"]
+                totals["core_twin_free"] += int(completion["core_twin_free"])
+                totals["core_has_twins"] += int(bool(completion["core_twin_pairs"]))
                 totals["completion_twin_free"] += int(completion["twin_free"])
                 totals["completion_has_twins"] += int(bool(completion["twin_pairs"]))
                 totals["completion_triangle_free"] += int(completion["triangle_free"])
@@ -186,6 +191,8 @@ def main() -> int:
                 totals["completion_twin_free_triangle_free"] += int(
                     completion["twin_free"] and completion["triangle_free"]
                 )
+                oc["core_twin_free"] += int(completion["core_twin_free"])
+                oc["core_has_twins"] += int(bool(completion["core_twin_pairs"]))
                 oc["completion_twin_free"] += int(completion["twin_free"])
                 oc["completion_has_twins"] += int(bool(completion["twin_pairs"]))
                 oc["completion_triangle_free"] += int(completion["triangle_free"])
@@ -204,6 +211,8 @@ def main() -> int:
             for order, counts in sorted(per_order.items(), key=lambda item: int(item[0]))
         },
         "completion_interpretation": {
+            "core_twin_free": "Cores K=H-{s,t} with no open or closed twins.",
+            "core_has_twins": "Cores K=H-{s,t} containing twins; only the pair a,b can newly become twins after deleting s,t.",
             "completion_twin_free": "Cubic completions satisfying the twin-free hypothesis of Foucaud-Henning (2016).",
             "completion_has_twins": "Cubic completions where that theorem's twin-free hypothesis is not met.",
             "completion_triangle_count": "Triangles in the cubic completion; these can only use the new edge ab because H is triangle-free.",

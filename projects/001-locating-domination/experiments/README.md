@@ -618,6 +618,16 @@ three of its four anchored transversals locate-dominate the completion, while
 two also satisfy the terminal conditions in H. It is in
 experiments/tests/test_case_c_terminal_clean_audit.py.
 
+For the full regression suite, including the anchored matching-transversal
+tests on the cube, triangular prism and Petersen graph, run:
+
+    .venv/bin/python -m unittest discover -s projects/001-locating-domination/experiments/tests -p 'test_*.py' -v
+
+On the specified order-10 fixture and matching, the audit checks four
+anchored transversals. Three locate-dominate G; two also locate-dominate H;
+the remaining completion-LD transversal fails only by duplicating the
+singleton signature {a}.
+
 ## Case-C matching-orientation diagnostic
 
 The script case_c_matching_orientation_audit.py studies a structured

@@ -919,6 +919,8 @@ single-square adjacent-anchor-mate lemma.
 
 The example is a fixed-matching obstruction, not a graph-level counterexample:
 nine of the core's ten perfect matchings admit a terminal-clean anchored
-locating-dominating transversal. See
+locating-dominating transversal. The displayed failed matching is
+repaired by flipping the other alternating 4-cycle `2-10-7-11-2`, with
+unique witness `{0,1,2,3,4,11}`; this switch changes one edge in the MUS support. See
 \`../proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\`
 for the graph6 encoding, matching, exact clauses, direct checks and scope.

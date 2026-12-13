@@ -1,0 +1,67 @@
+{
+  "record_type": "case_c_bridge_profile_census",
+  "date": "2026-12-13",
+  "orders": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "generator": "nauty geng -cq -d2 -D3",
+  "generator_records": {
+    "10": 458,
+    "12": 4566,
+    "14": 56973,
+    "16": 848895,
+    "18": 14542574,
+    "total": 15453466
+  },
+  "case_c_graphs": 14125,
+  "bridge_categories": {
+    "bridgeless": 14116,
+    "other_bridge": 9,
+    "st_bridge_with_other_bridges": 0,
+    "st_unique_bridge": 0
+  },
+  "per_order": {
+    "10": {
+      "case_c_graphs": 3,
+      "bridgeless": 3,
+      "other_bridge": 0
+    },
+    "12": {
+      "case_c_graphs": 17,
+      "bridgeless": 17,
+      "other_bridge": 0
+    },
+    "14": {
+      "case_c_graphs": 122,
+      "bridgeless": 122,
+      "other_bridge": 0
+    },
+    "16": {
+      "case_c_graphs": 1126,
+      "bridgeless": 1126,
+      "other_bridge": 0
+    },
+    "18": {
+      "case_c_graphs": 12857,
+      "bridgeless": 12848,
+      "other_bridge": 9
+    }
+  },
+  "bridge_examples": {
+    "count": 9,
+    "all_order": 18,
+    "each_bridge_count": 1,
+    "bridge_distinct_from_st": true,
+    "consequence": "The previously proved strict bridge reduction applies to all nine."
+  },
+  "mathematical_consequences": {
+    "strict_bound_branch": "Every one of the nine graphs with bridges satisfies gamma_LD(H) <= n/2 - 1 by the bridge reduction for a bridge e != st.",
+    "matching_branch": "For each of the 14,116 bridgeless graphs, K=H-{s,t} has a perfect matching by Lemma 3.1 (Tutte).",
+    "st_bridge_residual": "No graph in this finite Case-C census has st as a bridge. This does not prove such graphs do not exist at larger orders."
+  },
+  "next_diagnostic": "For the 14,116 bridgeless cases, profile whether the cubic completion G=K+ab is twin-free, since that is a hypothesis in Foucaud-Henning's 2016 cubic matching theorem."
+}

@@ -528,3 +528,23 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - It additionally enumerates every subset of the alternating cycles in that symmetric difference. Each subset defines a hybrid perfect matching. Every anchored orientation of those hybrid matchings is checked directly in H, and the smallest successful partial switch is recorded, minimizing the number of replaced matching edges. This is a local minimum within the symmetric difference of the first successful alternate matching, not a global minimum over all perfect matchings.
 - Added regression tests for alternating-cycle decomposition, matching reconstruction, and direct LD verification of a partial cycle-switch witness. GitHub Actions run 207 completed successfully.
 - Next run the updated all-matching audit on the complete persistent graph6 streams and inspect recovery_analysis.histograms and recovery_analysis.recovery_records. The main theorem opportunity is to determine whether a single short alternating-cycle switch always suffices, or whether multi-cycle repairs reveal a more general bounded exchange principle.
+
+
+## 2026-12-13 — One-cycle exchange-neighbourhood audit added
+
+- Added `experiments/case_c_one_cycle_exchange_audit.py` to test the one-cycle repair conjecture on the 160 graphs whose first deterministic core perfect matching failed in the previous all-matchings census.
+- For each stored initial matching, the new audit enumerates every simple alternating cycle of the core, with undirected cycles deduplicated modulo rotation and reversal. It flips each cycle individually and exhaustively checks every anchored endpoint orientation by direct locating-dominating verification in the original graph H.
+- The output records the number of alternating cycles examined, successful single-cycle switches, shortest successful cycle length, matching-edge changes, and per-order histograms. It also preserves witnesses for successful switches.
+- Added regression tests for a single alternating 4-cycle, disjoint alternating cycles, and the two documented order-18 recovery graphs.
+- **Run status:** the new exhaustive census has not yet been run on the user's persistent graph6/audit data. No one-cycle census conclusion is claimed here. A negative result for a graph would rule out only the one-cycle exchange neighbourhood of its stored initial matching.
+
+
+## 2026-12-13 — Completed exhaustive one-cycle exchange census through order 18
+
+- The user ran `case_c_one_cycle_exchange_audit.py` on the 160 recovery records from the preceding all-matchings audit. Python compilation succeeded and all 19 regression tests passed.
+- The audit enumerated every simple alternating cycle relative to each of the 160 stored failed initial matchings, flipped each cycle individually, and checked every anchored orientation by direct locating-dominating verification in the original graph H.
+- All 160 graphs have at least one successful one-cycle repair; zero have no repair in this one-cycle neighbourhood. The audit examined 1,716 alternating cycles, found 1,246 successful single-cycle switches, and checked 104,532 anchored orientations.
+- The shortest successful cycle lengths are distributed as: 4 (9 graphs), 6 (66), 8 (70), 10 (14), and 12 (1). Hence every tested failure has a one-cycle repair replacing at most six matching edges. 145/160 have a repair of length at most 8, and 159/160 have one of length at most 10.
+- The successful-cycle length histogram across all cycles (not just the shortest per graph) is 4:10, 6:79, 8:164, 10:298, 12:352, 14:245, 16:98. There are 470 examined one-cycle switches with no terminal-clean orientation (1,716 examined minus 1,246 successful).
+- The per-order breakdown and complete aggregate counts are stored in `experiments/results/case-c-one-cycle-exchange-summary.json`.
+- This is exhaustive for the specified 160 graphs and their one stored initial matching each. It does not prove that arbitrary failed perfect matchings have one-cycle repairs, nor does it establish an arbitrary-order bound. The observed maximum shortest repair length 12 is a finite-order pattern and motivates a bounded-exchange conjecture, not a theorem.

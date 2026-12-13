@@ -49,7 +49,7 @@ Direct verification gives:
 - every other vertex has degree 3;
 - \(H\) is triangle-free;
 - \(H\) has no open or closed twins;
-- its 4-cycles are \(0-6-3-9-0\), \(4-5-1-8-4\), and \(2-7-10-11-2\), none containing a terminal;
+- its 4-cycles are \(0-6-3-9-0\), \(4-5-1-8-4\), and \(2-10-7-11-2\), none containing a terminal;
 - \(ab=04\notin E(H)\).
 
 Thus this is a valid Case-C graph.
@@ -140,7 +140,7 @@ The two squares therefore create a four-clause MUS
 
 It is inclusion-minimal: deleting either terminal clause removes one of the forced selections in (1), while deleting either square clause removes one of the contradictory requirements (2) or (3).
 
-The remaining 4-cycle \(2-7-10-11-2\) produces only tautological clauses, because each corresponding raw clause contains both endpoints of one matching edge.
+The remaining 4-cycle \(2-10-7-11-2\) produces only tautological clauses, because each corresponding raw clause contains both endpoints of one matching edge.
 
 ## 4. Direct locating-domination verification
 

@@ -26,6 +26,22 @@ A project in this repository may eventually resolve a published conjecture. In t
 9. **Preserve the research path.** Keep failed approaches, counterexamples, revisions, and negative results in the project log.
 10. **Disclose AI assistance accurately.** Follow the current policies of the intended archive or journal and remain responsible for every claim and authorship declaration.
 
+## Python environment
+
+The primary exact checker uses only the Python standard library. The
+NetworkX-based cross-checks and structural profiling experiments require
+NetworkX. Create a local virtual environment from the repository root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+The `.venv/` directory is intentionally ignored by Git and must be created
+separately on each machine. The repository's Python regression workflow uses
+Python 3.12.
+
 ## Project-centred structure
 
 ```text

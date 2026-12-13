@@ -31,6 +31,162 @@ from case_c_matching_orientation_audit import (
 from case_c_terminal_clean_audit import profile_one_matching
 
 
+def alternating_cycle_decomposition(initial_matching, alternate_matching):
+    """Decompose the symmetric difference of two perfect matchings into cycles."""
+    initial = {tuple(sorted(edge)) for edge in initial_matching}
+    alternate = {tuple(sorted(edge)) for edge in alternate_matching}
+    difference = initial ^ alternate
+    if not difference:
+        return []
+
+    graph = nx.Graph()
+    graph.add_edges_from(difference)
+    if any(degree != 2 for _, degree in graph.degree()):
+        raise AssertionError("Symmetric difference of perfect matchings is not 2-regular")
+
+    cycles = []
+    for component in nx.connected_components(graph):
+        subgraph = graph.subgraph(component)
+        start = min(component)
+        traversals = []
+        for first in sorted(subgraph.neighbors(start)):
+            order = [start, first]
+            previous, current = start, first
+            while True:
+                following = next(
+                    neighbour for neighbour in subgraph.neighbors(current)
+                    if neighbour != previous
+                )
+                if following == start:
+                    break
+                if following in order:
+                    raise AssertionError("Symmetric-difference component is not a simple cycle")
+                order.append(following)
+                previous, current = current, following
+            if len(order) != len(component):
+                raise AssertionError("Cycle traversal did not cover its component")
+            traversals.append(tuple(order))
+
+        vertices = min(traversals)
+        initial_edges = []
+        alternate_edges = []
+        edge_types = []
+        for index, u in enumerate(vertices):
+            v = vertices[(index + 1) % len(vertices)]
+            edge = tuple(sorted((u, v)))
+            if edge in initial:
+                initial_edges.append(list(edge))
+                edge_types.append("initial")
+            elif edge in alternate:
+                alternate_edges.append(list(edge))
+                edge_types.append("alternate")
+            else:
+                raise AssertionError("Cycle edge belongs to neither matching")
+        if any(edge_types[i] == edge_types[(i + 1) % len(edge_types)]
+               for i in range(len(edge_types))):
+            raise AssertionError("Matching labels do not alternate around the cycle")
+        if len(vertices) < 4 or len(vertices) % 2:
+            raise AssertionError("Alternating cycle must have even length at least four")
+
+        cycles.append({
+            "vertices": list(vertices),
+            "length": len(vertices),
+            "initial_edges": initial_edges,
+            "alternate_edges": alternate_edges,
+            "edge_types": edge_types,
+        })
+
+    return sorted(cycles, key=lambda cycle: (cycle["length"], cycle["vertices"]))
+
+
+def matching_after_cycle_switches(initial_matching, cycles, selected_indices):
+    """Flip any chosen disjoint alternating cycles of the symmetric difference."""
+    matching = {tuple(sorted(edge)) for edge in initial_matching}
+    for index in selected_indices:
+        cycle = cycles[index]
+        matching.difference_update(
+            tuple(edge) for edge in cycle["initial_edges"]
+        )
+        matching.update(
+            tuple(edge) for edge in cycle["alternate_edges"]
+        )
+    candidate = matching_key(matching)
+    if len(candidate) != len(initial_matching):
+        raise AssertionError("Cycle switch did not preserve matching cardinality")
+    return candidate
+
+
+def local_cycle_switch_minimum(
+    H, G, initial_matching, alternate_matching, anchors
+):
+    """Find the cheapest successful subset of cycles in one successful switch."""
+    cycles = alternating_cycle_decomposition(initial_matching, alternate_matching)
+    if not cycles:
+        raise AssertionError("An alternate matching must differ from the initial matching")
+
+    subsets = []
+    for mask in range(1, 1 << len(cycles)):
+        indices = tuple(
+            index for index in range(len(cycles)) if mask & (1 << index)
+        )
+        changed_edges = sum(cycles[index]["length"] // 2 for index in indices)
+        subsets.append((changed_edges, len(indices), indices))
+    subsets.sort()
+
+    matchings_checked = 0
+    orientations_checked = 0
+    for changed_edges, _, indices in subsets:
+        candidate = matching_after_cycle_switches(
+            initial_matching, cycles, indices
+        )
+        profile = profile_one_matching(H, G, candidate, anchors, anchors)
+        matchings_checked += 1
+        orientations_checked += profile["counts"].get("orientations", 0)
+        if profile["counts"].get("original_H_ld", 0) > 0:
+            return {
+                "minimum_changed_matching_edges": changed_edges,
+                "minimum_alternating_cycles": len(indices),
+                "selected_cycle_indices": list(indices),
+                "selected_cycle_lengths": [
+                    cycles[index]["length"] for index in indices
+                ],
+                "matching": [list(edge) for edge in candidate],
+                "witness": profile["original_H_ld_witness"],
+                "submatching_candidates_checked": matchings_checked,
+                "orientation_assignments_checked": orientations_checked,
+            }
+
+    raise AssertionError(
+        "The full symmetric-difference switch should recover the known successful matching"
+    )
+
+
+def matching_switch_analysis(
+    H, G, initial_matching, alternate_matching, anchors
+):
+    """Describe the alternating cycles and the smallest successful partial switch."""
+    cycles = alternating_cycle_decomposition(initial_matching, alternate_matching)
+    initial_edges = {tuple(sorted(edge)) for edge in initial_matching}
+    alternate_edges = {tuple(sorted(edge)) for edge in alternate_matching}
+    removed = sorted(initial_edges - alternate_edges)
+    added = sorted(alternate_edges - initial_edges)
+    if len(removed) != len(added):
+        raise AssertionError("Two perfect matchings must remove and add equally many edges")
+
+    return {
+        "removed_initial_edges": [list(edge) for edge in removed],
+        "added_alternate_edges": [list(edge) for edge in added],
+        "matching_distance": len(removed),
+        "symmetric_difference_edge_count": len(removed) + len(added),
+        "alternating_cycle_count": len(cycles),
+        "alternating_cycle_lengths": [cycle["length"] for cycle in cycles],
+        "alternating_cycles": cycles,
+        "local_cycle_switch_minimum": local_cycle_switch_minimum(
+            H, G, initial_matching, alternate_matching, anchors
+        ),
+    }
+
+
 def search_alternative_matchings(
     H: nx.Graph,
     G: nx.Graph,
@@ -64,9 +220,13 @@ def search_alternative_matchings(
                 "perfect_matchings_tested_including_initial": len(tested),
                 "additional_perfect_matchings_tested": additional_matchings,
                 "additional_orientation_assignments_checked": orientations_checked,
+                "first_successful_alternate_matching_rank": additional_matchings,
                 "witness_matching": [list(edge) for edge in matching],
                 "witness": profile["original_H_ld_witness"],
                 "completion_witness": profile["completion_ld_witness"],
+                "switch_analysis": matching_switch_analysis(
+                    H, G, initial, matching, anchors
+                ),
             }
 
     return {
@@ -141,6 +301,16 @@ def main() -> int:
     totals: Counter[str] = Counter()
     per_order: dict[str, Counter[str]] = {}
     examples: dict[str, list[dict[str, object]]] = {}
+    recovery_records: list[dict[str, object]] = []
+    switch_histograms = {
+        "matching_distance": Counter(),
+        "alternating_cycle_count": Counter(),
+        "alternating_cycle_length": Counter(),
+        "first_successful_alternate_matching_rank": Counter(),
+        "locally_minimal_changed_matching_edges": Counter(),
+        "locally_minimal_alternating_cycles": Counter(),
+    }
+    per_order_switch_histograms: dict[str, dict[str, Counter[str]]] = {}
     seen_paths: set[Path] = set()
 
     for path in args.files:
@@ -185,6 +355,39 @@ def main() -> int:
                 if search["status"] == "alternate_matching_found":
                     totals["recovered_by_alternate_matching"] += 1
                     oc["recovered_by_alternate_matching"] += 1
+                    switch = search["switch_analysis"]
+                    local = switch["local_cycle_switch_minimum"]
+                    order_hist = per_order_switch_histograms.setdefault(
+                        order, {name: Counter() for name in switch_histograms}
+                    )
+                    observed = {
+                        "matching_distance": switch["matching_distance"],
+                        "alternating_cycle_count": switch["alternating_cycle_count"],
+                        "first_successful_alternate_matching_rank": search[
+                            "first_successful_alternate_matching_rank"
+                        ],
+                        "locally_minimal_changed_matching_edges": local[
+                            "minimum_changed_matching_edges"
+                        ],
+                        "locally_minimal_alternating_cycles": local[
+                            "minimum_alternating_cycles"
+                        ],
+                    }
+                    for name, value in observed.items():
+                        switch_histograms[name][str(value)] += 1
+                        order_hist[name][str(value)] += 1
+                    for length in switch["alternating_cycle_lengths"]:
+                        switch_histograms["alternating_cycle_length"][str(length)] += 1
+                        order_hist["alternating_cycle_length"][str(length)] += 1
+                    recovery_records.append({
+                        "order": result["order"],
+                        "graph6": result["graph6"],
+                        "terminals": result["terminals"],
+                        "terminal_neighbours": result["terminal_neighbours"],
+                        "initial_matching": result["initial_matching"],
+                        "initial_orientation_counts": result["initial_orientation_counts"],
+                        "search": search,
+                    })
                 elif search["status"] == "all_matchings_exhausted_no_transversal":
                     totals["exhausted_without_transversal"] += 1
                     oc["exhausted_without_transversal"] += 1
@@ -225,6 +428,31 @@ def main() -> int:
             for order, counts in sorted(per_order.items(), key=lambda item: int(item[0]))
         },
         "examples": examples,
+        "recovery_analysis": {
+            "histograms": {
+                name: dict(sorted(counter.items(), key=lambda item: int(item[0])))
+                for name, counter in switch_histograms.items()
+            },
+            "per_order_histograms": {
+                order: {
+                    name: dict(sorted(counter.items(), key=lambda item: int(item[0])))
+                    for name, counter in histograms.items()
+                }
+                for order, histograms in sorted(
+                    per_order_switch_histograms.items(),
+                    key=lambda item: int(item[0])
+                )
+            },
+            "recovery_records": recovery_records,
+            "notes": (
+                "The symmetric difference of two perfect matchings decomposes "
+                "into vertex-disjoint alternating even cycles. The local minimum "
+                "search tests every subset of the cycles in the first successful "
+                "alternate matching and reports the smallest successful partial "
+                "switch within that symmetric difference. It is not a global "
+                "minimum over all perfect matchings."
+            ),
+        },
         "search_scope": (
             "For graphs whose first deterministic core perfect matching fails, "
             "enumerate every remaining core perfect matching and every anchored "

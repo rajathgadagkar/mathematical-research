@@ -877,3 +877,20 @@ The shortest successful repair-cycle length histogram across the 756 failing mat
 Thus the shortest repair in this finite sample always replaces at most six matching edges. The aggregate and per-order counts and histograms are stored in `results/case-c-all-starting-matchings-summary.json`; the full per-graph/per-matching JSONL remains at `~/graph-census-data/case-c-all-starting-matchings.jsonl` on the machine that ran the experiment.
 
 The audit is exhaustive for every core perfect matching of the **160 recovery graphs**. It does not test all perfect matchings of the other 13,965 Case-C graphs whose first deterministic matching already worked, and it is not an arbitrary-order theorem. See `case-c-all-starting-matchings-audit.md` for the reproducer and full scope statement.
+
+
+### Case-C terminal-obstruction and MUS audit (13 December 2026)
+
+The new `case_c_terminal_obstruction_audit.py` reconstructs all terminal and alternating-4-cycle clauses from the exact matching-transversal criterion. It checked every anchored orientation for all 2,410 matchings against direct LD verification in H; the Boolean and direct predicates agreed in every case.
+
+For the 756 baseline-failing matchings, it enumerated every inclusion-minimal unsatisfiable subset (MUS). The 756 failures split into three forms:
+
+- **700 terminal-blocker cases:** the matching mates (a'=m(a)), (b'=m(b)) are adjacent, and their third neighbours (x,y) are matched to each other. The terminal clauses alone force both endpoints of (xy\in M).
+- **45 terminal-rooted-square cases:** (a'b'\in E), but (xy\notin M). The terminal clauses force (x,y); one or both sides contain an alternating square whose C4 clause is the complement of those two terminal unit clauses. There are 24 a-side-only, 13 b-side-only and eight with both squares.
+- **11 two-square cases:** (a'b'\notin E). The MUS contains two binary terminal clauses and two C4 clauses, which are all four sign patterns on the same two variables.
+
+The MUS census is: 700 cores of size 2, 53 of size 3 and 11 of size 4. There are 748 failing matchings with one MUS and eight with two. Every MUS contains both terminal clauses; the C4 clauses alone are satisfiable in all 756 cases.
+
+The input JSONL stores only the tied shortest successful switches. Among its 1,039 shortest-repair certificates, all touch the classified obstruction support. In the 700 terminal-blocker cases, every shortest repair switches at least one of (aa',bb',xy). In the 45 terminal-rooted-square cases, all shortest repairs meet a C4 clause vertex, and all 31 length-four repairs are exactly the obstructing square. The 17 certificates in the two-square class also meet a C4 clause vertex.
+
+The aggregate and per-order results are stored in `results/case-c-terminal-obstruction-summary.json`; the full obstruction classification and scope caveats are in [case-c-terminal-obstruction-classification.md](case-c-terminal-obstruction-classification.md). These are finite observations on the 756 failing matchings among the 160 recovery graphs, not an arbitrary-order theorem.

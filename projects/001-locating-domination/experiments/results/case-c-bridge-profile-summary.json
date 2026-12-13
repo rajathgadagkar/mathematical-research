@@ -63,5 +63,96 @@
     "matching_branch": "For each of the 14,116 bridgeless graphs, K=H-{s,t} has a perfect matching by Lemma 3.1 (Tutte).",
     "st_bridge_residual": "No graph in this finite Case-C census has st as a bridge. This does not prove such graphs do not exist at larger orders."
   },
-  "next_diagnostic": "For the 14,116 bridgeless cases, profile whether the cubic completion G=K+ab is twin-free, since that is a hypothesis in Foucaud-Henning's 2016 cubic matching theorem."
+  "next_diagnostic": "For the 14,116 bridgeless cases, profile whether the cubic completion G=K+ab is twin-free, since that is a hypothesis in Foucaud-Henning's 2016 cubic matching theorem.",
+  "cubic_completion_profile": {
+    "all_case_c": {
+      "count": 14125,
+      "connected": 14125,
+      "cubic": 14125,
+      "core_twin_free": 13949,
+      "core_has_twins": 176,
+      "completion_twin_free": 13653,
+      "completion_has_twins": 472,
+      "completion_triangle_free": 11375,
+      "completion_has_triangles": 2750,
+      "completion_twin_free_triangle_free": 11079
+    },
+    "bridge_class_breakdown": {
+      "bridgeless": {
+        "count": 14116,
+        "core_twin_free": 13940,
+        "core_has_twins": 176,
+        "completion_twin_free": 13647,
+        "completion_has_twins": 469,
+        "completion_triangle_free": 11372,
+        "completion_has_triangles": 2744,
+        "completion_twin_free_triangle_free": 11079
+      },
+      "other_bridge": {
+        "count": 9,
+        "all_order": 18,
+        "each_graph_has_one_bridge_distinct_from_st": true,
+        "core_twin_free": 9,
+        "completion_twin_free": 6,
+        "completion_has_twins": 3,
+        "completion_triangle_free": 3,
+        "completion_has_triangles": 6,
+        "completion_twin_free_triangle_free": 0
+      },
+      "st_bridge_with_other_bridges": 0,
+      "st_unique_bridge": 0
+    },
+    "per_order": {
+      "10": {
+        "case_c_graphs": 3,
+        "core_twin_free": 3,
+        "completion_twin_free": 3,
+        "completion_has_twins": 0,
+        "completion_triangle_free": 3,
+        "completion_has_triangles": 0,
+        "completion_twin_free_triangle_free": 3
+      },
+      "12": {
+        "case_c_graphs": 17,
+        "core_twin_free": 17,
+        "completion_twin_free": 17,
+        "completion_has_twins": 0,
+        "completion_triangle_free": 14,
+        "completion_has_triangles": 3,
+        "completion_twin_free_triangle_free": 14
+      },
+      "14": {
+        "case_c_graphs": 122,
+        "core_twin_free": 119,
+        "completion_twin_free": 116,
+        "completion_has_twins": 6,
+        "completion_triangle_free": 94,
+        "completion_has_triangles": 28,
+        "completion_twin_free_triangle_free": 91
+      },
+      "16": {
+        "case_c_graphs": 1126,
+        "core_twin_free": 1105,
+        "completion_twin_free": 1076,
+        "completion_has_twins": 50,
+        "completion_triangle_free": 878,
+        "completion_has_triangles": 248,
+        "completion_twin_free_triangle_free": 849
+      },
+      "18": {
+        "case_c_graphs": 12857,
+        "core_twin_free": 12705,
+        "completion_twin_free": 12441,
+        "completion_has_twins": 416,
+        "completion_triangle_free": 10386,
+        "completion_has_triangles": 2471,
+        "completion_twin_free_triangle_free": 10122
+      }
+    },
+    "interpretation": {
+      "cubic_theorem_eligibility": "The Foucaud-Henning 2016 theorem requires a twin-free cubic completion; triangles are permitted. Hence 13,647 bridgeless Case-C completions satisfy the graph hypotheses.",
+      "bridgeless_cubic_twin_free_fraction": "13647/14116",
+      "completion_triangle_free_is_not_a_hypothesis": "Triangle-free count is recorded but is not the cutoff for applying the cubic matching theorem."
+    }
+  }
 }

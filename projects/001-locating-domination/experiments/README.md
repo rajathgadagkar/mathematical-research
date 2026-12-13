@@ -834,3 +834,21 @@ Important fields include:
 The cycle enumerator identifies undirected cycles modulo rotation and reversal, so each simple alternating cycle is checked once. A successful cycle switch replaces exactly the matching edges on that cycle with its nonmatching edges and yields another perfect matching.
 
 A positive result establishes a one-cycle repair relative to the stored initial matching. A negative result rules out only that matching's one-cycle exchange neighbourhood; it does not rule out multi-cycle switches, other perfect matchings, or other locating-dominating constructions. Do not promote finite census evidence to an arbitrary-order theorem.
+
+
+### Completed one-cycle exchange census through order 18
+
+The one-cycle exchange audit was run on all 160 graphs whose first deterministic core perfect matching failed in the preceding all-matchings audit. For each graph, every simple alternating cycle relative to that stored initial matching was enumerated exactly once; each cycle was flipped by itself, and every anchored orientation of the resulting matching was checked directly in the original graph.
+
+All **160 of 160** graphs have a successful one-cycle repair; none is left unrepaired. The audit examined 1,716 alternating cycles, of which 1,246 single-cycle switches had at least one terminal-clean anchored LD orientation. It checked 104,532 anchored orientations in total.
+
+The shortest successful cycle-length distribution is:
+- length 4: 9 graphs;
+- length 6: 66 graphs;
+- length 8: 70 graphs;
+- length 10: 14 graphs;
+- length 12: 1 graph.
+
+Thus every tested repair replaces at most six matching edges, and 145 of 160 graphs have a repair replacing at most four matching edges (cycle length at most 8). The full aggregate, including per-order and all-successful-cycle histograms, is stored in `results/case-c-one-cycle-exchange-summary.json`.
+
+These results concern the stored deterministic starting matching for the 160 initial failures in the order-10-through-18 census. They do not establish a one-cycle repair theorem for arbitrary starting perfect matchings or arbitrary graph order.

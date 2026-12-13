@@ -69,6 +69,33 @@ For the bridgeless branch, the core K=H-{s,t} has a perfect matching by the Tutt
 
 The cubic completion G=K+ab is the next route to investigate. The matching theorem of Foucaud and Henning (2016) assumes a twin-free cubic graph. The completion may create twins even when H is twin-free, so its twin-freeness must be audited. Even when the completion is twin-free, an anchored version of the matching argument is needed to force both a,b into the locating-dominating set.
 
+
+## Case-C cubic completion update (13 December 2026)
+
+The complete Case-C census through order 18 contains 14,116 bridgeless
+graphs and nine graphs with a bridge other than st. The nine bridge-containing
+examples are settled by the strict bridge reduction. No st-bridge example
+occurs through order 18.
+
+For the 14,116 bridgeless graphs, the cubic completion G=K+ab is twin-free
+in 13,647 cases and has twins in 469. The Foucaud-Henning cubic matching
+theorem applies to the 13,647 twin-free completions; triangle-freeness is
+not required by that theorem.
+
+An anchored extension of the Foucaud-Henning matching argument is recorded
+in proofs/anchored-perfect-matching-transversal.md: for a fixed perfect
+matching of a twin-free cubic graph that avoids an anchor edge ab, there is
+a locating-dominating matching transversal containing both a,b. Small
+exhaustive regression tests cover the cube, triangular prism and Petersen
+graph.
+
+The anchored set in G may still fail to locate the two subdividing vertices
+s,t when transferred back to H. The remaining constraints require the
+matching mates of a,b to have at least two selected neighbours. Proving a
+terminal-clean anchored transversal for all 13,647 eligible completions is
+the next target. The 469 twinful completions require a distinct argument.
+The finite order-18 evidence is not an arbitrary-order theorem.
+
 ## Next research objectives
 
 1. Analyze bridgeless extremal graphs, especially those with 2-edge cuts or 2-vertex cuts.

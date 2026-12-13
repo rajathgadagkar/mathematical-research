@@ -1,0 +1,2 @@
+# Python dependencies for graph experiments and independent cross-checks
+networkx>=3.2,<4

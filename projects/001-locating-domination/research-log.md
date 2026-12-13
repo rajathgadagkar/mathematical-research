@@ -556,4 +556,17 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Every matching is checked against all anchored orientations by direct LD verification in the original graph H. For each baseline-failing matching, every simple alternating cycle is enumerated and individually switched; every anchored orientation of every switched matching is checked. The audit does not stop after the first successful switch.
 - The exceptional order-18 regression graph is exhaustively checked across all 13 core perfect matchings: five baseline successes and eight baseline failures, all eight repaired by a one-cycle switch. The fixture checks 66 alternating cycles, 30 successful switches, and shortest repair lengths 10 (six matchings) and 12 (two matchings).
 - Added three tests, a reproducible run guide, and a README entry. GitHub Actions Research checks run 214 passed, including the full Project 001 Python regression suite.
-- **Full-census status:** the 160-graph all-starting-matchings run has not yet been performed. No aggregate census conclusion is claimed. The next step is to run the command in `experiments/case-c-all-starting-matchings-audit.md` on the persistent audit JSON.
+- **Full-census status at implementation:** the 160-graph run had not yet been performed when this entry was first written. It was subsequently completed; see the next dated entry.
+
+
+## 2026-12-13 — Completed all-starting-matchings one-cycle audit
+
+- User ran `case_c_all_starting_matchings_audit.py` on the complete recovery-record input from `case_c_terminal_clean_all_matchings.py`. All 22 Project 001 Python regression tests passed before the run.
+- The input was complete: 160/160 recovery graphs were processed. The program enumerated every core perfect matching in each graph, for 2,410 perfect matchings in total.
+- Of the 2,410 matchings, 1,654 had an anchored endpoint orientation directly verified as an LD-set of H at baseline. The other 756 had no successful baseline orientation.
+- For each of the 756 failing matchings, every simple alternating cycle was enumerated, flipped individually, and every anchored orientation of each switched matching was checked directly in H. All 756 had at least one successful single-cycle repair; zero were unrepaired.
+- The audit examined 7,519 alternating cycles, of which 4,903 switches were successful. It checked 147,520 baseline orientations and 464,392 orientations after cycle switches.
+- The shortest successful repair-cycle length histogram over the 756 baseline failures is 4:116, 6:338, 8:240, 10:60, 12:2. Thus no shortest repair in the tested sample required replacing more than six matching edges.
+- Per-order PM counts and results: n=10: 4 PMs (2 baseline successes, 2 repaired failures); n=12: 8 (4, 4); n=14: 21 (13, 8); n=16: 157 (109, 48); n=18: 2,220 (1,526, 694). Every baseline failure in every order was repaired.
+- Added `experiments/results/case-c-all-starting-matchings-summary.json` with aggregate and per-order counts and cycle-length histograms. The full per-graph/per-matching JSONL remains in the user's local `~/graph-census-data/case-c-all-starting-matchings.jsonl`.
+- **Scope:** this is exhaustive for every core perfect matching of the 160 graphs that were recovered by switching away from their first deterministic matching. It does not enumerate all perfect matchings of the other 13,965 Case-C graphs whose first deterministic matching worked. It is finite evidence, not an arbitrary-order theorem.

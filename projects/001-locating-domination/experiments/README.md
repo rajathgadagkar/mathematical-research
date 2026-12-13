@@ -894,3 +894,15 @@ The MUS census is: 700 cores of size 2, 53 of size 3 and 11 of size 4. There are
 The input JSONL stores only the tied shortest successful switches. Among its 1,039 shortest-repair certificates, all touch the classified obstruction support. In the 700 terminal-blocker cases, every shortest repair switches at least one of (aa',bb',xy). In the 45 terminal-rooted-square cases, all shortest repairs meet a C4 clause vertex, and all 31 length-four repairs are exactly the obstructing square. The 17 certificates in the two-square class also meet a C4 clause vertex.
 
 The aggregate and per-order results are stored in `results/case-c-terminal-obstruction-summary.json`; the full obstruction classification and scope caveats are in [case-c-terminal-obstruction-classification.md](case-c-terminal-obstruction-classification.md). These are finite observations on the 756 failing matchings among the 160 recovery graphs, not an arbitrary-order theorem.
+
+
+### MUS-support exchange lemma
+
+The proof note [case-c-mus-support-exchange-lemma.md](../proofs/case-c-mus-support-exchange-lemma.md)
+proves a necessary condition for repairing an unsatisfiable matching:
+a new matching must change at least one matching edge incident with an
+anchor or with a raw vertex in the MUS clauses. The obstruction classifier
+now checks the full matching-edge support against every stored shortest
+repair and reports the exact support-edge switch patterns. This is a
+necessary condition only; it does not assert that every cycle hitting the
+support succeeds.

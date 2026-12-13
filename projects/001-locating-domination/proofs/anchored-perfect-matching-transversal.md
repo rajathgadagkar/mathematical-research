@@ -110,7 +110,7 @@ For bridgeless Case-C graphs whose cubic completion is twin-free, Proposition 1.
 
 The finite census through order 18 finds such a matching and transversal in every Case-C graph. The arbitrary-order existence of a **terminal-clean anchored matching transversal** remains the unresolved step.
 
-For Case-C graphs whose cubic completion has twins, Proposition 1.1 does not apply. Their finite instances are still covered by the exhaustive computational census, but they require a separate structural argument for a general proof.
+For Case-C graphs whose cubic completion has twins, Proposition 1.1 does not apply. The completed order-10-through-18 all-matching census nevertheless finds a terminal-clean matching transversal directly in H for every such finite instance, just as it does for twin-free completions. A separate structural argument is still needed to prove the arbitrary-order statement for this twinful-completion subfamily.
 
 ## References
 

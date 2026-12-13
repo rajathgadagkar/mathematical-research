@@ -480,3 +480,10 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Added experiments/results/case-c-bridge-profile-summary.json. It records the exact per-order bridge-class counts and consequences.
 - Enhanced case_c_bridge_profile.py to profile the cubic completion G=K+ab: connectedness, cubicity, twin-freeness, triangles and the pairs of twins if present. This is important because the 2016 Foucaud-Henning matching proof assumes that its cubic input graph is twin-free; the completion may acquire twins when ab is added.
 - The user has not yet run the enhanced completion-profile version. No twin-freeness count for the completed graphs is claimed yet.
+
+
+## 2026-12-13 — Case-C completion-profile regression test and next theorem target
+
+- Added experiments/tests/test_case_c_bridge_profile.py. It checks the cubic completion on a documented bridgeless order-10 Case-C graph: the completion is connected, cubic, twin-free and triangle-free.
+- Updated the experiment instructions to use the persistent ~/graph-census-data streams rather than temporary /tmp paths.
+- The next profile run will count how many of the 14,116 bridgeless Case-C graphs have a twin-free cubic completion G=K+ab. If G is twin-free, the hypotheses of Foucaud-Henning's 2016 cubic matching theorem are available, but that theorem by itself does not impose the required anchored condition a,b in D. The proof adaptation must preserve both anchored endpoints.

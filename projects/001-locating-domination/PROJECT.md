@@ -267,3 +267,48 @@ The full Project 001 test suite passed 40 tests on the audit branch. The
 implication-path script was also independently exercised on a synthetic
 255-MUS JSONL fixture with the order-16 distribution and returned 255 valid
 certificates with no anomalies.
+
+
+## Case-C binary-MUS conjecture and general 2-SAT certificate (14 December 2026)
+
+The terminal-unit implication-path pattern found in the complete order-14
+and order-16 all-matchings censuses is not the only observed obstruction.
+The existing nonadjacent-anchor-mate Type-III fixture has a four-clause
+minimal unsatisfiable core with two binary terminal clauses and two binary
+C4 clauses. These are all four sign patterns on two variables. Therefore
+the earlier formulation requiring two terminal *unit* clauses is too narrow.
+
+The general Boolean fact is the 2-SAT implication-graph criterion: an
+unsatisfiable 2-CNF has a variable x for which x and not-x are mutually
+reachable. If the 2-CNF is inclusion-minimal unsatisfiable, the two directed
+paths can be chosen so that their combined clause support contains every
+clause of the MUS. The proof is recorded in
+`proofs/case-c-2sat-mus-implication-certificate.md`.
+
+The revised candidate is the **Case-C binary-MUS conjecture**: whenever a
+fixed-matching anchored formula for a Case-C graph is unsatisfiable, every
+inclusion-minimal unsatisfiable subformula consists only of unit and binary
+clauses. A stronger observed pattern is that every MUS contains both
+terminal clauses, with any additional clauses being binary C4 clauses.
+
+Finite evidence:
+- The complete order-14 and order-16 all-matchings MUS censuses contain
+  295 MUSes; all consist of two terminal units and zero, one, or two binary
+  C4 clauses. The terminal-unit path audit verifies all 295.
+- The earlier all-starting-matchings obstruction audit covered 756
+  failing matchings among 2,410 perfect matchings of 160 recovery graphs
+  and enumerated 764 MUSes. Its three classifier branches all produce
+  binary/unit clauses, including 11 nonadjacent-anchor-mate Type-III
+  four-clause MUSes with binary terminal clauses.
+
+The datasets overlap in graph orders and are not independent samples.
+The binary-MUS conjecture remains unproved. The exact Case-C criterion
+allows C4 clauses of width three or four, so the unresolved graph-theoretic
+task is to rule such clauses out of every MUS or find a counterexample.
+
+The new generic experiment
+`experiments/case_c_mus_2sat_certificate_audit.py`
+constructs full implication graphs for all clauses in each MUS, tests
+mutual reachability of complementary literals, and checks whether the
+two paths cover the entire MUS clause set. It reports nonbinary MUSes and
+incomplete certificates rather than assuming the conjecture.

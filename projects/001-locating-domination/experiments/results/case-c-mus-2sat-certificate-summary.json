@@ -1,0 +1,85 @@
+{
+  "record_type": "case_c_mus_2sat_certificate_summary_collection",
+  "audit_date": "2026-12-14",
+  "datasets": [
+    {
+      "name": "complete_order14_order16_all_matchings_census",
+      "input_files": [
+        "case-c-all-matchings-mus-order14.jsonl",
+        "case-c-all-matchings-mus-order16.jsonl"
+      ],
+      "source_scope": {
+        "order14": {
+          "case_c_graphs": 122,
+          "perfect_matchings": 1018,
+          "baseline_failures": 40,
+          "muses": 40
+        },
+        "order16": {
+          "case_c_graphs": 1126,
+          "perfect_matchings": 12432,
+          "baseline_failures": 255,
+          "muses": 255
+        }
+      },
+      "complete_input_processed": true,
+      "muses_analysed": 295,
+      "valid_minimal_2sat_certificates": 295,
+      "muses_without_valid_minimal_2sat_certificate": 0,
+      "clause_width_histogram": {
+        "1": 590,
+        "2": 52
+      },
+      "contradiction_path_pair_total_edge_histogram": {
+        "2": 251,
+        "4": 36,
+        "6": 8
+      },
+      "status_histogram": {
+        "valid_minimal_2sat_certificate": 295
+      },
+      "anomaly_histogram": {}
+    },
+    {
+      "name": "legacy_160_recovery_graph_obstruction_sample",
+      "input_file": "case-c-terminal-obstruction.jsonl",
+      "source_scope": {
+        "recovery_graphs": 160,
+        "perfect_matchings_analysed": 2410,
+        "baseline_failures": 756,
+        "muses": 764
+      },
+      "complete_input_processed": true,
+      "muses_analysed": 764,
+      "valid_minimal_2sat_certificates": 764,
+      "muses_without_valid_minimal_2sat_certificate": 0,
+      "clause_width_histogram": {
+        "1": 1506,
+        "2": 97
+      },
+      "contradiction_path_pair_total_edge_histogram": {
+        "2": 700,
+        "4": 64
+      },
+      "status_histogram": {
+        "valid_minimal_2sat_certificate": 764
+      },
+      "anomaly_histogram": {}
+    }
+  ],
+  "combined_interpretation": {
+    "every_audited_mus_is_2cnf": true,
+    "every_audited_mus_has_contradictory_path_pair_covering_all_clauses": true,
+    "nonbinary_mus_clauses_observed": 0,
+    "important_overlap_warning": "The two input samples overlap in graph orders and may include some of the same Case-C graphs and matching records. Their MUS counts must not be added and described as a count of distinct independent instances.",
+    "scope": "These are two exhaustive finite audits of their respective input collections. They support but do not prove the Case-C binary-MUS conjecture for arbitrary Case-C graphs, arbitrary order, or all perfect matchings of all graphs."
+  },
+  "validation": {
+    "local_project_001_unittest_suite": {
+      "tests_run": 49,
+      "result": "passed"
+    },
+    "github_actions_run_247": "success",
+    "legacy_type_iii_fixture": "valid complete 2-SAT contradiction-path-pair certificate"
+  }
+}

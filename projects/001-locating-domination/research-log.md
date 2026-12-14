@@ -619,3 +619,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - This refutes the proposed single-square adjacent-anchor-mate lemma and shows that the three observed MUS types are not an exhaustive classification for arbitrary Case-C fixed matchings. The previous classification remains valid on its stated 756-matching sample.
 - Added \`proofs/case-c-adjacent-anchor-mate-obstruction-counterexample.md\` and regression fixture \`experiments/tests/test_case_c_adjacent_anchor_mate_counterexample.py\`. The new regression's three tests passed in GitHub Actions run 234 (28 Project 001 tests total).
 - Revised proof target: classify the residual C4 formula after substituting the two adjacent-case terminal units, including possible multi-square chains that force both endpoints of a matching edge. No new universal classification theorem is claimed.
+
+
+## 2026-12-14 — Case-C MUS implication-path audit completed
+
+- Added `experiments/case_c_mus_implication_path_audit.py` as an independent post-processing audit of the generic all-matchings MUS JSONL. It constructs the 2-SAT implication graph from binary C4 clauses and searches both terminal-to-complement directions.
+- The implementation does not assume a path-length bound. It reports nonbinary C4 clauses, missing paths, unexpected clause types, and paths that do not use every C4 clause in the MUS exactly once.
+- Added eight regression tests covering zero-, one-, two-, and three-edge paths; an actual signed order-16 pattern; a no-path formula; a nonbinary C4 clause; an incomplete path certificate; and JSONL parsing.
+- On the user's complete order-14 and order-16 all-matchings MUS files, the audit processed both input files completely and analysed all 295 MUSes: 40 at order 14 and 255 at order 16.
+- Every one of the 295 MUSes had a valid terminal implication-path certificate. The combined path-length histogram is 0:251, 1:36, 2:8. The counts of C4 clauses in the MUSes are exactly the same: zero:251, one:36, two:8.
+- Every C4 clause appearing in these MUSes was binary, and every path used every C4 clause exactly once. The audit reported zero nonbinary cases, zero missing paths, zero incomplete certificates, and an empty anomaly histogram.
+- The full Project 001 test suite passed all 40 tests in 0.171 seconds on the user's machine. The script had also passed a synthetic 255-MUS end-to-end exercise before the actual census files were run.
+- Added the tracked aggregate `experiments/results/case-c-mus-implication-path-summary-orders14-16.json`, the experiment note `experiments/case-c-mus-implication-path-audit.md`, and the README run guide.
+- This verifies the implication-path property for the MUSes in the complete finite order-14 and order-16 samples. It does not prove the property for arbitrary-order Case-C graphs. In particular, no maximum path length is built into the implementation.

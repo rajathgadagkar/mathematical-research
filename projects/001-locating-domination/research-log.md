@@ -632,3 +632,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - The full Project 001 test suite passed all 40 tests in 0.171 seconds on the user's machine. The script had also passed a synthetic 255-MUS end-to-end exercise before the actual census files were run.
 - Added the tracked aggregate `experiments/results/case-c-mus-implication-path-summary-orders14-16.json`, the experiment note `experiments/case-c-mus-implication-path-audit.md`, and the README run guide.
 - This verifies the implication-path property for the MUSes in the complete finite order-14 and order-16 samples. It does not prove the property for arbitrary-order Case-C graphs. In particular, no maximum path length is built into the implementation.
+
+
+## 2026-12-14 — General 2-SAT certificate and correction to the Case-C MUS conjecture
+
+- Re-examined the proposed statement that every Case-C MUS has two terminal unit clauses. The existing nonadjacent-anchor-mate Type-III regression fixture is a counterexample: its unique four-clause MUS contains two binary terminal clauses and two binary C4 clauses, realizing all four sign patterns on two Boolean variables.
+- This shows the terminal-unit implication-path formulation is only a special case. It must not be used as the general Case-C conjecture.
+- Proved the general minimal-unsatisfiable-2-SAT path-pair lemma: in any finite inclusion-minimal unsatisfiable 2-CNF, there is a variable x with paths x to not-x and not-x to x in the implication graph, and the union of the clauses used by the two paths contains every clause of the MUS. The proof is an immediate consequence of the standard 2-SAT SCC criterion and MUS minimality; it is not a new graph-theoretic theorem.
+- Added the generic script experiments/case_c_mus_2sat_certificate_audit.py. It handles unit and binary terminal clauses, builds implications from every clause in the MUS, searches contradictory path pairs, and explicitly checks full clause coverage.
+- Added regression tests including the exact pre-existing Type-III graph6/matching fixture, complementary terminal units, the one- and two-square unit-terminal cases, the all-four-sign-pattern formula, longer paths, nonbinary clauses, and incomplete clause coverage.
+- Added the proof note proofs/case-c-2sat-mus-implication-certificate.md and documentation links.
+- Revised candidate graph conjecture: every MUS of an unsatisfiable Case-C fixed-matching formula consists entirely of unit and binary clauses. A stronger observed version says every MUS contains both terminal clauses. Both remain conjectural.
+- The existing complete order-14/order-16 sample supports the revised conjecture for 295 MUSes; the earlier 756-failure obstruction sample contributes 764 MUSes, including the Type-III binary-terminal exception. The samples overlap in graph orders and must not be added as independent observations.
+- Next verification: run the generic full 2-SAT audit on the actual order-14 and order-16 files, and retain any future nonbinary MUS as a counterexample rather than suppressing it.

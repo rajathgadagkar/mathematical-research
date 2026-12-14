@@ -321,3 +321,39 @@ Type-III class. The Type-III graph/matching and legacy record parser are
 covered by regression tests; GitHub Actions Research checks runs 243, 245
 and 246 passed on the audit branch. The actual 764-record path-pair run
 remains to be executed against the local census output.
+
+
+### Completed full 2-SAT MUS certificate audits (14 December 2026)
+
+The generic 2-SAT contradiction-path-pair auditor was run on two complete
+finite input collections.
+
+**Complete generic all-matchings censuses at orders 14 and 16:**
+- 295 MUSes analysed: 40 at order 14 and 255 at order 16.
+- All 295 MUSes consist only of unit and binary clauses.
+- All 295 have a contradictory path pair whose combined clause IDs cover
+  every clause of the MUS.
+- Clause-width incidence histogram: 590 unit clauses and 52 binary clauses.
+- Total implication-edge count across the two selected paths: 2 (251 MUSes),
+  4 (36 MUSes), and 6 (8 MUSes).
+- Zero nonbinary clauses, incomplete certificates, or other anomalies.
+
+**Earlier 160-recovery-graph obstruction sample:**
+- 764 MUSes analysed across the 756 baseline-failing matchings among 2,410
+  perfect matchings of the 160 recovery graphs.
+- All 764 MUSes consist only of unit and binary clauses.
+- All 764 have a contradictory path pair covering every clause.
+- Clause-width incidence histogram: 1,506 unit clauses and 97 binary clauses.
+- Total implication-edge count across the two selected paths: 2 (700 MUSes)
+  and 4 (64 MUSes).
+- Zero nonbinary clauses, incomplete certificates, or other anomalies.
+
+The two collections overlap in graph orders and may contain some of the same
+graphs/matching records. They are recorded separately and their MUS totals
+must not be added as independent instances. The combined tracked result is
+`experiments/results/case-c-mus-2sat-certificate-summary.json`.
+
+This substantially supports the **Case-C binary-MUS conjecture** on these
+finite samples, including the non-unit-terminal Type-III cores. It remains
+unproved for arbitrary Case-C graphs and arbitrary order. In particular,
+the full all-perfect-matchings census has not been run at order 18.

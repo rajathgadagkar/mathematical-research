@@ -115,3 +115,11 @@ These data sets overlap in graph orders and should not be added as independent s
 4. If a nonbinary MUS appears, preserve its exact graph6, matching, raw C4 clauses, and clause literals as a counterexample to the binary-MUS conjecture. Do not change the program to reject or special-case it.
 
 The tracked implementation is the experiment script case_c_mus_2sat_certificate_audit.py; its output reports the contradictory variable, both paths, the implication edges, clause IDs, clause-width histogram, and whether the path pair covers every clause of the MUS.
+
+
+The audit implementation accepts two input formats: the graph-level records
+from the generic all-matchings MUS census, and the earlier terminal-obstruction
+classifier records. For the latter it reconstructs each MUS by selecting the
+indices in the stored full criterion-clause list. This permits an independent
+full 2-SAT certificate check of the 764 MUSes previously classified across
+the 160 recovery graphs, including the non-unit-terminal Type-III class.

@@ -157,6 +157,47 @@ class CaseCMusTwoSatCertificateTests(unittest.TestCase):
             result["clauses_not_used_by_selected_paths"], ["irrelevant"]
         )
 
+    def test_reads_legacy_terminal_obstruction_jsonl_and_reconstructs_type_iii_mus(self):
+        # The older classifier stores the full clause list and MUS clause indices.
+        all_clauses = [
+            clause("terminal_a", "terminal_a", (0, True), (1, True)),
+            clause("terminal_b", "terminal_b", (0, False), (1, False)),
+            clause("c4:a", "c4", (0, True), (1, False)),
+            clause("c4:b", "c4", (0, False), (1, True)),
+        ]
+        legacy_graph_record = {
+            "record_type": "case_c_terminal_obstruction_graph",
+            "order": 18,
+            "graph6": "legacy-type-iii-fixture",
+            "failures": [{
+                "matching_index": 5,
+                "matching": [[0, 1], [2, 3]],
+                "criterion_clauses": all_clauses,
+                "muses": [{
+                    "size": 4,
+                    "clause_indices": [0, 1, 2, 3],
+                    "clause_ids": ["terminal_a", "terminal_b", "c4:a", "c4:b"],
+                }],
+            }],
+        }
+
+        with tempfile.TemporaryDirectory() as directory:
+            legacy_path = Path(directory) / "legacy.jsonl"
+            legacy_path.write_text(json.dumps(legacy_graph_record) + "\n", encoding="utf-8")
+            records = list(iter_mus_records(legacy_path))
+
+        self.assertEqual(len(records), 1)
+        metadata, parsed_mus = records[0]
+        self.assertEqual(metadata["source_format"], "case_c_terminal_obstruction_graph")
+        self.assertEqual(metadata["matching_index"], 5)
+        self.assertEqual(len(parsed_mus["clauses"]), 4)
+
+        result = analyse_mus(parsed_mus, metadata)
+        self.assertTrue(result["certificate_complete"])
+        self.assertEqual(
+            set(result["clauses_used_by_both_paths"]),
+            {"terminal_a", "terminal_b", "c4:a", "c4:b"},
+        )
     def test_reads_graph_jsonl_and_ignores_summary_record(self):
         mus = {
             "size": 2,

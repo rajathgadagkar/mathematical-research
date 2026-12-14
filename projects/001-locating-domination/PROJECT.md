@@ -229,3 +229,41 @@ support sets reduce to ({aa',bb',xy}),
 ({aa',bb',xx',yy'}), and ({aa',bb',e,f}), respectively. This
 lemma narrows the exchange problem but does not prove that a suitable
 support-intersecting cycle exists or repairs the full formula.
+
+
+## Case-C MUS terminal implication-path census (14 December 2026)
+
+The generic implication-path audit was run on the complete order-14 and
+order-16 all-perfect-matchings MUS JSONL outputs. It analysed all 295 MUSes:
+40 from order 14 and 255 from order 16. Every MUS had exactly one terminal-a
+unit clause, one terminal-b unit clause, and zero, one, or two binary C4
+clauses. In every case, the 2-SAT implication graph contains a path from one
+terminal-forced literal to the complement of the other terminal literal.
+Every path uses every C4 clause in the MUS exactly once.
+
+The combined path-length histogram is:
+
+| C4 clauses in the MUS | Implication-path length | MUS count |
+|---:|---:|---:|
+| 0 | 0 | 251 |
+| 1 | 1 | 36 |
+| 2 | 2 | 8 |
+| **Total** | | **295** |
+
+There were zero nonbinary C4 clauses inside these MUSes, zero missing paths,
+zero incomplete path certificates, and zero other anomalies. The order-14
+and order-16 input streams were both processed completely. The tracked
+aggregate is
+`experiments/results/case-c-mus-implication-path-summary-orders14-16.json`.
+
+This is exhaustive finite evidence for the implication-path property on all
+MUSes found by the generic all-matchings census at orders 14 and 16. It does
+not prove the property for arbitrary Case-C graphs or arbitrary order. The
+audit implementation accepts paths of arbitrary length and reports
+nonbinary clauses, missing paths, and incomplete certificates rather than
+assuming the observed zero/one/two-edge pattern.
+
+The full Project 001 test suite passed 40 tests on the audit branch. The
+implication-path script was also independently exercised on a synthetic
+255-MUS JSONL fixture with the order-16 distribution and returned 255 valid
+certificates with no anomalies.

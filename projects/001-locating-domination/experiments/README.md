@@ -1090,3 +1090,34 @@ The Type-III graph and matching are tested directly in
 the terminal-unit path pattern is only a special case of a general
 contradictory strongly connected component. The new audit accepts binary
 terminal clauses and does not assume that either terminal clause is a unit.
+
+
+The reader accepts both the newer graph-level generic MUS records and the
+older graph-level terminal-obstruction classifier records. To audit the
+earlier 160-recovery-graph sample, first regenerate its clause-indexed MUS
+output:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_terminal_obstruction_audit.py \\
+  --input ~/graph-census-data/case-c-all-starting-matchings.jsonl \\
+  > ~/graph-census-data/case-c-terminal-obstruction.jsonl
+\`\`\`
+
+Then audit all recorded MUSes:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_2sat_certificate_audit.py \\
+  --files ~/graph-census-data/case-c-terminal-obstruction.jsonl \\
+  > ~/graph-census-data/case-c-mus-2sat-certificates-160-recovery-graphs.jsonl
+
+tail -n 1 ~/graph-census-data/case-c-mus-2sat-certificates-160-recovery-graphs.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The earlier obstruction audit enumerated 764 MUSes across 756 failing
+matchings (eight failures have two MUSes). The full 2-SAT audit should test
+whether all 764 are 2-CNF and whether their contradictory path pairs cover
+every clause. It includes the nonadjacent-anchor-mate Type-III cores, where
+both terminal clauses are binary rather than units.

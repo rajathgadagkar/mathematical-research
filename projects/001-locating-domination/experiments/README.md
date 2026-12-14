@@ -1121,3 +1121,39 @@ matchings (eight failures have two MUSes). The full 2-SAT audit should test
 whether all 764 are 2-CNF and whether their contradictory path pairs cover
 every clause. It includes the nonadjacent-anchor-mate Type-III cores, where
 both terminal clauses are binary rather than units.
+
+
+#### Completed full 2-SAT audits of the order-14/16 census and legacy recovery sample
+
+The full-MUS 2-SAT auditor was run on the complete generic all-matchings
+MUS files for orders 14 and 16:
+
+- 295 MUSes analysed, all 295 with complete contradictory path-pair
+  certificates.
+- Every MUS clause has width one or two.
+- Clause-width incidences: 590 unit, 52 binary.
+- Total selected path-pair implication-edge counts: 2:251, 4:36, 6:8.
+- No nonbinary clauses, missing SCC contradiction pairs, incomplete clause
+  coverage or other anomalies.
+
+The auditor was also run on the legacy terminal-obstruction output for the
+160 recovery graphs:
+
+- 764 MUSes analysed across 756 failing matchings among 2,410 perfect
+  matchings.
+- All 764 have complete contradictory path-pair certificates and only
+  unit/binary clauses.
+- Clause-width incidences: 1,506 unit, 97 binary.
+- Total selected path-pair implication-edge counts: 2:700, 4:64.
+- No anomalies.
+
+The two data collections overlap and must not be added as independent
+samples. The tracked machine-readable summary is
+\`results/case-c-mus-2sat-certificate-summary.json\`. The user's full
+Project 001 test run passed 49 tests, and GitHub Actions Research checks
+run 247 passed.
+
+These are exhaustive checks of the MUS records in the two stated input
+collections. They support but do not prove the Case-C binary-MUS conjecture
+for arbitrary order. The complete all-perfect-matchings census at order 18
+has not yet been run.

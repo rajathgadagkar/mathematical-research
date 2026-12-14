@@ -312,3 +312,12 @@ constructs full implication graphs for all clauses in each MUS, tests
 mutual reachability of complementary literals, and checks whether the
 two paths cover the entire MUS clause set. It reports nonbinary MUSes and
 incomplete certificates rather than assuming the conjecture.
+
+
+The generic 2-SAT auditor also accepts the earlier clause-indexed
+terminal-obstruction JSONL format. This enables an independent check of all
+764 MUSes from the 160-recovery-graph sample, including the non-unit-terminal
+Type-III class. The Type-III graph/matching and legacy record parser are
+covered by regression tests; GitHub Actions Research checks runs 243, 245
+and 246 passed on the audit branch. The actual 764-record path-pair run
+remains to be executed against the local census output.

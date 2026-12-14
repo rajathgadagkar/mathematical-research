@@ -977,3 +977,45 @@ that cap, the script stops with an explicit error rather than silently
 truncating the MUS list. Record the maximum clause count in the aggregate
 summary. This experiment is finite-order evidence, not an arbitrary-order
 classification theorem.
+
+
+### Case-C MUS implication-path audit
+
+The separate \`case_c_mus_implication_path_audit.py\` experiment analyses the
+MUS records emitted by \`case_c_all_matchings_mus_audit.py\`. It constructs
+the standard 2-SAT implication graph from every binary C4 clause and searches
+both directions between the terminal unit literals and the complements of
+the opposite terminal literals.
+
+The audit does not assume the implication-path conjecture or cap the path
+length. It reports nonbinary C4 clauses, missing paths, and paths that fail
+to use every C4 clause in a MUS. Each certificate preserves the literals,
+directed implications, C4 clause IDs, matching, and graph6 record.
+
+See [case-c-mus-implication-path-audit.md](case-c-mus-implication-path-audit.md)
+for the Boolean convention, output schema, scope, and regression coverage.
+
+Run on the order-14 and order-16 all-matchings MUS JSONL outputs:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_implication_path_audit.py \\
+  --files \\
+  ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  ~/graph-census-data/case-c-all-matchings-mus-order16.jsonl \\
+  > ~/graph-census-data/case-c-mus-implication-path-orders14-16.jsonl
+\`\`\`
+
+Inspect the aggregate summary with:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-mus-implication-path-orders14-16.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The finite order-14 and order-16 samples previously showed 295 failing
+matchings in total, with 251 terminal-only MUSes, 36 one-C4 MUSes and eight
+two-C4 MUSes. A separate implication-graph check found a complete path
+certificate for every one of the 255 order-16 MUSes. These are finite
+observations, not an arbitrary-order theorem; the new audit is intended to
+make the check reproducible and to expose future counterexamples.

@@ -1019,3 +1019,28 @@ two-C4 MUSes. A separate implication-graph check found a complete path
 certificate for every one of the 255 order-16 MUSes. These are finite
 observations, not an arbitrary-order theorem; the new audit is intended to
 make the check reproducible and to expose future counterexamples.
+
+
+#### Completed order-14 and order-16 implication-path audit (14 December 2026)
+
+The new implication-path audit was run on the complete order-14 and order-16
+all-matchings MUS JSONL files. Both files were processed completely. It
+analysed 295 MUSes and found 295 valid implication-path certificates, with
+zero anomalies.
+
+| C4 clauses in the MUS | Path length | MUS count |
+|---:|---:|---:|
+| 0 | 0 | 251 |
+| 1 | 1 | 36 |
+| 2 | 2 | 8 |
+| **Total** | | **295** |
+
+All C4 clauses in these MUSes were binary, and each selected path used every
+C4 clause exactly once. The tracked aggregate is
+`results/case-c-mus-implication-path-summary-orders14-16.json`.
+The user's full Project 001 test run passed all 40 tests.
+
+This completes the finite implication-path audit for orders 14 and 16. It is
+not an arbitrary-order proof. The implementation deliberately supports longer
+paths and reports anomalies instead of treating the observed maximum length
+of two as a theorem.

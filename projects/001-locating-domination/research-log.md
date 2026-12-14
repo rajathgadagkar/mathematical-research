@@ -645,3 +645,9 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Revised candidate graph conjecture: every MUS of an unsatisfiable Case-C fixed-matching formula consists entirely of unit and binary clauses. A stronger observed version says every MUS contains both terminal clauses. Both remain conjectural.
 - The existing complete order-14/order-16 sample supports the revised conjecture for 295 MUSes; the earlier 756-failure obstruction sample contributes 764 MUSes, including the Type-III binary-terminal exception. The samples overlap in graph orders and must not be added as independent observations.
 - Next verification: run the generic full 2-SAT audit on the actual order-14 and order-16 files, and retain any future nonbinary MUS as a counterexample rather than suppressing it.
+
+
+- Extended the 2-SAT audit reader to accept the legacy case_c_terminal_obstruction_graph JSONL format as well as the generic all-matchings MUS format. It reconstructs each legacy MUS by selecting its clause_indices from the exact stored criterion_clauses, so the previous 764-MUS sample can be independently checked without rerunning graph construction inside the 2-SAT auditor.
+- Added a regression that parses a legacy Type-III four-clause record and verifies full contradictory-path-pair coverage.
+- GitHub Actions Research checks runs 243, 245 and 246 passed on this PR branch, including the exact Type-III graph/matching regression and legacy JSONL reconstruction test.
+- The next machine-data checks are to run the auditor on the order-14/order-16 generic MUS files (295 MUSes) and on a regenerated legacy obstruction JSONL (764 MUSes).

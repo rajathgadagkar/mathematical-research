@@ -1,0 +1,74 @@
+{
+  "record_type": "case_c_mus_implication_path_summary",
+  "audit_date": "2026-12-14",
+  "input_censuses": [
+    {
+      "order": 14,
+      "source": "case-c-all-matchings-mus-order14.jsonl",
+      "complete_case_c_input_processed": true,
+      "case_c_graphs": 122,
+      "perfect_matchings": 1018,
+      "baseline_successes": 978,
+      "baseline_failures": 40,
+      "muses": 40,
+      "mus_size_histogram": {
+        "2": 32,
+        "3": 6,
+        "4": 2
+      }
+    },
+    {
+      "order": 16,
+      "source": "case-c-all-matchings-mus-order16.jsonl",
+      "complete_case_c_input_processed": true,
+      "case_c_graphs": 1126,
+      "perfect_matchings": 12432,
+      "baseline_successes": 12177,
+      "baseline_failures": 255,
+      "muses": 255,
+      "mus_size_histogram": {
+        "2": 219,
+        "3": 30,
+        "4": 6
+      }
+    }
+  ],
+  "combined": {
+    "case_c_graphs": 1248,
+    "perfect_matchings": 13450,
+    "baseline_successes": 13155,
+    "baseline_failures": 295,
+    "muses_analysed": 295,
+    "muses_without_valid_path_certificate": 0,
+    "valid_implication_path_certificates": 295,
+    "path_length_histogram": {
+      "0": 251,
+      "1": 36,
+      "2": 8
+    },
+    "c4_clause_count_histogram": {
+      "0": 251,
+      "1": 36,
+      "2": 8
+    },
+    "c4_count_by_path_length_histogram": {
+      "c4=0;path=0": 251,
+      "c4=1;path=1": 36,
+      "c4=2;path=2": 8
+    },
+    "all_mus_c4_clauses_binary": true,
+    "path_uses_all_c4_clauses_count": 295,
+    "all_c4_clauses_used_once_count": 295,
+    "anomaly_histogram": {},
+    "status_histogram": {
+      "valid_implication_path": 295
+    }
+  },
+  "validation": {
+    "full_project_001_unittest_suite": "passed",
+    "tests_run": 40,
+    "duration_seconds": 0.171,
+    "synthetic_order16_distribution_test": "255 of 255 valid certificates; zero anomalies"
+  },
+  "scope": "Complete finite audits for every Case-C graph in the order-14 and order-16 input streams, every core perfect matching of each processed graph, and every MUS recorded by the generic all-matchings MUS census. This verifies the implication-path property only for these finite samples; it is not an arbitrary-order theorem."
+}

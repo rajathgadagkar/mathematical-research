@@ -977,3 +977,70 @@ that cap, the script stops with an explicit error rather than silently
 truncating the MUS list. Record the maximum clause count in the aggregate
 summary. This experiment is finite-order evidence, not an arbitrary-order
 classification theorem.
+
+
+### Case-C MUS implication-path audit
+
+The separate \`case_c_mus_implication_path_audit.py\` experiment analyses the
+MUS records emitted by \`case_c_all_matchings_mus_audit.py\`. It constructs
+the standard 2-SAT implication graph from every binary C4 clause and searches
+both directions between the terminal unit literals and the complements of
+the opposite terminal literals.
+
+The audit does not assume the implication-path conjecture or cap the path
+length. It reports nonbinary C4 clauses, missing paths, and paths that fail
+to use every C4 clause in a MUS. Each certificate preserves the literals,
+directed implications, C4 clause IDs, matching, and graph6 record.
+
+See [case-c-mus-implication-path-audit.md](case-c-mus-implication-path-audit.md)
+for the Boolean convention, output schema, scope, and regression coverage.
+
+Run on the order-14 and order-16 all-matchings MUS JSONL outputs:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_implication_path_audit.py \\
+  --files \\
+  ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  ~/graph-census-data/case-c-all-matchings-mus-order16.jsonl \\
+  > ~/graph-census-data/case-c-mus-implication-path-orders14-16.jsonl
+\`\`\`
+
+Inspect the aggregate summary with:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-mus-implication-path-orders14-16.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The finite order-14 and order-16 samples previously showed 295 failing
+matchings in total, with 251 terminal-only MUSes, 36 one-C4 MUSes and eight
+two-C4 MUSes. A separate implication-graph check found a complete path
+certificate for every one of the 255 order-16 MUSes. These are finite
+observations, not an arbitrary-order theorem; the new audit is intended to
+make the check reproducible and to expose future counterexamples.
+
+
+#### Completed order-14 and order-16 implication-path audit (14 December 2026)
+
+The new implication-path audit was run on the complete order-14 and order-16
+all-matchings MUS JSONL files. Both files were processed completely. It
+analysed 295 MUSes and found 295 valid implication-path certificates, with
+zero anomalies.
+
+| C4 clauses in the MUS | Path length | MUS count |
+|---:|---:|---:|
+| 0 | 0 | 251 |
+| 1 | 1 | 36 |
+| 2 | 2 | 8 |
+| **Total** | | **295** |
+
+All C4 clauses in these MUSes were binary, and each selected path used every
+C4 clause exactly once. The tracked aggregate is
+`results/case-c-mus-implication-path-summary-orders14-16.json`.
+The user's full Project 001 test run passed all 40 tests.
+
+This completes the finite implication-path audit for orders 14 and 16. It is
+not an arbitrary-order proof. The implementation deliberately supports longer
+paths and reports anomalies instead of treating the observed maximum length
+of two as a theorem.

@@ -1044,3 +1044,49 @@ This completes the finite implication-path audit for orders 14 and 16. It is
 not an arbitrary-order proof. The implementation deliberately supports longer
 paths and reports anomalies instead of treating the observed maximum length
 of two as a theorem.
+
+
+### Full 2-SAT contradiction-cycle audit for Case-C MUSes
+
+The terminal-unit implication-path audit covers the common order-14/order-16
+pattern, but it is not general enough for every observed Case-C obstruction.
+The existing nonadjacent-anchor-mate Type-III regression fixture has two
+binary terminal clauses and two binary C4 clauses. Its four clauses are all
+four sign patterns on two variables, so the terminal clauses are not units.
+
+The separate script
+\`case_c_mus_2sat_certificate_audit.py\` handles the full 2-SAT setting.
+It converts every unit clause \`l\` to the implication \`not-l -> l\`, and
+every binary clause \`l1 OR l2\` to the standard two implications. It then
+searches for a variable x with paths \`x -> not-x\` and \`not-x -> x\`.
+The union of the clause IDs on these paths must cover every clause in the
+MUS. Nonbinary clauses and incomplete certificates are reported.
+
+See [case-c-2sat-mus-implication-certificate.md](../proofs/case-c-2sat-mus-implication-certificate.md)
+for the proof of the general minimal-unsatisfiable-2-SAT path-pair lemma,
+the Type-III counterexample to the terminal-unit-only formulation, and the
+revised Case-C binary-MUS conjecture.
+
+Run this audit on the complete order-14 and order-16 all-matchings MUS files:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_2sat_certificate_audit.py \\
+  --files \\
+  ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  ~/graph-census-data/case-c-all-matchings-mus-order16.jsonl \\
+  > ~/graph-census-data/case-c-mus-2sat-certificates-orders14-16.jsonl
+\`\`\`
+
+Inspect the final aggregate:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-mus-2sat-certificates-orders14-16.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The Type-III graph and matching are tested directly in
+\`tests/test_case_c_mus_2sat_certificate_audit.py\`. This matters because
+the terminal-unit path pattern is only a special case of a general
+contradictory strongly connected component. The new audit accepts binary
+terminal clauses and does not assume that either terminal clause is a unit.

@@ -272,7 +272,7 @@ def analyse_mus(
 
 
 def iter_mus_records(path: Path):
-    """Yield all MUSes from graph-level generic all-matchings JSONL."""
+    """Yield MUSes from generic all-matchings or terminal-obstruction JSONL."""
     with path.open("r", encoding="utf-8") as stream:
         for line_number, raw in enumerate(stream, 1):
             if not raw.strip():
@@ -282,27 +282,71 @@ def iter_mus_records(path: Path):
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{line_number}: invalid JSON: {exc}") from exc
 
-            if (
-                not isinstance(record, dict)
-                or record.get("record_type") != "case_c_all_matchings_mus_graph"
-            ):
+            if not isinstance(record, dict):
                 continue
 
-            graph_metadata = {
-                "order": record.get("order"),
-                "graph6": record.get("graph6"),
-                "terminals": record.get("terminals"),
-                "anchors": record.get("terminal_neighbours"),
-            }
-            for matching_result in record.get("matching_results", []):
-                matching_metadata = {
-                    **graph_metadata,
-                    "matching_index": matching_result.get("matching_index"),
-                    "matching": matching_result.get("matching"),
-                    "anchor_mates": matching_result.get("anchor_mates"),
+            record_type = record.get("record_type")
+            if record_type == "case_c_all_matchings_mus_graph":
+                graph_metadata = {
+                    "source_format": record_type,
+                    "order": record.get("order"),
+                    "graph6": record.get("graph6"),
+                    "terminals": record.get("terminals"),
+                    "anchors": record.get("terminal_neighbours"),
                 }
-                for mus_index, mus in enumerate(matching_result.get("muses", [])):
-                    yield matching_metadata | {"mus_index": mus_index}, mus
+                for matching_result in record.get("matching_results", []):
+                    matching_metadata = {
+                        **graph_metadata,
+                        "matching_index": matching_result.get("matching_index"),
+                        "matching": matching_result.get("matching"),
+                        "anchor_mates": matching_result.get("anchor_mates"),
+                    }
+                    for mus_index, mus in enumerate(matching_result.get("muses", [])):
+                        yield matching_metadata | {"mus_index": mus_index}, mus
+
+            elif record_type == "case_c_terminal_obstruction_graph":
+                # The earlier classifier stores the full criterion clause list
+                # once per failed matching and gives each MUS as clause indices.
+                graph_metadata = {
+                    "source_format": record_type,
+                    "order": record.get("order"),
+                    "graph6": record.get("graph6"),
+                }
+                for failure_index, failure in enumerate(record.get("failures", [])):
+                    all_clauses = failure.get("criterion_clauses", [])
+                    matching_metadata = {
+                        **graph_metadata,
+                        "failure_index": failure_index,
+                        "matching_index": failure.get("matching_index"),
+                        "matching": failure.get("matching"),
+                        "anchor_mates": failure.get("anchor_mates"),
+                    }
+                    for mus_index, mus_profile in enumerate(failure.get("muses", [])):
+                        indices = mus_profile.get("clause_indices")
+                        if not isinstance(indices, list):
+                            raise ValueError(
+                                f"{path}:{line_number}: legacy MUS has no clause_indices"
+                            )
+                        if any(
+                            isinstance(index, bool)
+                            or not isinstance(index, int)
+                            or index < 0
+                            or index >= len(all_clauses)
+                            for index in indices
+                        ):
+                            raise ValueError(
+                                f"{path}:{line_number}: legacy MUS clause index is out of range"
+                            )
+                        selected_clauses = [all_clauses[index] for index in indices]
+                        reconstructed = {
+                            "size": mus_profile.get("size", len(indices)),
+                            "clause_ids": mus_profile.get(
+                                "clause_ids",
+                                [clause.get("id") for clause in selected_clauses],
+                            ),
+                            "clauses": selected_clauses,
+                        }
+                        yield matching_metadata | {"mus_index": mus_index}, reconstructed
 
 
 def build_summary(records: list[dict[str, Any]], input_files: list[str]) -> dict[str, Any]:

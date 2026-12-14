@@ -651,3 +651,16 @@ Run the corrected profiler and inspect `invalid_configuration_pairs`, `cross_com
 - Added a regression that parses a legacy Type-III four-clause record and verifies full contradictory-path-pair coverage.
 - GitHub Actions Research checks runs 243, 245 and 246 passed on this PR branch, including the exact Type-III graph/matching regression and legacy JSONL reconstruction test.
 - The next machine-data checks are to run the auditor on the order-14/order-16 generic MUS files (295 MUSes) and on a regenerated legacy obstruction JSONL (764 MUSes).
+
+
+## 2026-12-14 — Full 2-SAT MUS certificate audits completed
+
+- Ran `case_c_mus_2sat_certificate_audit.py` on the complete order-14 and order-16 generic all-matchings MUS JSONL files. Both inputs report complete processing.
+- The audit analysed 295 MUSes (40 at order 14 and 255 at order 16). All 295 were 2-CNF and all 295 had contradictory implication paths x to not-x and not-x to x whose combined clause IDs cover every MUS clause. No nonbinary clauses or anomalies occurred.
+- The clause-width incidence histogram for this data is 590 unit and 52 binary clause occurrences. The total number of directed implication edges in the selected path pair is 2 for 251 MUSes, 4 for 36, and 6 for eight.
+- Regenerated the earlier terminal-obstruction JSONL from the all-starting-matchings input for the 160 recovery graphs and ran the same generic auditor. It processed all 764 MUSes from 756 failing matchings among 2,410 perfect matchings.
+- All 764 legacy-sample MUSes were also 2-CNF and had complete contradictory path-pair certificates. No nonbinary clauses or anomalies occurred. Clause-width incidences: 1,506 unit and 97 binary. Total path-pair implication-edge counts: 2 for 700 MUSes and 4 for 64.
+- The two audited collections overlap in graph orders and may overlap in graph/matching records. Their counts are reported separately, not summed as independent samples.
+- Added `experiments/results/case-c-mus-2sat-certificate-summary.json` with both datasets, histograms, validation and scope limitations.
+- User's full local Project 001 suite passed 49 tests. GitHub Actions Research checks run 247 passed after adding legacy input support.
+- These results strongly support the Case-C binary-MUS conjecture for the audited finite samples, including non-unit-terminal Type-III cores. They do not prove it for arbitrary order or every possible Case-C graph/matching. The complete all-perfect-matchings MUS census at order 18 remains unperformed.

@@ -1044,3 +1044,116 @@ This completes the finite implication-path audit for orders 14 and 16. It is
 not an arbitrary-order proof. The implementation deliberately supports longer
 paths and reports anomalies instead of treating the observed maximum length
 of two as a theorem.
+
+
+### Full 2-SAT contradiction-cycle audit for Case-C MUSes
+
+The terminal-unit implication-path audit covers the common order-14/order-16
+pattern, but it is not general enough for every observed Case-C obstruction.
+The existing nonadjacent-anchor-mate Type-III regression fixture has two
+binary terminal clauses and two binary C4 clauses. Its four clauses are all
+four sign patterns on two variables, so the terminal clauses are not units.
+
+The separate script
+\`case_c_mus_2sat_certificate_audit.py\` handles the full 2-SAT setting.
+It converts every unit clause \`l\` to the implication \`not-l -> l\`, and
+every binary clause \`l1 OR l2\` to the standard two implications. It then
+searches for a variable x with paths \`x -> not-x\` and \`not-x -> x\`.
+The union of the clause IDs on these paths must cover every clause in the
+MUS. Nonbinary clauses and incomplete certificates are reported.
+
+See [case-c-2sat-mus-implication-certificate.md](../proofs/case-c-2sat-mus-implication-certificate.md)
+for the proof of the general minimal-unsatisfiable-2-SAT path-pair lemma,
+the Type-III counterexample to the terminal-unit-only formulation, and the
+revised Case-C binary-MUS conjecture.
+
+Run this audit on the complete order-14 and order-16 all-matchings MUS files:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_2sat_certificate_audit.py \\
+  --files \\
+  ~/graph-census-data/case-c-all-matchings-mus-order14.jsonl \\
+  ~/graph-census-data/case-c-all-matchings-mus-order16.jsonl \\
+  > ~/graph-census-data/case-c-mus-2sat-certificates-orders14-16.jsonl
+\`\`\`
+
+Inspect the final aggregate:
+
+\`\`\`bash
+tail -n 1 ~/graph-census-data/case-c-mus-2sat-certificates-orders14-16.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The Type-III graph and matching are tested directly in
+\`tests/test_case_c_mus_2sat_certificate_audit.py\`. This matters because
+the terminal-unit path pattern is only a special case of a general
+contradictory strongly connected component. The new audit accepts binary
+terminal clauses and does not assume that either terminal clause is a unit.
+
+
+The reader accepts both the newer graph-level generic MUS records and the
+older graph-level terminal-obstruction classifier records. To audit the
+earlier 160-recovery-graph sample, first regenerate its clause-indexed MUS
+output:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_terminal_obstruction_audit.py \\
+  --input ~/graph-census-data/case-c-all-starting-matchings.jsonl \\
+  > ~/graph-census-data/case-c-terminal-obstruction.jsonl
+\`\`\`
+
+Then audit all recorded MUSes:
+
+\`\`\`bash
+.venv/bin/python \\
+  projects/001-locating-domination/experiments/case_c_mus_2sat_certificate_audit.py \\
+  --files ~/graph-census-data/case-c-terminal-obstruction.jsonl \\
+  > ~/graph-census-data/case-c-mus-2sat-certificates-160-recovery-graphs.jsonl
+
+tail -n 1 ~/graph-census-data/case-c-mus-2sat-certificates-160-recovery-graphs.jsonl \\
+  | .venv/bin/python -m json.tool
+\`\`\`
+
+The earlier obstruction audit enumerated 764 MUSes across 756 failing
+matchings (eight failures have two MUSes). The full 2-SAT audit should test
+whether all 764 are 2-CNF and whether their contradictory path pairs cover
+every clause. It includes the nonadjacent-anchor-mate Type-III cores, where
+both terminal clauses are binary rather than units.
+
+
+#### Completed full 2-SAT audits of the order-14/16 census and legacy recovery sample
+
+The full-MUS 2-SAT auditor was run on the complete generic all-matchings
+MUS files for orders 14 and 16:
+
+- 295 MUSes analysed, all 295 with complete contradictory path-pair
+  certificates.
+- Every MUS clause has width one or two.
+- Clause-width incidences: 590 unit, 52 binary.
+- Total selected path-pair implication-edge counts: 2:251, 4:36, 6:8.
+- No nonbinary clauses, missing SCC contradiction pairs, incomplete clause
+  coverage or other anomalies.
+
+The auditor was also run on the legacy terminal-obstruction output for the
+160 recovery graphs:
+
+- 764 MUSes analysed across 756 failing matchings among 2,410 perfect
+  matchings.
+- All 764 have complete contradictory path-pair certificates and only
+  unit/binary clauses.
+- Clause-width incidences: 1,506 unit, 97 binary.
+- Total selected path-pair implication-edge counts: 2:700, 4:64.
+- No anomalies.
+
+The two data collections overlap and must not be added as independent
+samples. The tracked machine-readable summary is
+\`results/case-c-mus-2sat-certificate-summary.json\`. The user's full
+Project 001 test run passed 49 tests, and GitHub Actions Research checks
+run 247 passed.
+
+These are exhaustive checks of the MUS records in the two stated input
+collections. They support but do not prove the Case-C binary-MUS conjecture
+for arbitrary order. The complete all-perfect-matchings census at order 18
+has not yet been run.

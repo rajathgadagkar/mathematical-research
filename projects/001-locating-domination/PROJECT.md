@@ -267,3 +267,93 @@ The full Project 001 test suite passed 40 tests on the audit branch. The
 implication-path script was also independently exercised on a synthetic
 255-MUS JSONL fixture with the order-16 distribution and returned 255 valid
 certificates with no anomalies.
+
+
+## Case-C binary-MUS conjecture and general 2-SAT certificate (14 December 2026)
+
+The terminal-unit implication-path pattern found in the complete order-14
+and order-16 all-matchings censuses is not the only observed obstruction.
+The existing nonadjacent-anchor-mate Type-III fixture has a four-clause
+minimal unsatisfiable core with two binary terminal clauses and two binary
+C4 clauses. These are all four sign patterns on two variables. Therefore
+the earlier formulation requiring two terminal *unit* clauses is too narrow.
+
+The general Boolean fact is the 2-SAT implication-graph criterion: an
+unsatisfiable 2-CNF has a variable x for which x and not-x are mutually
+reachable. If the 2-CNF is inclusion-minimal unsatisfiable, the two directed
+paths can be chosen so that their combined clause support contains every
+clause of the MUS. The proof is recorded in
+`proofs/case-c-2sat-mus-implication-certificate.md`.
+
+The revised candidate is the **Case-C binary-MUS conjecture**: whenever a
+fixed-matching anchored formula for a Case-C graph is unsatisfiable, every
+inclusion-minimal unsatisfiable subformula consists only of unit and binary
+clauses. A stronger observed pattern is that every MUS contains both
+terminal clauses, with any additional clauses being binary C4 clauses.
+
+Finite evidence:
+- The complete order-14 and order-16 all-matchings MUS censuses contain
+  295 MUSes; all consist of two terminal units and zero, one, or two binary
+  C4 clauses. The terminal-unit path audit verifies all 295.
+- The earlier all-starting-matchings obstruction audit covered 756
+  failing matchings among 2,410 perfect matchings of 160 recovery graphs
+  and enumerated 764 MUSes. Its three classifier branches all produce
+  binary/unit clauses, including 11 nonadjacent-anchor-mate Type-III
+  four-clause MUSes with binary terminal clauses.
+
+The datasets overlap in graph orders and are not independent samples.
+The binary-MUS conjecture remains unproved. The exact Case-C criterion
+allows C4 clauses of width three or four, so the unresolved graph-theoretic
+task is to rule such clauses out of every MUS or find a counterexample.
+
+The new generic experiment
+`experiments/case_c_mus_2sat_certificate_audit.py`
+constructs full implication graphs for all clauses in each MUS, tests
+mutual reachability of complementary literals, and checks whether the
+two paths cover the entire MUS clause set. It reports nonbinary MUSes and
+incomplete certificates rather than assuming the conjecture.
+
+
+The generic 2-SAT auditor also accepts the earlier clause-indexed
+terminal-obstruction JSONL format. This enables an independent check of all
+764 MUSes from the 160-recovery-graph sample, including the non-unit-terminal
+Type-III class. The Type-III graph/matching and legacy record parser are
+covered by regression tests; GitHub Actions Research checks runs 243, 245
+and 246 passed on the audit branch. The actual 764-record path-pair run
+remains to be executed against the local census output.
+
+
+### Completed full 2-SAT MUS certificate audits (14 December 2026)
+
+The generic 2-SAT contradiction-path-pair auditor was run on two complete
+finite input collections.
+
+**Complete generic all-matchings censuses at orders 14 and 16:**
+- 295 MUSes analysed: 40 at order 14 and 255 at order 16.
+- All 295 MUSes consist only of unit and binary clauses.
+- All 295 have a contradictory path pair whose combined clause IDs cover
+  every clause of the MUS.
+- Clause-width incidence histogram: 590 unit clauses and 52 binary clauses.
+- Total implication-edge count across the two selected paths: 2 (251 MUSes),
+  4 (36 MUSes), and 6 (8 MUSes).
+- Zero nonbinary clauses, incomplete certificates, or other anomalies.
+
+**Earlier 160-recovery-graph obstruction sample:**
+- 764 MUSes analysed across the 756 baseline-failing matchings among 2,410
+  perfect matchings of the 160 recovery graphs.
+- All 764 MUSes consist only of unit and binary clauses.
+- All 764 have a contradictory path pair covering every clause.
+- Clause-width incidence histogram: 1,506 unit clauses and 97 binary clauses.
+- Total implication-edge count across the two selected paths: 2 (700 MUSes)
+  and 4 (64 MUSes).
+- Zero nonbinary clauses, incomplete certificates, or other anomalies.
+
+The two collections overlap in graph orders and may contain some of the same
+graphs/matching records. They are recorded separately and their MUS totals
+must not be added as independent instances. The combined tracked result is
+`experiments/results/case-c-mus-2sat-certificate-summary.json`.
+
+This substantially supports the **Case-C binary-MUS conjecture** on these
+finite samples, including the non-unit-terminal Type-III cores. It remains
+unproved for arbitrary Case-C graphs and arbitrary order. In particular,
+the full all-perfect-matchings census has not been run at order 18.
